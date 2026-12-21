@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defence Equipment Archive — Bharat Defence Archive</title>
+  <meta name="description" content="Search and filter publicly documented Indian Army, Air Force, and Navy equipment by category, manufacturer, introduction year, and name." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 46%27 fill=%27none%27%3E%3Crect width=%2740%27 height=%2746%27 fill=%27%230f0e14%27/%3E%3Cline x1=%2720%27 y1=%274%27 x2=%2720%27 y2=%2736%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Cline x1=%278%27 y1=%2718%27 x2=%2732%27 y2=%2718%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2718%27 r=%277%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2718%27 r=%272.5%27 fill=%27%23e7e4ee%27/%3E%3C/svg%3E" />
+</head>
+<body class="archive-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="../index.html">
+        <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="20" y1="2" x2="20" y2="38" stroke="#e7e4ee" stroke-width="1.8" />
+          <line x1="7" y1="18" x2="33" y2="18" stroke="#e7e4ee" stroke-width="1.8" />
+          <circle cx="20" cy="18" r="7" stroke="#e7e4ee" stroke-width="1.8" />
+          <circle cx="20" cy="18" r="2.4" fill="#e7e4ee" />
+          <line x1="20" y1="36" x2="12" y2="44" stroke="#e7e4ee" stroke-width="1.8" />
+          <line x1="20" y1="36" x2="28" y2="44" stroke="#e7e4ee" stroke-width="1.8" />
+        </svg>
+        <div>BHARAT DEFENCE<small>ARCHIVE PORTAL</small></div>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="army.html">Indian Army</a>
+        <a href="airforce.html">Indian Air Force</a>
+        <a href="navy.html">Indian Navy</a>
+        <a href="equipment.html" class="active">Equipment</a>
+        <a href="history.html">History</a>
+        <a href="news.html">Latest News</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-ghost" href="../index.html">WebGL Hub</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false">MENU</button>
+      </div>
+    </div>
+    <div id="mobile-nav-panel" class="mobile-nav-panel">
+      <a href="../index.html">Home — WebGL Hub</a>
+      <a href="army.html">Indian Army</a>
+      <a href="airforce.html">Indian Air Force</a>
+      <a href="navy.html">Indian Navy</a>
+      <a href="equipment.html">Defence Equipment</a>
+      <a href="history.html">Military History</a>
+      <a href="news.html">Latest News &amp; Projects</a>
+      <a href="about.html">About &amp; Sources</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dedicated Single-Equipment Dossier Container (shown when ?id= is set) -->
+    <section id="dossier-view" style="display: none;"></section>
+
+    <!-- Full Search & Multi-Filter Catalogue Container -->
+    <section id="catalog-view">
+      <div class="page-hero">
+        <div>
+          <div class="eyebrow">TRI-SERVICE CATALOGUE · SEARCH &amp; FILTER</div>
+          <h1>Defence Equipment Archive</h1>
+          <p>
+            Browse publicly documented systems across the Indian Army, Indian Air Force, and Indian Navy. Use live search, branch, category, manufacturer, introduction year, and alphabetical sorting — powered by our centralized backend-ready JSON schema.
+          </p>
+        </div>
+        <aside class="hero-meta-box">
+          <div><span>Schema</span><strong>Centralized js/data.js</strong></div>
+          <div><span>Filter Mode</span><strong>Client-Side Live JS</strong></div>
+          <div><span>API Migration</span><strong>REST / JSON Ready</strong></div>
+          <div><span>Classification</span><strong>Public Non-Tactical</strong></div>
+        </aside>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="Filter defence equipment">
+        <div class="filter-group">
+          <label for="filter-search">Search Name / Keyword</label>
+          <input id="filter-search" type="search" placeholder="e.g. Tejas, Vikrant, Arjun..." autocomplete="off" />
+        </div>
+        <div class="filter-group">
+          <label for="filter-service">Force</label>
+          <select id="filter-service">
+            <option value="all">All Forces</option>
+            <option value="army">Indian Army</option>
+            <option value="airforce">Indian Air Force</option>
+            <option value="navy">Indian Navy</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-manufacturer">Manufacturer</label>
+          <select id="filter-manufacturer">
+            <option value="all">All Manufacturers</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-year">Year Introduced</label>
+          <select id="filter-year">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-sort">Sort</label>
+          <select id="filter-sort">
+            <option value="alpha-asc">Name A → Z</option>
+            <option value="alpha-desc">Name Z → A</option>
+            <option value="year-desc">Newest First</option>
+            <option value="year-asc">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <div id="filter-count" class="filter-count" style="margin: 0;">LOADING ARCHIVE...</div>
+        <button id="filter-reset" class="btn-ghost" type="button" style="padding: 0.45rem 0.85rem;">RESET FILTERS</button>
+      </div>
+
+      <div id="equipment-results" class="equip-grid"></div>
+
+      <div class="disclaimer-box">
+        <strong>Specification Disclaimer:</strong> Data presented is sourced from publicly available official publications (MoD, PIB, DRDO, HAL, Armed Forces portals). Specifications may vary depending on variant, upgrade block, and configuration.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 BHARAT DEFENCE ARCHIVE · Educational &amp; Public Reference Demo</div>
+      <div class="footer-links">
+        <a href="../index.html">Gallery Hub</a>
+        <a href="army.html">Army</a>
+        <a href="airforce.html">Air Force</a>
+        <a href="navy.html">Navy</a>
+        <a href="about.html">Sources &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/filters.js"></script>
+</body>
+</html>

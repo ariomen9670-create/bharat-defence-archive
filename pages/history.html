@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Military History — Bharat Defence Archive</title>
+  <meta name="description" content="Factual historical timeline of major Indian military operations, conflicts (1947–1999), and UN peacekeeping contributions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 46%27 fill=%27none%27%3E%3Crect width=%2740%27 height=%2746%27 fill=%27%230f0e14%27/%3E%3Cline x1=%2720%27 y1=%274%27 x2=%2720%27 y2=%2736%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Cline x1=%278%27 y1=%2718%27 x2=%2732%27 y2=%2718%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2718%27 r=%277%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2718%27 r=%272.5%27 fill=%27%23e7e4ee%27/%3E%3C/svg%3E" />
+</head>
+<body class="archive-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="../index.html">
+        <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="20" y1="2" x2="20" y2="38" stroke="#e7e4ee" stroke-width="1.8" />
+          <line x1="7" y1="18" x2="33" y2="18" stroke="#e7e4ee" stroke-width="1.8" />
+          <circle cx="20" cy="18" r="7" stroke="#e7e4ee" stroke-width="1.8" />
+          <circle cx="20" cy="18" r="2.4" fill="#e7e4ee" />
+          <line x1="20" y1="36" x2="12" y2="44" stroke="#e7e4ee" stroke-width="1.8" />
+          <line x1="20" y1="36" x2="28" y2="44" stroke="#e7e4ee" stroke-width="1.8" />
+        </svg>
+        <div>BHARAT DEFENCE<small>ARCHIVE PORTAL</small></div>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="army.html">Indian Army</a>
+        <a href="airforce.html">Indian Air Force</a>
+        <a href="navy.html">Indian Navy</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="history.html" class="active">History</a>
+        <a href="news.html">Latest News</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-ghost" href="equipment.html">Equipment</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false">MENU</button>
+      </div>
+    </div>
+    <div id="mobile-nav-panel" class="mobile-nav-panel">
+      <a href="../index.html">Home — WebGL Hub</a>
+      <a href="army.html">Indian Army</a>
+      <a href="airforce.html">Indian Air Force</a>
+      <a href="navy.html">Indian Navy</a>
+      <a href="equipment.html">Defence Equipment</a>
+      <a href="history.html">Military History</a>
+      <a href="news.html">Latest News &amp; Projects</a>
+      <a href="about.html">About &amp; Sources</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <div class="eyebrow">CHRONOLOGY · 1947 TO PRESENT</div>
+        <h1>Indian Military History</h1>
+        <p>
+          A structured, publicly documented chronological reference covering major post-independence operations, conflicts, doctrinal milestones, and India's longstanding service in United Nations peacekeeping missions.
+        </p>
+      </div>
+      <aside class="hero-meta-box">
+        <div><span>Entries</span><strong>7 Major Operations</strong></div>
+        <div><span>Span</span><strong>1947–1999 &amp; UN Missions</strong></div>
+        <div><span>Editorial Policy</span><strong>Neutral &amp; Sourced</strong></div>
+        <div><span>References</span><strong>MoD History Division / UN</strong></div>
+      </aside>
+    </section>
+
+    <div class="notice-banner">
+      <strong>Historical Note:</strong> Summaries reflect widely documented official and public records. Disputed interpretations or unverified tactical claims are intentionally avoided.
+    </div>
+
+    <section id="history-timeline" class="timeline" aria-label="Indian military operations timeline"></section>
+
+    <div class="section-head">
+      <h2>UN Peacekeeping &amp; Military Heritage</h2>
+      <span>Global Humanitarian Contributions</span>
+    </div>
+    <section id="peacekeeping-box" class="info-panel"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>© 2026 BHARAT DEFENCE ARCHIVE · Educational &amp; Public Reference Demo</div>
+      <div class="footer-links">
+        <a href="../index.html">Gallery Hub</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="news.html">News &amp; Projects</a>
+        <a href="about.html">Sources &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const tl = document.getElementById('history-timeline');
+      tl.innerHTML = window.BDA_DATA.HISTORY_TIMELINE.map(item => `
+        <article class="timeline-item">
+          <div class="timeline-year">${item.year}</div>
+          <h3>${item.title}</h3>
+          <p style="font-size: 12.5px; color: var(--soft); margin: 0;">${item.background}</p>
+          <div class="timeline-grid">
+            <div><strong>Main Context</strong>${item.context}</div>
+            <div><strong>Historical Significance</strong>${item.significance}</div>
+            <div><strong>Forces Involved</strong>${item.forces}</div>
+            <div><strong>Reference</strong>${item.reference}</div>
+          </div>
+        </article>
+      `).join('');
+
+      const pk = window.BDA_DATA.PEACEKEEPING;
+      document.getElementById('peacekeeping-box').innerHTML = `
+        <h3>United Nations Peacekeeping Contributions</h3>
+        <p>${pk.summary}</p>
+        <ul class="clean-list">
+          ${pk.highlights.map(h => `<li>${h}</li>`).join('')}
+        </ul>
+        <p style="font-size: 10.5px; color: var(--mute); margin-top: 1rem; margin-bottom: 0;">${pk.note}</p>
+      `;
+    })();
+  </script>
+</body>
+</html>

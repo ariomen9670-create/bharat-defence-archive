@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHARAT DEFENCE ARCHIVE — Indian Defence Information &amp; Technology Portal</title>
+  <meta name="description" content="Explore India's defence forces, military equipment, technology, history, and documented defence developments inside the Bharat Defence Archive interactive WebGL gallery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 46%27 fill=%27none%27%3E%3Crect width=%2740%27 height=%2746%27 fill=%27%230f0e14%27/%3E%3Cline x1=%2720%27 y1=%274%27 x2=%2720%27 y2=%2736%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Cline x1=%278%27 y1=%2718%27 x2=%2732%27 y2=%2718%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2718%27 r=%277%27 stroke=%27%23e7e4ee%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2718%27 r=%272.5%27 fill=%27%23e7e4ee%27/%3E%3C/svg%3E" />
+</head>
+<body class="stage-page">
+  <!-- Single fixed full-viewport WebGL Canvas -->
+  <canvas id="gl-canvas" aria-label="Interactive curved gallery of Indian defence platforms"></canvas>
+
+  <!-- Subtle archive label top-left -->
+  <div class="stage-brand-tag">BHARAT DEFENCE ARCHIVE</div>
+
+  <!-- Top Navigation (exact reference coordinates) -->
+  <nav class="stage-nav" aria-label="Primary stage navigation">
+    <a class="nav-item nav-archive ui-link" href="pages/equipment.html">ARCHIVE</a>
+    <button id="btn-grid-toggle" class="nav-item nav-toggle ui-link" type="button">LIST/GRID</button>
+
+    <a class="nav-logo" href="index.html" aria-label="Bharat Defence Archive Home">
+      <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="20" y1="2" x2="20" y2="38" stroke="#e7e4ee" stroke-width="1.6" />
+        <line x1="7" y1="18" x2="33" y2="18" stroke="#e7e4ee" stroke-width="1.6" />
+        <circle cx="20" cy="18" r="7" stroke="#e7e4ee" stroke-width="1.6" />
+        <circle cx="20" cy="18" r="2.4" fill="#e7e4ee" />
+        <line x1="4" y1="14" x2="4" y2="22" stroke="#e7e4ee" stroke-width="1.6" />
+        <line x1="36" y1="14" x2="36" y2="22" stroke="#e7e4ee" stroke-width="1.6" />
+        <line x1="20" y1="36" x2="12" y2="44" stroke="#e7e4ee" stroke-width="1.6" />
+        <line x1="20" y1="36" x2="28" y2="44" stroke="#e7e4ee" stroke-width="1.6" />
+      </svg>
+      <span>BDA</span>
+    </a>
+
+    <button id="btn-portal" class="nav-item nav-portal ui-link" type="button">PORTAL</button>
+    <a class="nav-item nav-history ui-link" href="pages/history.html">HISTORY</a>
+  </nav>
+
+  <!-- Tilted Card Labels Layer (synced via CPU mirror cardPt) -->
+  <div id="card-labels" aria-hidden="true"></div>
+
+  <!-- Spinning 3D Cross (click to jump 3–6 cards ahead; speeds up with scroll) -->
+  <div id="cross-wrap" role="button" tabindex="0" aria-label="Jump ahead in gallery" title="Click to advance 3–6 systems">
+    <canvas id="cross-canvas"></canvas>
+  </div>
+
+  <!-- Giant Scrambling Monospace Title -->
+  <h1 id="stage-title">LCA TEJAS</h1>
+  <div id="stage-sub">INDIAN AIR FORCE · FIGHTER AIRCRAFT · SCROLL OR DRAG</div>
+
+  <!-- 1px Progress Rule + Sliding Tick -->
+  <div id="stage-rule" aria-hidden="true">
+    <div id="stage-tick"></div>
+  </div>
+
+  <!-- Stage Footer -->
+  <footer class="stage-footer">
+    <button id="btn-sfx" class="foot-sfx ui-link" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path class="wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path class="wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span>SFX</span>
+    </button>
+
+    <div class="foot-hub">DEFENCE PORTAL</div>
+    <div class="foot-brand">BHARAT</div>
+    <div class="foot-copy">©2026</div>
+
+    <div class="palette-list" role="group" aria-label="Archive background tint">
+      <button class="palette-btn" data-palette="BLACK" type="button">BLACK</button>
+      <button class="palette-btn" data-palette="RED" type="button">RED</button>
+      <button class="palette-btn active" data-palette="GREEN" type="button">GREEN</button>
+      <button class="palette-btn" data-palette="YELLOW" type="button">YELLOW</button>
+      <button class="palette-btn" data-palette="BLUE" type="button">BLUE</button>
+    </div>
+  </footer>
+
+  <!-- Centered Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Detail Overlay (clip-path inset + 5×7 dark block reveal) -->
+  <section id="detail-overlay" aria-hidden="true" aria-label="Equipment quick dossier">
+    <button id="detail-close" class="detail-close ui-link" type="button">CLOSE [ESC]</button>
+    <div class="detail-media">
+      <img id="detail-img" src="" alt="" />
+      <div id="detail-blocks" class="block-grid" aria-hidden="true"></div>
+    </div>
+    <div class="detail-info">
+      <div id="detail-kicker" class="detail-kicker">SYSTEM 01</div>
+      <h2 id="detail-title" class="detail-title">—</h2>
+      <p id="detail-desc" class="detail-desc">—</p>
+      <div id="detail-specs" class="detail-specs"></div>
+      <div class="detail-actions">
+        <a id="detail-dossier-link" class="btn-primary" href="pages/equipment.html">OPEN FULL DOSSIER →</a>
+        <a id="detail-service-link" class="btn-ghost" href="pages/army.html">VIEW SERVICE ARCHIVE</a>
+      </div>
+      <p id="detail-note" class="detail-note">
+        Publicly documented reference summary. Specifications may vary by variant and configuration.
+      </p>
+    </div>
+  </section>
+
+  <!-- Full-Screen Archive Navigation Portal Drawer -->
+  <section id="portal-drawer" aria-hidden="true" aria-label="Bharat Defence Archive navigation portal">
+    <div class="portal-header">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 4px;">INDIAN DEFENCE INFORMATION &amp; TECHNOLOGY PORTAL</div>
+        <div style="font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase;">BHARAT DEFENCE ARCHIVE</div>
+      </div>
+      <button id="portal-close" class="ui-link" type="button">CLOSE [ESC]</button>
+    </div>
+
+    <div class="portal-grid">
+      <a class="portal-link" href="index.html">
+        <div><span class="idx">01</span><span class="label">WebGL Hub</span></div>
+        <span class="meta">Curved Gallery</span>
+      </a>
+      <a class="portal-link" href="pages/army.html">
+        <div><span class="idx">02</span><span class="label">Indian Army</span></div>
+        <span class="meta">12 Categories</span>
+      </a>
+      <a class="portal-link" href="pages/airforce.html">
+        <div><span class="idx">03</span><span class="label">Indian Air Force</span></div>
+        <span class="meta">9 Categories</span>
+      </a>
+      <a class="portal-link" href="pages/navy.html">
+        <div><span class="idx">04</span><span class="label">Indian Navy</span></div>
+        <span class="meta">10 Categories</span>
+      </a>
+      <a class="portal-link" href="pages/equipment.html">
+        <div><span class="idx">05</span><span class="label">Equipment Archive</span></div>
+        <span class="meta">Search &amp; Filters</span>
+      </a>
+      <a class="portal-link" href="pages/history.html">
+        <div><span class="idx">06</span><span class="label">Military History</span></div>
+        <span class="meta">1947–1999 &amp; UN</span>
+      </a>
+      <a class="portal-link" href="pages/news.html">
+        <div><span class="idx">07</span><span class="label">News &amp; Projects</span></div>
+        <span class="meta">Demo Feed &amp; R&amp;D</span>
+      </a>
+      <a class="portal-link" href="pages/about.html">
+        <div><span class="idx">08</span><span class="label">About &amp; Sources</span></div>
+        <span class="meta">Standards &amp; API</span>
+      </a>
+    </div>
+
+    <div class="portal-footer">
+      <span>Frontend Archive Demo · Modular Backend-Ready Architecture</span>
+      <span>Publicly Documented Sources: MoD / PIB / DRDO / HAL / Armed Forces</span>
+    </div>
+  </section>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
