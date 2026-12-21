@@ -1,8 +1,6 @@
 /**
- * BHARAT DEFENCE ARCHIVE — Equipment Search, Filters & Dedicated Dossier Logic
- * Powers pages/equipment.html with working real-time search, service filter,
- * category filter, manufacturer filter, introduction year filter, alphabetical sort,
- * and URL-driven dedicated equipment dossier detail view (?id=<equipment-id>).
+ * BHARAT DEFENCE ARCHIVE — Equipment Search, Filters & Single-Item Dossier (v2)
+ * Works seamlessly across all 39 platforms with clear readable cards.
  */
 
 (function () {
@@ -29,12 +27,16 @@
     }
   }
 
-  // Catalogue view with live search & filters
   if (catalogWrap) {
     initCatalog();
   }
 
   function renderDossier(item, container) {
+    const isWideGun = item.id === 'ak203' || item.id === 'sig716';
+    const imgStyle = isWideGun
+      ? 'object-fit: contain; padding: 20px; background: #14131d;'
+      : 'object-fit: cover; object-position: center 40%;';
+
     const specRows = Object.entries(item.specs || {})
       .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
       .join('');
@@ -48,60 +50,61 @@
       .join('');
 
     container.innerHTML = `
-      <div style="margin-bottom: 1.4rem;">
-        <a class="ui-link" href="equipment.html">← BACK TO ALL EQUIPMENT</a>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+        <a class="ui-link" href="equipment.html">← Back to All Equipment</a>
+        <a class="ui-link" href="${item.service}.html">More in ${item.serviceLabel} →</a>
       </div>
 
       <div class="dossier-layout">
         <figure class="dossier-media" style="margin: 0;">
-          <img src="${ui.assetPath(item.image)}" alt="${item.name}" />
-          <figcaption>${item.serviceLabel} · ${item.category} · Archive Ref: BDA-${item.id.toUpperCase()}</figcaption>
+          <img src="${ui.assetPath(item.image)}" alt="${item.name.replace(/"/g, '&quot;')}" style="${imgStyle}" />
+          <figcaption>${item.serviceLabel} · ${item.category} · Ref: BDA-${item.id.toUpperCase()}</figcaption>
         </figure>
 
         <div>
           <div class="eyebrow">${item.serviceLabel} / ${item.category}</div>
-          <h1 style="margin: 0 0 0.6rem; font-size: clamp(26px, 3.6vw, 44px); font-weight: 400; line-height: 1.1;">
+          <h1 style="margin: 0 0 0.7rem; font-family: var(--font); font-size: clamp(28px, 3.6vw, 44px); font-weight: 500; line-height: 1.12;">
             ${item.name}
           </h1>
-          <p style="font-size: 13.5px; color: var(--soft); max-width: 60ch; margin: 0 0 1.4rem;">
+          <p style="font-size: 16.5px; color: var(--soft); max-width: 60ch; margin: 0 0 1.4rem;">
             ${item.shortDesc}
           </p>
 
           <div class="dossier-section">
-            <h2>Classification &amp; Overview</h2>
+            <h2>Quick Overview</h2>
             <table class="spec-table">
-              <tr><th>Equipment Name</th><td>${item.name}</td></tr>
-              <tr><th>Country of Origin</th><td>${item.origin}</td></tr>
-              <tr><th>Manufacturer / Developer</th><td>${item.manufacturer}</td></tr>
+              <tr><th>Name</th><td>${item.name}</td></tr>
+              <tr><th>Country</th><td>${item.origin}</td></tr>
+              <tr><th>Maker / Developer</th><td>${item.manufacturer}</td></tr>
               <tr><th>Category</th><td>${item.category}</td></tr>
-              <tr><th>Year Introduced</th><td>${item.yearIntroduced}</td></tr>
-              <tr><th>Current Status</th><td>${item.status}</td></tr>
-              <tr><th>Primary Role</th><td>${item.role}</td></tr>
+              <tr><th>Introduced</th><td>${item.yearIntroduced}</td></tr>
+              <tr><th>Status</th><td>${item.status}</td></tr>
+              <tr><th>Main Role</th><td>${item.role}</td></tr>
             </table>
           </div>
 
           <div class="dossier-section">
-            <h2>General Capabilities</h2>
+            <h2>Key Features</h2>
             <ul class="clean-list">${capItems}</ul>
           </div>
 
           <div class="dossier-section">
-            <h2>Publicly Documented Technical Specifications</h2>
+            <h2>Public Specs</h2>
             <table class="spec-table">${specRows}</table>
           </div>
 
           <div class="dossier-section">
-            <h2>Historical Background</h2>
-            <p style="font-size: 12.5px; color: var(--soft); margin: 0;">${item.history}</p>
+            <h2>Background &amp; History</h2>
+            <p style="font-size: 15.5px; color: var(--soft); margin: 0;">${item.history}</p>
           </div>
 
           <div class="dossier-section">
-            <h2>Source References</h2>
+            <h2>Sources</h2>
             <ul class="clean-list">${sourceItems}</ul>
           </div>
 
           <div class="disclaimer-box">
-            <strong>Disclaimer:</strong> Specifications listed above reflect publicly documented, non-classified reference values compiled from open official sources. Actual figures may vary by variant, block upgrade, payload, and operational configuration. No tactical employment instructions are provided.
+            <strong>Note:</strong> All figures come from publicly available official sources and may vary slightly by model or upgrade version.
           </div>
         </div>
       </div>
@@ -109,7 +112,7 @@
       ${relatedCards ? `
         <div class="section-head" style="margin-top: 3.5rem;">
           <h2>Related Equipment</h2>
-          <span>Cross-Referenced Platforms</span>
+          <span class="section-sub">Similar or connected platforms</span>
         </div>
         <div class="equip-grid">${relatedCards}</div>
       ` : ''}
@@ -127,7 +130,6 @@
     const countEl = document.getElementById('filter-count');
     const resultsEl = document.getElementById('equipment-results');
 
-    // Populate dropdowns from centralized data
     function populateCategories(serviceVal) {
       const prev = catEl.value;
       const cats = serviceVal && serviceVal !== 'all'
@@ -139,12 +141,11 @@
     }
 
     populateCategories('all');
-    mfgEl.innerHTML = `<option value="all">All Manufacturers</option>` +
+    mfgEl.innerHTML = `<option value="all">All Makers</option>` +
       data.getManufacturers().map((m) => `<option value="${m}">${m}</option>`).join('');
     yearEl.innerHTML = `<option value="all">All Years</option>` +
       data.getYears().map((y) => `<option value="${y}">${y}</option>`).join('');
 
-    // Pre-apply query parameters
     if (params.get('service')) {
       serviceEl.value = params.get('service');
       populateCategories(serviceEl.value);
@@ -184,10 +185,10 @@
       else if (sort === 'year-desc') list.sort((a, b) => b.yearIntroduced - a.yearIntroduced);
       else if (sort === 'year-asc') list.sort((a, b) => a.yearIntroduced - b.yearIntroduced);
 
-      countEl.textContent = `SHOWING ${list.length} OF ${data.EQUIPMENT.length} PUBLICLY DOCUMENTED PLATFORMS`;
+      countEl.textContent = `SHOWING ${list.length} OF ${data.EQUIPMENT.length} PLATFORMS`;
 
       if (list.length === 0) {
-        resultsEl.innerHTML = `<div class="empty-state">No platforms matched the active filters. Try clearing one or more filters.</div>`;
+        resultsEl.innerHTML = `<div class="empty-state">No matching weapons or vehicles found. Try clearing a filter.</div>`;
       } else {
         resultsEl.innerHTML = list.map((item) => ui.equipmentCardHTML(item)).join('');
       }

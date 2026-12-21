@@ -1,69 +1,24 @@
 # BHARAT DEFENCE ARCHIVE — Indian Defence Information & Technology Portal
 
-A responsive, frontend-only defence research portal pairing a **full-screen 100vh WebGL curved-gallery glass-rim hub** (built with Three.js r128 and custom GLSL shaders) with a modular multi-page Indian Defence archive covering the Indian Army, Indian Air Force, Indian Navy, Equipment Search & Filters, Military History, Upcoming Defence Projects, and labelled Demo News templates.
+A responsive, modern Indian Defence research portal combining the **full-screen 100vh WebGL curved-gallery glass-rim homepage** (`index.html`, exact 10 featured posters untouched) with cleanly grouped, plain-English archive pages covering **39 platforms with 39 unique real photographs**, verified **2025–2026 defence news**, **Military History (1947–2026)**, and **Official X (Twitter) handles** for all three Indian Armed Forces.
 
-## Key Features
+## Highlights (v2 Upgrade)
 
-### 1. WebGL Curved-Gallery Hub (`index.html`)
-- **Fixed 100vh stage** on obsidian field (`#0f0e14`) using JetBrains Mono.
-- **Infinite "smile" band** of 10 featured Indian defence poster cards (3 copies = 30 meshes), per-vertex curved top edge and stepped bottom edge (`PlaneGeometry(1,1,48,1)`).
-- **Card fragment shader**: real-pixel SDF rounded corners (`4.8%` radius), **5×7 block-reveal glitch**, pixelated reveal edge, hover brighten (`+8%`) & scale (`+1.5%`).
-- **Glass-rim post-process shader** (`WebGLRenderTarget` → full-screen quad): rounded-rect viewport SDF, inward refraction, 5-tap RGB chromatic dispersion (`1.06 / 1.00 / 0.94`), and three independent drifting R/G/B edge light patches tinted with a desaturated lavender carrier.
-- **Scroll-driven inertia** (wheel, drag, arrow keys — zero idle drift, zero snapping), **scrambling monospace title**, 1px rule with sliding tick, and a procedural **spinning 3D cross** that accelerates with scroll speed (click to jump 3–6 systems ahead).
-- **LIST/GRID morph**, **WebAudio square-wave SFX toggle**, **5-preset background tint lerp** (`BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`), and **2-column detail overlay** with clip-path inset animation and vanishing 5×7 dark-block grid.
+- **Homepage (`index.html`)** — Exact same 10 WebGL curved-gallery motion posters (`tejas`, `vikrant`, `arjun`, `su30mki`, `akash`, `arihant`, `rafale`, `t90`, `prachand`, `pinaka`) with larger readable fonts and quick-access top-right links (`Army`, `Air Force`, `Navy`, `News & X`).
+- **Comfortable Typography** — Normal website readable font sizes (`16px` body, `14.5px` card copy, `14px` navigation, `15px` spec tables) using **Inter** + **JetBrains Mono**.
+- **39 Platforms · 39 Unique Photos** — Every rifle/gun, tank, armoured vehicle, artillery piece, missile, air-defence system, drone, military truck, fighter jet, cargo plane, helicopter, radar plane, aircraft carrier, destroyer, frigate, corvette, and submarine has its **own distinct real photograph**.
+- **Cleanly Divided Category Sections** — Quick jump pills at the top of `army.html` (8 sections starting with Small Arms & Guns), `airforce.html` (5 sections), and `navy.html` (5 sections).
+- **Official X (Twitter) Handles & Current Chiefs (Dec 2026)** —
+  - Indian Army: [`@adgpi`](https://x.com/adgpi) (COAS: General Dhiraj Seth)
+  - Indian Air Force: [`@IAF_MCC`](https://x.com/IAF_MCC) (CAS: Air Chief Marshal Ashutosh Dixit)
+  - Indian Navy: [`@indiannavy`](https://x.com/indiannavy) (CNS: Admiral Krishna Swaminathan)
+  - Plus CDS / HQ IDS (`@HQ_IDS_India`), MoD (`@SpokespersonMoD`), DRDO (`@DRDO_India`), and Raksha Mantri Office (`@DefenceMinIndia`).
+- **Latest History (1947–2026)** — Includes Operation Sindoor (May 2025) and 2026 milestones, written in plain, factual English.
+- **Latest Verified News (2025–2026)** — Real official releases from PIB, Indian Navy, IAF, Army, and DRDO with direct source links.
 
-### 2. Multi-Page Defence Research Archive (`pages/*.html`)
-- `pages/army.html` — Indian Army (12 subcategories + active platform dossiers)
-- `pages/airforce.html` — Indian Air Force (9 subcategories + active platform dossiers)
-- `pages/navy.html` — Indian Navy (10 subcategories + active platform dossiers)
-- `pages/equipment.html` — Working **search, service filter, category filter, manufacturer filter, introduction year filter, alphabetical sort**, and dedicated equipment dossier detail view (`?id=<id>`)
-- `pages/history.html` — Historical timeline (1947–48, 1961, 1962, 1965, 1971, 1984 Operation Meghdoot, 1999 Kargil War) + UN peacekeeping heritage
-- `pages/news.html` — Publicly announced upcoming defence programmes (distinguishing confirmed R&D vs procurement/concepts) + clearly labelled `[DEMO SAMPLE]` news template feed with category filtering
-- `pages/about.html` — Editorial standards, primary public source list, media attribution, and backend-ready migration plan
-
-## Folder Structure
-
-```text
-bharat-defence-archive/
-├── index.html
-├── pages/
-│   ├── army.html
-│   ├── airforce.html
-│   ├── navy.html
-│   ├── equipment.html
-│   ├── history.html
-│   ├── news.html
-│   └── about.html
-├── css/
-│   ├── style.css
-│   └── responsive.css
-├── js/
-│   ├── data.js       # Centralized JSON-ready data store
-│   ├── gallery.js    # Three.js r128 WebGL curved gallery & glass-rim shader
-│   ├── main.js       # Shared multi-page UI & responsive nav
-│   └── filters.js    # Search, filters, sorting & dossier rendering
-├── assets/
-│   └── images/       # Cohesive vertical defence poster assets
-└── README.md
-```
-
-## How to Run Locally
-
-Because the WebGL gallery loads local poster textures into WebGL, serve the folder over HTTP (do not open `index.html` via `file://`):
+## Run Locally
 
 ```bash
-cd bharat-defence-archive
 python3 -m http.server 8080
 ```
-
-Then open `http://localhost:8080` in your browser.
-
-## Future Backend Readiness
-
-All content lives in `js/data.js` (`window.BDA_DATA`). Replace direct reads with async `fetch()` calls to your backend REST/GraphQL endpoints when adding a database, CMS, live news API, user authentication, bookmarks, or admin dashboard.
-
-## Sources & Attribution
-
-- Equipment and historical summaries reference publicly available disclosures from MoD India, PIB India, DRDO, HAL, MDL, Cochin Shipyard, AVNL, BEL, BDL, Indian Army, Indian Air Force, Indian Navy, and UN Peacekeeping records.
-- `assets/images/pinaka.jpg` is adapted from the official DRDO / PIB Guided Pinaka test photograph via Wikimedia Commons (Government Open Data License – India).
-- All news cards on `pages/news.html` are explicitly labelled demo templates with no fabricated breaking news.
+Then open `http://localhost:8080`.

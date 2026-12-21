@@ -1,10 +1,9 @@
 /* ============================================================================
-   BHARAT DEFENCE ARCHIVE — Responsive Rules
-   Includes exact <760px mobile layout rules for the WebGL hub and graceful
-   reflows across all archive subpages.
+   BHARAT DEFENCE ARCHIVE — Responsive Rules (v2)
+   Comfortable mobile readability across both the WebGL hub and subpages.
    ============================================================================ */
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .filter-bar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -15,7 +14,8 @@
 
   .equip-grid,
   .projects-grid,
-  .news-grid {
+  .news-grid,
+  .x-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -27,11 +27,15 @@
   .dossier-media {
     position: relative;
     top: 0;
-    max-width: 480px;
+    max-width: 560px;
+  }
+
+  .stage-quick-bar {
+    display: none;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .main-nav {
     display: none;
   }
@@ -42,10 +46,11 @@
 }
 
 @media (max-width: 759px) {
-  /* WebGL Hub exact <760px responsive spec */
+  /* WebGL Hub mobile layout */
   .nav-archive,
   .nav-history,
   .stage-brand-tag,
+  .stage-quick-bar,
   .foot-hub,
   .foot-copy {
     display: none !important;
@@ -54,12 +59,14 @@
   .nav-toggle {
     left: 6%;
     top: 3.4%;
+    font-size: 13px;
   }
 
   .nav-portal {
     left: auto;
     right: 6%;
     top: 3.4%;
+    font-size: 13px;
   }
 
   .nav-logo {
@@ -68,24 +75,24 @@
 
   #stage-title {
     left: 6%;
-    top: 82%;
-    font-size: 10vw;
+    top: 81.5%;
+    font-size: 10.5vw;
   }
 
   #stage-sub {
     left: 6.2%;
     top: 86.2%;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   #stage-rule {
     left: 6%;
-    top: 89%;
-    width: 50%;
+    top: 89.8%;
+    width: 52%;
   }
 
   #cross-wrap {
-    width: 46vw;
+    width: 44vw;
     top: 70%;
   }
 
@@ -99,7 +106,6 @@
     bottom: 2.6%;
   }
 
-  /* Overlay stacks cleanly into one column */
   #detail-overlay {
     grid-template-columns: 1fr;
     gap: 1.8rem;
@@ -111,11 +117,10 @@
     height: auto;
     width: 100%;
     max-width: 340px;
-    border-radius: 6px;
   }
 
   .detail-title {
-    font-size: 10vw;
+    font-size: 9vw;
   }
 
   .detail-specs {
@@ -127,7 +132,7 @@
     margin: 1.5rem 0;
   }
 
-  /* Multi-page archive mobile layout */
+  /* Subpages mobile layout */
   .filter-bar {
     grid-template-columns: 1fr;
   }
@@ -136,20 +141,25 @@
   .equip-grid,
   .projects-grid,
   .news-grid,
+  .x-grid,
   .timeline-grid,
   .info-grid {
     grid-template-columns: 1fr;
   }
 
   .timeline {
-    padding-left: 1.2rem;
+    padding-left: 1.4rem;
+  }
+
+  .timeline-item {
+    padding: 1.25rem;
   }
 
   .timeline-item::before {
-    left: -1.52rem;
+    left: -1.8rem;
   }
 
   .container {
-    padding: 1.75rem 1rem 3rem;
+    padding: 1.8rem 1rem 3.5rem;
   }
 }

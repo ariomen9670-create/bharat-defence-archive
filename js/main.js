@@ -1,7 +1,7 @@
 /**
- * BHARAT DEFENCE ARCHIVE — Shared Multi-Page Utilities
- * Handles responsive header navigation, active link highlighting,
- * shared service subcategory rendering, and equipment card helpers.
+ * BHARAT DEFENCE ARCHIVE — Shared Multi-Page UI Helpers (v2)
+ * Renders grouped category sections (Guns, Vehicles, Missiles, Tanks, etc.),
+ * quick jump-nav pills, official service X (Twitter) banners, and cards.
  */
 
 window.BDA_UI = (function () {
@@ -17,55 +17,113 @@ window.BDA_UI = (function () {
   }
 
   function assetPath(relPath) {
-    // Subpages inside /pages/ load assets via ../
     const inPages = window.location.pathname.includes('/pages/');
     return inPages ? `../${relPath}` : relPath;
   }
 
+  function slug(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function escAttr(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function equipmentCardHTML(item) {
+    // Use object-fit: contain on wide side-view rifles so barrel & stock never get cropped
+    const isWideGun = item.id === 'ak203' || item.id === 'sig716';
+    const imgStyle = isWideGun
+      ? 'object-fit: contain; padding: 14px; background: #14131d;'
+      : 'object-fit: cover; object-position: center 40%;';
+    const safeName = escAttr(item.name);
+
     return `
       <article class="equip-card" data-id="${item.id}">
-        <a href="equipment.html?id=${encodeURIComponent(item.id)}" class="equip-thumb" aria-label="View ${item.name} dossier">
-          <img src="${assetPath(item.image)}" alt="${item.name}" loading="lazy" />
-          <span class="equip-service-tag">${item.serviceLabel}</span>
+        <a href="equipment.html?id=${encodeURIComponent(item.id)}" class="equip-thumb" aria-label="View ${safeName} details">
+          <img src="${assetPath(item.image)}" alt="${safeName}" loading="lazy" style="${imgStyle}" />
+          <span class="equip-service-tag">${item.category}</span>
         </a>
         <div class="equip-body">
           <div class="equip-meta">
-            <span>${item.category}</span>
+            <span>${item.serviceLabel}</span>
             <span>${item.yearIntroduced}</span>
           </div>
           <h3>${item.name}</h3>
           <p>${item.shortDesc}</p>
           <div class="equip-foot">
             <span style="color: var(--mute);">${item.origin}</span>
-            <a class="ui-link" href="equipment.html?id=${encodeURIComponent(item.id)}">DOSSIER →</a>
+            <a class="ui-link" href="equipment.html?id=${encodeURIComponent(item.id)}">Details →</a>
           </div>
         </div>
       </article>
     `;
   }
 
-  function renderSubcategories(serviceKey, containerId) {
+  function renderSocialBanner(serviceKey, containerId) {
     const el = document.getElementById(containerId);
-    if (!el || !window.BDA_DATA) return;
-    const list = window.BDA_DATA.SERVICE_CATEGORIES[serviceKey] || [];
-    el.innerHTML = list
+    const info = window.BDA_DATA && window.BDA_DATA.OFFICIAL_SOCIALS[serviceKey];
+    if (!el || !info) return;
+    el.innerHTML = `
+      <div class="official-social-bar">
+        <div>
+          <h3>Official X (Twitter): <span style="color: var(--accent-blue); font-family: var(--font);">${info.handle}</span></h3>
+          <p>${info.chiefTitle}: <strong>${info.chiefName}</strong> (${info.since}) · ${info.desc}</p>
+        </div>
+        <a class="btn-x" href="${info.url}" target="_blank" rel="noopener noreferrer">
+          Follow ${info.handle} on X ↗
+        </a>
+      </div>
+    `;
+  }
+
+  /**
+   * Renders cleanly divided category sections with jump pills at the top
+   * so users immediately see Small Arms/Guns, Tanks, Vehicles, Artillery,
+   * Missiles, Air Defence, Drones, and Transport separately!
+   */
+  function renderGroupedServicePage(serviceKey, jumpNavId, groupsContainerId) {
+    const jumpEl = document.getElementById(jumpNavId);
+    const groupsEl = document.getElementById(groupsContainerId);
+    if (!groupsEl || !window.BDA_DATA) return;
+
+    const cats = window.BDA_DATA.SERVICE_CATEGORIES[serviceKey] || [];
+    const items = window.BDA_DATA.EQUIPMENT.filter((e) => e.service === serviceKey);
+    const meta = window.BDA_DATA.CATEGORY_META || {};
+
+    const grouped = cats
+      .map((cat) => ({
+        cat,
+        id: `cat-${slug(cat)}`,
+        desc: (meta[cat] && meta[cat].desc) || '',
+        list: items.filter((i) => i.category === cat)
+      }))
+      .filter((g) => g.list.length > 0);
+
+    if (jumpEl) {
+      jumpEl.innerHTML = grouped
+        .map(
+          (g) =>
+            `<a class="jump-pill" href="#${g.id}">${g.cat}<span class="pill-count">${g.list.length}</span></a>`
+        )
+        .join('');
+    }
+
+    groupsEl.innerHTML = grouped
       .map(
-        (cat, i) => `
-          <a class="subcat-card" href="equipment.html?service=${encodeURIComponent(serviceKey)}&category=${encodeURIComponent(cat)}">
-            <span class="subcat-num">${String(i + 1).padStart(2, '0')}</span>
-            <span class="subcat-name">${cat}</span>
-          </a>
+        (g, idx) => `
+          <section id="${g.id}" class="cat-group-block">
+            <div class="section-head" style="margin-top: ${idx === 0 ? '1rem' : '3rem'};">
+              <h2>${String(idx + 1).padStart(2, '0')} · ${g.cat}</h2>
+              <span class="section-sub">${g.list.length} ${g.list.length === 1 ? 'Item' : 'Items'}</span>
+            </div>
+            ${g.desc ? `<p class="cat-group-desc">${g.desc}</p>` : ''}
+            <div class="equip-grid">
+              ${g.list.map(equipmentCardHTML).join('')}
+            </div>
+          </section>
         `
       )
       .join('');
-  }
-
-  function renderServiceEquipment(serviceKey, containerId) {
-    const el = document.getElementById(containerId);
-    if (!el || !window.BDA_DATA) return;
-    const list = window.BDA_DATA.EQUIPMENT.filter((e) => e.service === serviceKey);
-    el.innerHTML = list.map(equipmentCardHTML).join('');
   }
 
   document.addEventListener('DOMContentLoaded', initNav);
@@ -74,7 +132,7 @@ window.BDA_UI = (function () {
     initNav,
     assetPath,
     equipmentCardHTML,
-    renderSubcategories,
-    renderServiceEquipment
+    renderSocialBanner,
+    renderGroupedServicePage
   };
 })();

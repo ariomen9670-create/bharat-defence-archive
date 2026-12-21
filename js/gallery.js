@@ -1030,7 +1030,7 @@
       if (gridMix < 0.35 && absX < 0.68) {
         const angle = Math.atan2(tr.y - tl.y, tr.x - tl.x);
         c.lbl.style.opacity = String((1 - gridMix / 0.35) * (absX > 0.52 ? 1 - (absX - 0.52) / 0.16 : 1));
-        c.lbl.style.transform = `translate3d(${(tl.x + 2).toFixed(1)}px, ${(tl.y - H * 0.006 - 10).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad)`;
+        c.lbl.style.transform = `translate3d(${(tl.x + 2).toFixed(1)}px, ${(tl.y - H * 0.006 - 15).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad)`;
       } else {
         c.lbl.style.opacity = '0';
       }
