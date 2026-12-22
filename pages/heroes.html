@@ -53,7 +53,7 @@
     <div id="heroes-list"></div>
 
     <div class="disclaimer-box" style="margin-top:2.5rem;">
-      <strong>Editorial Integrity Note:</strong> Biographies, lifespans, and awards strictly reflect publicly documented official records. Where a verified free-licence photograph is not stored locally, a dignified archival monogram emblem is displayed rather than unverified or AI-generated imagery.
+      <strong>Editorial Integrity Note:</strong> Biographies, lifespans, and awards strictly reflect publicly documented official records. All <strong>14/14</strong> profiles carry licensed archival photographs credited on <a class="equip-source-link" href="sources.html#credits">Sources &amp; Credits</a>.
     </div>
 
     <div id="heroes-related"></div>
@@ -82,7 +82,9 @@
         'National Contributors',
         'Peacekeeping & Humanitarian Contributors'
       ];
-      let activeGroup = 'All';
+      const params = new URLSearchParams(window.location.search);
+      const reqGroup = params.get('group');
+      let activeGroup = (reqGroup && groups.includes(reqGroup)) ? reqGroup : 'All';
       let query = '';
 
       const filterEl = document.getElementById('hero-group-filters');

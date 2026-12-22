@@ -140,6 +140,7 @@
     const searchEl = document.getElementById('filter-search');
     const serviceEl = document.getElementById('filter-service');
     const catEl = document.getElementById('filter-category');
+    const statusEl = document.getElementById('filter-status');
     const mfgEl = document.getElementById('filter-manufacturer');
     const yearEl = document.getElementById('filter-year');
     const sortEl = document.getElementById('filter-sort');
@@ -173,6 +174,12 @@
         catEl.value = cParam;
       }
     }
+    if (statusEl && params.get('status')) {
+      const stParam = params.get('status');
+      if (Array.from(statusEl.options).some((o) => o.value === stParam)) {
+        statusEl.value = stParam;
+      }
+    }
     if (params.get('q')) {
       searchEl.value = params.get('q');
     }
@@ -181,6 +188,7 @@
       const q = (searchEl.value || '').trim().toLowerCase();
       const s = serviceEl.value;
       const c = catEl.value;
+      const st = statusEl ? statusEl.value : 'all';
       const m = mfgEl.value;
       const y = yearEl.value;
       const sort = sortEl.value;
@@ -188,6 +196,7 @@
       let list = data.EQUIPMENT.filter((item) => {
         if (s !== 'all' && item.service !== s) return false;
         if (c !== 'all' && item.category !== c) return false;
+        if (st !== 'all' && item.statusTag !== st) return false;
         if (m !== 'all' && item.manufacturer !== m) return false;
         if (y !== 'all' && String(item.yearIntroduced) !== y) return false;
         if (q) {
@@ -216,7 +225,7 @@
       populateCategories(serviceEl.value);
       applyFilters();
     });
-    [searchEl, catEl, mfgEl, yearEl, sortEl].forEach((el) => {
+    [searchEl, catEl, statusEl, mfgEl, yearEl, sortEl].filter(Boolean).forEach((el) => {
       el.addEventListener(el === searchEl ? 'input' : 'change', applyFilters);
     });
     resetEl.addEventListener('click', () => {
@@ -224,6 +233,7 @@
       serviceEl.value = 'all';
       populateCategories('all');
       catEl.value = 'all';
+      if (statusEl) statusEl.value = 'all';
       mfgEl.value = 'all';
       yearEl.value = 'all';
       sortEl.value = 'alpha-asc';

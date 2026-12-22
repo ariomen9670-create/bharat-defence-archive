@@ -154,7 +154,9 @@
 
       // Interactive Timeline State
       const categories = ['All', 'Historical', 'Institutional', 'Defence Science', 'Gallantry & Awards', 'National Events'];
-      let activeCat = 'All';
+      const params = new URLSearchParams(window.location.search);
+      const reqCat = params.get('cat');
+      let activeCat = (reqCat && categories.includes(reqCat)) ? reqCat : 'All';
       let activeDecade = 'All';
       let viewMode = 'vertical';
 

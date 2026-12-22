@@ -42,7 +42,9 @@ window.BDA_UI = (function () {
     'agni5', 'visakhapatnam', 'ak203', 'sig716',
     'ak47', 'slr-1a1', 'tavor-tar21', 'tavor-x95', 'carbine-9mm',
     'jvpc', 'asmi', 'pistol-9mm', 'mmg-762', 'dragunov-svd',
-    'barrett-m95', 'galil-sniper', 'carl-gustaf-m4', 'saab-at4'
+    'barrett-m95', 'galil-sniper', 'carl-gustaf-m4', 'saab-at4',
+    'ugram', 'cqb-bharatforge', 'cqb-jeet', 'taurus-t9',
+    'sss-t12', 'insas-lmg', 'scorpio-tgt', 'ubgl-40mm'
   ]);
   const CONTAIN_PATH_RE = new RegExp(`/(${Array.from(CONTAIN_IDS).join('|')})\\.jpe?g$`, 'i');
 

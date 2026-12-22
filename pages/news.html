@@ -57,7 +57,7 @@
     <div id="news-chips" class="timeline-filters" style="margin-bottom:1.4rem;" role="group" aria-label="Filter news categories"></div>
     <div id="news-grid" class="museum-news-grid"></div>
 
-    <div class="section-head" style="margin-top:3.5rem;">
+    <div id="official-handles" class="section-head" style="margin-top:3.5rem;">
       <h2 style="font-family:var(--font-display);">Official X (Twitter) Channels</h2>
       <span class="section-sub">Direct links for real-time official updates (as of Dec 2026)</span>
     </div>
@@ -85,7 +85,9 @@
         { label: 'News & Updates' }
       ]);
 
-      let activeCat = 'All';
+      const params = new URLSearchParams(window.location.search);
+      const reqCat = params.get('cat');
+      let activeCat = (reqCat && mData.NEWS_CATEGORIES.includes(reqCat)) ? reqCat : 'All';
       const chipsEl = document.getElementById('news-chips');
       const gridEl = document.getElementById('news-grid');
 

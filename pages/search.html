@@ -50,6 +50,7 @@
 
   <footer id="museum-footer"></footer>
 
+  <script src="../js/data.js"></script>
   <script src="../js/museum-data.js"></script>
   <script src="../js/museum-ui.js"></script>
   <script>
@@ -63,7 +64,7 @@
         { label: 'Global Search' }
       ]);
 
-      const types = ['All', 'Defence Science', 'History', 'Personality', 'Institution', 'Article', 'Curated News'];
+      const types = ['All', 'Equipment', 'Defence Science', 'History', 'Personality', 'Institution', 'Article', 'Curated News'];
       const params = new URLSearchParams(window.location.search);
       let activeType = types.includes(params.get('type')) ? params.get('type') : 'All';
 

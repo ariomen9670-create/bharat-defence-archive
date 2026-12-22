@@ -772,7 +772,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Development',
       status: 'Development / Prototype (NOT inducted into Indian Army)',
       role: 'Indigenous 7.62×51 mm assault rifle prototype',
-      image: '',
+      image: 'assets/images/equipment/ugram.jpg',
+      photoCredit: {"artist": "Advanced Weapons and Equipment India", "license": "GODL-India", "url": "https://commons.wikimedia.org/wiki/File:INSAS_1B1_assault_rifle_with_carry_handle.jpg", "note": "Representative Indian assault rifle class reference (INSAS 1B1 shown; no free-licence photo of UGRAM prototype available on Wikimedia Commons)"},
       icon: 'gun',
       quantityNote: '5 prototypes developed in 100 days (2025); induction order: Public data available nahi',
       sourceInfo: {
@@ -813,7 +814,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Ordered',
       status: 'Ordered (contract signed Dec 2025; deliveries pending)',
       role: 'Close-quarter battle 5.56 mm carbine',
-      image: '',
+      image: 'assets/images/equipment/cqb-bharatforge.jpg',
+      photoCredit: {"artist": "Government of India", "license": "GODL-India", "url": "https://commons.wikimedia.org/wiki/File:DRDO-Bharat_Forge_CQBC.jpg", "note": "DRDO–Bharat Forge Close Quarter Battle Carbine (CQBC)"},
       icon: 'gun',
       quantityNote: '60% of 4.25 lakh+ combined Army + Navy contract (Dec 2025; Army-only number source mein nahi)',
       sourceInfo: {
@@ -855,7 +857,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Ordered',
       status: 'Ordered (contract signed Dec 2025; deliveries pending)',
       role: 'Close-quarter battle 5.56 mm carbine',
-      image: '',
+      image: 'assets/images/equipment/cqb-jeet.jpg',
+      photoCredit: {"artist": "Abhiak47", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:MSMC_-_Modern_Sub_Machine_Carbine.jpg", "note": "Representative Indian CQB carbine class reference (MSMC shown; no free-licence photo of PLR Jeet CQB available on Wikimedia Commons)"},
       icon: 'gun',
       quantityNote: '40% of 4.25 lakh+ combined Army + Navy contract (Dec 2025; Army-only number source mein nahi)',
       sourceInfo: {
@@ -1067,7 +1070,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Ordered',
       status: 'Ordered (550-unit contract signed Apr 2024)',
       role: '9×19 mm close-range machine pistol',
-      image: '',
+      image: 'assets/images/equipment/taurus-t9.jpg',
+      photoCredit: {"artist": "Tomaz Silva", "license": "CC BY 3.0 br", "url": "https://commons.wikimedia.org/wiki/File:Taurus_SMT9_with_IA2_crop.jpg", "note": "Taurus SMT9 / T9 9 mm machine pistol family"},
       icon: 'gun',
       quantityNote: '550 units contracted (Apr 2024; ₹4.26 cr)',
       sourceInfo: {
@@ -1107,7 +1111,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Ordered',
       status: 'Ordered (contracts signed; deliveries starting Jul 2026)',
       role: '12-gauge semi-auto counter-drone shotgun',
-      image: '',
+      image: 'assets/images/equipment/sss-t12.jpg',
+      photoCredit: {"artist": "Richard Watt (MOD UK), cropped by User:Dvaderv2", "license": "OGL 3", "url": "https://commons.wikimedia.org/wiki/File:Benelli_M4_Combat_Shotgun_LAND-2010-104_DSC_5656_(Cropped_version).jpg", "note": "Representative 12-gauge semi-auto combat shotgun class reference (Benelli M4 shown; no free-licence photo of SSS T-12 available on Wikimedia Commons)"},
       icon: 'gun',
       quantityNote: 'Public data available nahi (multiple unit + 2 directorate contracts, 2026)',
       sourceInfo: {
@@ -1148,7 +1153,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (being replaced by Negev NG7 / Prahar)',
       role: 'Squad-level 5.56 mm light machine gun',
-      image: '',
+      image: 'assets/images/equipment/insas-lmg.jpg',
+      photoCredit: {"artist": "Supradip01", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:INSAS-LMG.jpg", "note": "5.56 mm INSAS Light Machine Gun"},
       icon: 'gun',
       quantityNote: 'Factory output (2012): 6,000/yr — total Army inventory public nahi',
       sourceInfo: {
@@ -1357,7 +1363,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (limited emergency purchase, 2019)',
       role: 'Long-range .338 Lapua Magnum sniper rifle',
-      image: '',
+      image: 'assets/images/equipment/scorpio-tgt.jpg',
+      photoCredit: {"artist": "Sgt. Patrik Orcutt", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Victrix_scorpio.jpg", "note": "Victrix Scorpio TGT .338 Lapua Magnum sniper rifle"},
       icon: 'gun',
       quantityNote: 'Public data available nahi ("limited number" emergency purchase, 2019)',
       sourceInfo: {
@@ -1565,7 +1572,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (mounts on TAR & AK-47 rifles)',
       role: 'Single-shot under-barrel 40 mm grenade launcher',
-      image: '',
+      image: 'assets/images/equipment/ubgl-40mm.jpg',
+      photoCredit: {"artist": "MarinaJord", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:40mmUBGL.jpg", "note": "40 mm Under Barrel Grenade Launcher (UBGL)"},
       icon: 'launcher',
       quantityNote: 'Public data available nahi',
       sourceInfo: {
@@ -3700,6 +3708,171 @@ window.BDA_DATA = (function () {
     "dims": "1000x667",
     "jpg_kb": 122.9,
     "webp_kb": 81.1
+  },
+  "assets/images/equipment/ugram.jpg": {
+    "commons_title": "File:INSAS 1B1 assault rifle with carry handle.jpg",
+    "note": "Representative Indian assault rifle reference (INSAS 1B1 shown for UGRAM prototype entry)",
+    "artist": "Advanced Weapons and Equipment India",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:INSAS_1B1_assault_rifle_with_carry_handle.jpg",
+    "dims": "613x163",
+    "jpg_kb": 15.7,
+    "webp_kb": 9.3
+  },
+  "assets/images/equipment/cqb-bharatforge.jpg": {
+    "commons_title": "File:DRDO-Bharat Forge CQBC.jpg",
+    "note": "DRDO–Bharat Forge Close Quarter Battle Carbine (CQBC)",
+    "artist": "Government of India",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DRDO-Bharat_Forge_CQBC.jpg",
+    "dims": "1000x412",
+    "jpg_kb": 52.6,
+    "webp_kb": 28.5
+  },
+  "assets/images/equipment/cqb-jeet.jpg": {
+    "commons_title": "File:MSMC - Modern Sub Machine Carbine.jpg",
+    "note": "Representative Indian CQB carbine class reference (MSMC shown for PLR Jeet CQB entry)",
+    "artist": "Abhiak47",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MSMC_-_Modern_Sub_Machine_Carbine.jpg",
+    "dims": "1000x542",
+    "jpg_kb": 99.4,
+    "webp_kb": 48.4
+  },
+  "assets/images/equipment/taurus-t9.jpg": {
+    "commons_title": "File:Taurus SMT9 with IA2 crop.jpg",
+    "note": "Taurus SMT9 / T9 9 mm machine pistol family",
+    "artist": "Tomaz Silva",
+    "license": "CC BY 3.0 br",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Taurus_SMT9_with_IA2_crop.jpg",
+    "dims": "1000x671",
+    "jpg_kb": 136.8,
+    "webp_kb": 80.0
+  },
+  "assets/images/equipment/sss-t12.jpg": {
+    "commons_title": "File:Benelli M4 Combat Shotgun LAND-2010-104 DSC 5656 (Cropped version).jpg",
+    "note": "Representative 12-gauge combat shotgun reference (Benelli M4 shown for SSS T-12 entry)",
+    "artist": "Richard Watt (MOD UK), cropped by User:Dvaderv2",
+    "license": "OGL 3",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Benelli_M4_Combat_Shotgun_LAND-2010-104_DSC_5656_(Cropped_version).jpg",
+    "dims": "1000x312",
+    "jpg_kb": 75.5,
+    "webp_kb": 47.5
+  },
+  "assets/images/equipment/insas-lmg.jpg": {
+    "commons_title": "File:INSAS-LMG.jpg",
+    "note": "5.56 mm INSAS Light Machine Gun",
+    "artist": "Supradip01",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:INSAS-LMG.jpg",
+    "dims": "1000x556",
+    "jpg_kb": 70.1,
+    "webp_kb": 30.1
+  },
+  "assets/images/equipment/scorpio-tgt.jpg": {
+    "commons_title": "File:Victrix scorpio.jpg",
+    "note": "Victrix Scorpio TGT .338 Lapua Magnum sniper rifle",
+    "artist": "Sgt. Patrik Orcutt",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Victrix_scorpio.jpg",
+    "dims": "1000x525",
+    "jpg_kb": 303.9,
+    "webp_kb": 274.6
+  },
+  "assets/images/equipment/ubgl-40mm.jpg": {
+    "commons_title": "File:40mmUBGL.jpg",
+    "note": "40 mm Under Barrel Grenade Launcher (UBGL)",
+    "artist": "MarinaJord",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:40mmUBGL.jpg",
+    "dims": "973x460",
+    "jpg_kb": 39.1,
+    "webp_kb": 26.4
+  },
+  "assets/images/heroes/vikram-sarabhai.jpg": {
+    "commons_title": "File:Dr. Vikram Sarabhai.jpg",
+    "note": "Archival portrait of Dr. Vikram A. Sarabhai",
+    "artist": "Jigneshnat / Wikimedia Commons",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dr._Vikram_Sarabhai.jpg",
+    "dims": "714x836",
+    "jpg_kb": 197.9,
+    "webp_kb": 153.0
+  },
+  "assets/images/heroes/satish-dhawan.jpg": {
+    "commons_title": "File:S Dhawan official Portrait ISRO.webp",
+    "note": "Official ISRO portrait of Prof. Satish Dhawan",
+    "artist": "Indian Space Research Organisation (ISRO)",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:S_Dhawan_official_Portrait_ISRO.webp",
+    "dims": "350x450",
+    "jpg_kb": 24.9,
+    "webp_kb": 10.4
+  },
+  "assets/images/heroes/tessy-thomas.jpg": {
+    "commons_title": "File:Tessy thomas.png",
+    "note": "Portrait of Dr. Tessy Thomas, Distinguished Scientist",
+    "artist": "Wikimedia Commons contributor",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tessy_thomas.png",
+    "dims": "1000x586",
+    "jpg_kb": 63.4,
+    "webp_kb": 26.8
+  },
+  "assets/images/heroes/homi-bhabha.jpg": {
+    "commons_title": "File:Homi Jehangir Bhabha 1960s.jpg",
+    "note": "1960s archival portrait of Dr. Homi J. Bhabha",
+    "artist": "Unknown (Mondadori Publishers)",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Homi_Jehangir_Bhabha_1960s.jpg",
+    "dims": "664x936",
+    "jpg_kb": 189.5,
+    "webp_kb": 162.1
+  },
+  "assets/images/heroes/gurbachan-salaria.jpg": {
+    "commons_title": "File:Captain Gurbachan Singh Salaria.jpg",
+    "note": "Official Indian Army portrait of Capt. Gurbachan Singh Salaria, PVC",
+    "artist": "Indian Army",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Captain_Gurbachan_Singh_Salaria.jpg",
+    "dims": "240x298",
+    "jpg_kb": 13.8,
+    "webp_kb": 10.6
+  },
+  "assets/logos/indian-army.svg": {
+    "commons_title": "File:Indian Army Insignia circular.svg",
+    "note": "Official circular emblem of the Indian Army (educational archive identification only)",
+    "artist": "Indian Army",
+    "license": "Official institutional insignia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Army_Insignia_circular.svg"
+  },
+  "assets/logos/indian-airforce.svg": {
+    "commons_title": "File:Indian Air Force Crest.svg",
+    "note": "Official crest of the Indian Air Force (educational archive identification only)",
+    "artist": "Indian Air Force",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Air_Force_Crest.svg"
+  },
+  "assets/logos/indian-navy.svg": {
+    "commons_title": "File:Indian Navy Insignia (2022).svg",
+    "note": "Official 2022 crest of the Indian Navy (educational archive identification only)",
+    "artist": "Indian Navy",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Navy_Insignia_(2022).svg"
+  },
+  "assets/logos/iaf-roundel.svg": {
+    "commons_title": "File:Roundel of India.svg",
+    "note": "Indian Air Force tricolour roundel",
+    "artist": "Nichalp",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Roundel_of_India.svg"
+  },
+  "assets/logos/isro.svg": {
+    "commons_title": "File:Indian Space Research Organisation Logo.svg",
+    "note": "Indian Space Research Organisation emblem",
+    "artist": "ISRO",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Space_Research_Organisation_Logo.svg"
   }
 };
 

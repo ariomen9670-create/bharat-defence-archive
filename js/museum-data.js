@@ -610,13 +610,14 @@ window.BDA_MUSEUM = (function () {
       rank: 'Physicist & Founding Chairman, ISRO',
       service: 'Space & Scientific Research',
       lifespan: '12 Aug 1919 – 30 Dec 1971',
-      image: null,
-      initials: 'VS',
+      image: 'assets/images/heroes/vikram-sarabhai.jpg',
+      alt: 'Archival portrait of Dr. Vikram A. Sarabhai',
       shortBio: 'Widely regarded as the Father of India’s Space Programme; established PRL and led ISRO’s founding vision.',
       contributions: 'Championed using satellites for education, communication, meteorology, and national development; helped establish the Physical Research Laboratory (1947), Space Applications Centre (1963), and IIM Ahmedabad.',
       achievements: ['Padma Vibhushan (Posthumous, 1972)', 'Padma Bhushan (1966)', 'Shanti Swarup Bhatnagar Prize (1962)'],
       context: 'His pragmatic philosophy anchored Indian space technology in solving real societal and humanitarian challenges.',
-      source: { label: 'Britannica & ISRO Public Archives', url: 'https://www.britannica.com/biography/Vikram-Sarabhai' }
+      source: { label: 'Britannica & ISRO Public Archives', url: 'https://www.britannica.com/biography/Vikram-Sarabhai' },
+      photoCredit: 'Jigneshnat / Wikimedia Commons · Public domain'
     },
     {
       id: 'satish-dhawan',
@@ -625,13 +626,14 @@ window.BDA_MUSEUM = (function () {
       rank: 'Aerospace Engineer & Chairman, ISRO',
       service: 'IISc / ISRO',
       lifespan: '25 Sep 1920 – 3 Jan 2002',
-      image: null,
-      initials: 'SD',
+      image: 'assets/images/heroes/satish-dhawan.jpg',
+      alt: 'Official ISRO portrait of Prof. Satish Dhawan',
       shortBio: 'Pioneering aerospace scientist who directed IISc Bengaluru and led ISRO (1972–1984) through India’s early satellite era.',
       contributions: 'Established India’s first supersonic wind tunnel at IISc, pioneered boundary-layer turbulence research, and oversaw Aryabhata (1975), SLV-3 / Rohini (1980), INSAT, and IRS satellite foundations.',
       achievements: ['Padma Vibhushan (1981)', 'ISRO Sriharikota Centre named SDSC in his honour'],
       context: 'Remembered globally for ethical leadership — personally accepting responsibility for setbacks while crediting teams for triumphs.',
-      source: { label: 'ISRO URSC Official Monograph', url: 'https://www.ursc.gov.in/science-promotion/books/pdf/04_Prof.Satish_Dhawan_Prasad.pdf' }
+      source: { label: 'ISRO URSC Official Monograph', url: 'https://www.ursc.gov.in/science-promotion/books/pdf/04_Prof.Satish_Dhawan_Prasad.pdf' },
+      photoCredit: 'ISRO · GODL-India'
     },
     {
       id: 'tessy-thomas',
@@ -640,13 +642,14 @@ window.BDA_MUSEUM = (function () {
       rank: 'Distinguished Scientist (Retd)',
       service: 'DRDO (Aeronautical Systems)',
       lifespan: 'Born April 1963',
-      image: null,
-      initials: 'TT',
+      image: 'assets/images/heroes/tessy-thomas.jpg',
+      alt: 'Portrait of Dr. Tessy Thomas, Distinguished Scientist',
       shortBio: 'Former Director General (Aeronautical Systems), DRDO, and the first woman scientist to head an Indian missile programme.',
       contributions: 'Contributed for over three decades to guidance science, trajectory simulation, and mission design at DRDO, leading major research teams at the Advanced Systems Laboratory and Aeronautical Systems cluster.',
       achievements: ['Former DG, Aeronautical Systems (DRDO)', 'Agni Self-Reliance Award (2001)', 'Multiple Honorary Doctorates'],
       context: 'Widely recognised as a role model for women in Indian STEM, aerospace research, and scientific leadership.',
-      source: { label: 'IIT Kanpur Convocation Profile', url: 'https://www.iitk.ac.in/doaa/convocation/data/Profile_Dr._Tessi_Thomas.pdf' }
+      source: { label: 'IIT Kanpur Convocation Profile', url: 'https://www.iitk.ac.in/doaa/convocation/data/Profile_Dr._Tessi_Thomas.pdf' },
+      photoCredit: 'Wikimedia Commons · CC BY-SA 3.0'
     },
     {
       id: 'homi-bhabha',
@@ -655,13 +658,14 @@ window.BDA_MUSEUM = (function () {
       rank: 'Nuclear Physicist & Institution Builder',
       service: 'Atomic Energy Commission / TIFR',
       lifespan: '30 Oct 1909 – 24 Jan 1966',
-      image: null,
-      initials: 'HB',
+      image: 'assets/images/heroes/homi-bhabha.jpg',
+      alt: '1960s archival portrait of Dr. Homi J. Bhabha',
       shortBio: 'Founding architect of India’s atomic research institutions and modern scientific infrastructure.',
       contributions: 'Established the Tata Institute of Fundamental Research (TIFR) and the Atomic Energy Establishment at Trombay (later renamed Bhabha Atomic Research Centre), mentoring an entire generation of Indian physicists.',
       achievements: ['Padma Bhushan (1954)', 'Fellow of the Royal Society (FRS)', 'BARC named in his honour'],
       context: 'Advocated domestic scientific capability so independent India could harness physics and energy for long-term national development.',
-      source: { label: 'Public Historical Records (DAE / IISc)', url: 'https://www.drishtiias.com/blog/homi-bhabha-and-his-contributions' }
+      source: { label: 'Public Historical Records (DAE / IISc)', url: 'https://www.drishtiias.com/blog/homi-bhabha-and-his-contributions' },
+      photoCredit: 'Mondadori Publishers · Public domain'
     },
     {
       id: 'gurbachan-salaria',
@@ -670,13 +674,14 @@ window.BDA_MUSEUM = (function () {
       rank: 'Captain',
       service: 'Indian Army (3/1 Gorkha Rifles · UN ONUC)',
       lifespan: '29 Nov 1935 – 5 Dec 1961',
-      image: null,
-      initials: 'GS',
+      image: 'assets/images/heroes/gurbachan-salaria.jpg',
+      alt: 'Official Indian Army portrait of Captain Gurbachan Singh Salaria, PVC',
       shortBio: 'The first NDA alumnus and the only UN Peacekeeper to be awarded India’s Param Vir Chakra.',
       contributions: 'Serving with India’s 99th Infantry Brigade under the United Nations Operation in the Congo (ONUC), he led his unit during Operation Unokat on 5 December 1961 to prevent the encirclement of UN Headquarters in Élisabethville.',
       achievements: ['Param Vir Chakra (Posthumous, 1961)', 'First NDA Alumnus PVC', 'Only UN Peacekeeper PVC'],
       context: 'In January 2023, one of 21 islands in the Andaman & Nicobar group named after PVC awardees was dedicated as Salaria Island.',
-      source: { label: 'District Pathankot Official Portal (Govt of Punjab)', url: 'https://pathankot.nic.in/important-personality/' }
+      source: { label: 'District Pathankot Official Portal (Govt of Punjab)', url: 'https://pathankot.nic.in/important-personality/' },
+      photoCredit: 'Indian Army · GODL-India'
     },
     {
       id: 'indian-un-peacekeepers',
@@ -1175,6 +1180,225 @@ window.BDA_MUSEUM = (function () {
     }
   ];
 
+  /**
+   * 10 Clean Category Cards for the Homepage Curved-Gallery Stage.
+   * Clicking any card opens a nested sub-category drill-down menu
+   * instead of mixing tanks, ships, and rifles directly in the center stage.
+   */
+  const CATEGORY_CARDS = [
+    {
+      id: 'cat-army',
+      code: 'INDIAN ARMY',
+      name: 'Indian Army',
+      kicker: 'LAND FORCES · 9 SUB-CATEGORIES · 45 PLATFORMS',
+      image: 'assets/images/categories/cat-army.jpg',
+      logo: 'assets/logos/indian-army.svg',
+      url: 'pages/army.html',
+      cta: 'OPEN ARMY ARCHIVE →',
+      secondaryUrl: 'pages/army.html?tab=overview',
+      secondaryLabel: 'OVERVIEW & HADR',
+      desc: 'Explore the Indian Army cleanly by nested category — Small Arms, Launchers, Tanks, Artillery, Missiles, Air Defence, Drones, and institutional HADR heritage.',
+      subcategories: [
+        { label: 'Overview & HADR', meta: 'Commands · Traditions · Relief', url: 'pages/army.html?tab=overview' },
+        { label: 'Small Arms & Guns', meta: '26 verified platforms', url: 'pages/army.html?cat=Small+Arms+%26+Guns' },
+        { label: 'Launchers', meta: '4 systems (UBGL & Anti-armour)', url: 'pages/army.html?cat=Launchers' },
+        { label: 'Tanks', meta: '2 Main Battle Tanks', url: 'pages/army.html?cat=Tanks' },
+        { label: 'Armoured Vehicles', meta: '2 Infantry carriers', url: 'pages/army.html?cat=Armoured+Vehicles' },
+        { label: 'Artillery & Rockets', meta: '4 Howitzers & MLRS', url: 'pages/army.html?cat=Artillery+%26+Rockets' },
+        { label: 'Missile Systems', meta: '3 Strategic & tactical', url: 'pages/army.html?cat=Missile+Systems' },
+        { label: 'Air Defence Systems', meta: '2 SAM shields', url: 'pages/army.html?cat=Air+Defence+Systems' },
+        { label: 'Drones & UAVs', meta: '1 Reconnaissance UAV', url: 'pages/army.html?cat=Drones+%26+UAVs' },
+        { label: 'Military Transport', meta: '1 Logistics fleet', url: 'pages/army.html?cat=Military+Transport' }
+      ]
+    },
+    {
+      id: 'cat-airforce',
+      code: 'AIR FORCE',
+      name: 'Indian Air Force',
+      kicker: 'AIR & SPACE · 5 SUB-CATEGORIES · 11 PLATFORMS',
+      image: 'assets/images/categories/cat-airforce.jpg',
+      logo: 'assets/logos/indian-airforce.svg',
+      url: 'pages/airforce.html',
+      cta: 'OPEN IAF ARCHIVE →',
+      secondaryUrl: 'pages/airforce.html?tab=overview',
+      secondaryLabel: 'OVERVIEW & HADR',
+      desc: 'Browse the Indian Air Force neatly by role — Fighter Jets, Strategic Airlift, High-Altitude Helicopters, Airborne Radars, Missiles, and ISRO Gaganyaan heritage.',
+      subcategories: [
+        { label: 'Overview & HADR', meta: 'Commands · Airlift · Space', url: 'pages/airforce.html?tab=overview' },
+        { label: 'Fighter Aircraft', meta: '4 Multi-role jets', url: 'pages/airforce.html?cat=Fighter+Aircraft' },
+        { label: 'Transport Aircraft', meta: '2 Heavy & tactical airlift', url: 'pages/airforce.html?cat=Transport+Aircraft' },
+        { label: 'Helicopters', meta: '3 Attack & heavy-lift', url: 'pages/airforce.html?cat=Helicopters' },
+        { label: 'Airborne Surveillance & Radar', meta: '1 Indigenous AEW&C', url: 'pages/airforce.html?cat=Airborne+Surveillance+%26+Radar' },
+        { label: 'Missile Systems', meta: '1 Indigenous BVRAAM', url: 'pages/airforce.html?cat=Missile+Systems' }
+      ]
+    },
+    {
+      id: 'cat-navy',
+      code: 'INDIAN NAVY',
+      name: 'Indian Navy',
+      kicker: 'MARITIME · 5 SUB-CATEGORIES · 10 PLATFORMS',
+      image: 'assets/images/categories/cat-navy.jpg',
+      logo: 'assets/logos/indian-navy.svg',
+      url: 'pages/navy.html',
+      cta: 'OPEN NAVY ARCHIVE →',
+      secondaryUrl: 'pages/navy.html?tab=overview',
+      secondaryLabel: 'OVERVIEW & HADR',
+      desc: 'Navigate India’s blue-water Navy by fleet category — Aircraft Carriers, Destroyers, Stealth Frigates, Submarines, Maritime Aviation, and Indian Ocean HADR.',
+      subcategories: [
+        { label: 'Overview & HADR', meta: 'Commands · Hydrography · Relief', url: 'pages/navy.html?tab=overview' },
+        { label: 'Aircraft Carriers', meta: '2 Flagship carriers', url: 'pages/navy.html?cat=Aircraft+Carriers' },
+        { label: 'Destroyers', meta: '2 Guided-missile classes', url: 'pages/navy.html?cat=Destroyers' },
+        { label: 'Frigates & Corvettes', meta: '2 Stealth & ASW classes', url: 'pages/navy.html?cat=Frigates+%26+Corvettes' },
+        { label: 'Submarines', meta: '2 Strategic & conventional', url: 'pages/navy.html?cat=Submarines' },
+        { label: 'Naval Aircraft & Helicopters', meta: '2 Maritime patrol & ASW', url: 'pages/navy.html?cat=Naval+Aircraft+%26+Helicopters' }
+      ]
+    },
+    {
+      id: 'cat-science',
+      code: 'DEF SCIENCE',
+      name: 'Defence Science & Innovation',
+      kicker: 'EDUCATION · 8 RESEARCH DOMAINS · R&D',
+      image: 'assets/images/categories/cat-science.jpg',
+      logo: 'assets/logos/isro.svg',
+      url: 'pages/science.html',
+      cta: 'EXPLORE ALL 8 DOMAINS →',
+      secondaryUrl: 'pages/sources.html#institutions',
+      secondaryLabel: 'R&D INSTITUTIONS',
+      desc: 'High-level, non-operational explainers covering aerospace, radar, satellites, AI, robotics, cybersecurity awareness, research labs, and Aatmanirbhar Bharat innovation.',
+      subcategories: [
+        { label: 'Aerospace Engineering', meta: 'Composites · Flight control', url: 'pages/science.html#topic-aerospace-engineering' },
+        { label: 'Radar & Communications', meta: 'Spectrum · Phased array', url: 'pages/science.html#topic-radar-communications' },
+        { label: 'Defence Institutions', meta: 'DRDO · HAL · iDEX', url: 'pages/science.html#topic-defence-institutions' },
+        { label: 'Satellite Technology', meta: 'NavIC · Earth observation', url: 'pages/science.html#topic-satellite-technology' },
+        { label: 'Artificial Intelligence', meta: 'Diagnostics · Maintenance', url: 'pages/science.html#topic-ai-research' },
+        { label: 'Robotics & Assistive', meta: 'Rescue · Inspection', url: 'pages/science.html#topic-robotics-autonomous' },
+        { label: 'Cybersecurity Awareness', meta: 'Hygiene · CERT-In', url: 'pages/science.html#topic-cybersecurity-awareness' },
+        { label: 'Indigenous Innovation', meta: 'Startups · Shipyards', url: 'pages/science.html#topic-indigenous-innovation' }
+      ]
+    },
+    {
+      id: 'cat-equipment',
+      code: 'EQUIPMENT',
+      name: 'Full Equipment Catalogue',
+      kicker: '66 PLATFORMS · ALL 66 PHOTOGRAPHED · SEARCH & FILTER',
+      image: 'assets/images/categories/cat-equipment.jpg',
+      logo: null,
+      url: 'pages/equipment.html',
+      cta: 'OPEN FULL CATALOGUE →',
+      secondaryUrl: 'pages/equipment.html?service=army',
+      secondaryLabel: 'ARMY CATALOGUE (45)',
+      desc: 'Search and filter every restored platform across Indian Army, Air Force, and Navy with status badges, photo attributions, and complete source-linked dossiers.',
+      subcategories: [
+        { label: 'All Platforms', meta: '66 photographed entries', url: 'pages/equipment.html' },
+        { label: 'Indian Army', meta: '45 platforms · 9 categories', url: 'pages/equipment.html?service=army' },
+        { label: 'Indian Air Force', meta: '11 platforms · 5 categories', url: 'pages/equipment.html?service=airforce' },
+        { label: 'Indian Navy', meta: '10 platforms · 5 categories', url: 'pages/equipment.html?service=navy' },
+        { label: 'In Service', meta: 'Active inventory', url: 'pages/equipment.html?status=In+service' },
+        { label: 'Ordered / Planned', meta: 'Contracted & upcoming', url: 'pages/equipment.html?status=Ordered' }
+      ]
+    },
+    {
+      id: 'cat-heroes',
+      code: 'HEROES',
+      name: 'Heroes of Bharat',
+      kicker: '14 VERIFIED PROFILES · ALL 14 PORTRAITS',
+      image: 'assets/images/categories/cat-heroes.jpg',
+      logo: null,
+      url: 'pages/heroes.html',
+      cta: 'VIEW ALL 14 PROFILES →',
+      secondaryUrl: 'pages/history.html#gallantry-awards',
+      secondaryLabel: 'GALLANTRY AWARDS',
+      desc: 'Honouring five-star military leaders, Param Vir Chakra awardees, pioneering scientists, nation builders, and UN peacekeepers with verified biographies and portraits.',
+      subcategories: [
+        { label: 'Military Leaders', meta: 'Cariappa · Manekshaw · Arjan Singh · Katari', url: 'pages/heroes.html?group=Military+Leaders' },
+        { label: 'Gallantry Awardees', meta: 'Somnath Sharma · Vikram Batra · Yogendra Yadav', url: 'pages/heroes.html?group=Gallantry+Award+Recipients' },
+        { label: 'Defence Scientists', meta: 'Kalam · Sarabhai · Dhawan · Tessy Thomas', url: 'pages/heroes.html?group=Defence+Scientists' },
+        { label: 'National Contributors', meta: 'Dr. Homi J. Bhabha', url: 'pages/heroes.html?group=National+Contributors' },
+        { label: 'UN Peacekeepers', meta: 'Capt. Salaria PVC · Contingents', url: 'pages/heroes.html?group=Peacekeeping+%26+Humanitarian+Contributors' }
+      ]
+    },
+    {
+      id: 'cat-history',
+      code: 'TIMELINE',
+      name: 'Interactive History Timeline',
+      kicker: '1947–2026 · 25 MILESTONES · FILTERABLE',
+      image: 'assets/images/categories/cat-history.jpg',
+      logo: null,
+      url: 'pages/history.html',
+      cta: 'OPEN FULL TIMELINE →',
+      secondaryUrl: 'pages/history.html#defence-days',
+      secondaryLabel: 'DEFENCE DAYS',
+      desc: 'Travel chronologically through India’s post-Independence defence history, institutional milestones, space and science breakthroughs, and gallantry honours.',
+      subcategories: [
+        { label: 'All Milestones (1947–2026)', meta: '25 verified events', url: 'pages/history.html' },
+        { label: 'Historical', meta: 'Defining campaigns & moments', url: 'pages/history.html?cat=Historical' },
+        { label: 'Institutional', meta: 'Commands, CDS, NDA, SPARSH', url: 'pages/history.html?cat=Institutional' },
+        { label: 'Defence Science', meta: 'ISRO, DRDO, INS Vikrant', url: 'pages/history.html?cat=Defence+Science' },
+        { label: 'Gallantry & Awards', meta: 'PVC, Ashoka Chakra history', url: 'pages/history.html?cat=Gallantry+%26+Awards' },
+        { label: 'National Events & HADR', meta: 'Relief & humanitarian missions', url: 'pages/history.html?cat=National+Events' }
+      ]
+    },
+    {
+      id: 'cat-news',
+      code: 'NEWS FEED',
+      name: 'Curated Verified News',
+      kicker: '6 CATEGORIES · DATED & SOURCE-LINKED',
+      image: 'assets/images/categories/cat-news.jpg',
+      logo: null,
+      url: 'pages/news.html',
+      cta: 'OPEN NEWS ARCHIVE →',
+      secondaryUrl: 'pages/news.html#official-handles',
+      secondaryLabel: 'OFFICIAL X FEEDS',
+      desc: 'Static curated summaries of official PIB, MoD, and Armed Forces announcements — clearly dated, never fabricated, always linked directly to primary sources.',
+      subcategories: [
+        { label: 'Defence Policy', meta: 'Reforms & official briefs', url: 'pages/news.html?cat=Defence+Policy' },
+        { label: 'Research & Innovation', meta: 'DRDO · iDEX · Industry', url: 'pages/news.html?cat=Research+%26+Innovation' },
+        { label: 'National Security Developments', meta: 'High-level reporting', url: 'pages/news.html?cat=National+Security+Developments' },
+        { label: "Veterans' Welfare", meta: 'SPARSH & support updates', url: 'pages/news.html?cat=Veterans%27+Welfare' },
+        { label: 'Humanitarian Missions', meta: 'HADR & relief ops', url: 'pages/news.html?cat=Humanitarian+Missions' },
+        { label: 'Official Announcements', meta: 'Commissioning & transitions', url: 'pages/news.html?cat=Official+Announcements' }
+      ]
+    },
+    {
+      id: 'cat-sources',
+      code: 'SOURCES',
+      name: 'Sources, Institutions & Credits',
+      kicker: 'PIB · MOD · DRDO · ISRO · COMMONS CREDITS',
+      image: 'assets/images/categories/cat-sources.jpg',
+      logo: null,
+      url: 'pages/sources.html',
+      cta: 'VIEW ALL SOURCES →',
+      secondaryUrl: 'pages/sources.html#credits',
+      secondaryLabel: 'PHOTO CREDITS',
+      desc: 'Transparent citations for every factual reference, public institution directory, official emblem acknowledgements, and full Wikimedia Commons licence credits.',
+      subcategories: [
+        { label: 'Official Portals', meta: 'PIB · MoD · DRDO · ISRO · UN', url: 'pages/sources.html' },
+        { label: 'Research Institutions', meta: 'Labs, shipyards & memorials', url: 'pages/sources.html#institutions' },
+        { label: 'Media & Photo Credits', meta: '66 equipment · 14 heroes · 5 SVGs', url: 'pages/sources.html#credits' },
+        { label: 'Join Pathways', meta: 'Public academy info', url: 'pages/about.html' }
+      ]
+    },
+    {
+      id: 'cat-about',
+      code: 'ABOUT BDA',
+      name: 'About, Policy & Search',
+      kicker: 'INDEPENDENT EDUCATIONAL DIGITAL MUSEUM',
+      image: 'assets/images/categories/cat-about.jpg',
+      logo: null,
+      url: 'pages/about.html',
+      cta: 'ABOUT THIS ARCHIVE →',
+      secondaryUrl: 'pages/search.html',
+      secondaryLabel: 'GLOBAL SEARCH',
+      desc: 'Learn about the mission, editorial standards, non-affiliation disclaimer, bookmark features, and search across the entire Bharat Defence Archive.',
+      subcategories: [
+        { label: 'Global Search', meta: 'Search science, heroes, history & gear', url: 'pages/search.html' },
+        { label: 'Mission & Editorial Policy', meta: 'Fact verification standards', url: 'pages/about.html' },
+        { label: 'Sources & Attribution', meta: 'Full transparency directory', url: 'pages/sources.html' },
+        { label: 'Full Equipment Catalogue', meta: '66 restored platforms', url: 'pages/equipment.html' }
+      ]
+    }
+  ];
+
   function buildSearchIndex() {
     const items = [];
     SCIENCE_TOPICS.forEach((t) => {
@@ -1237,11 +1461,24 @@ window.BDA_MUSEUM = (function () {
         keywords: `${n.category} ${n.source}`
       });
     });
+    if (typeof window !== 'undefined' && window.BDA_DATA && Array.isArray(window.BDA_DATA.EQUIPMENT)) {
+      window.BDA_DATA.EQUIPMENT.forEach((eq) => {
+        items.push({
+          id: `equip:${eq.id}`,
+          type: 'Equipment',
+          title: eq.name,
+          desc: `${eq.serviceLabel} · ${eq.category} — ${eq.shortDesc}`,
+          url: `pages/equipment.html?id=${encodeURIComponent(eq.id)}`,
+          keywords: `${eq.code} ${eq.subType || ''} ${eq.origin} ${eq.manufacturer} ${eq.statusTag || ''}`
+        });
+      });
+    }
     return items;
   }
 
   return {
     LAST_REVIEWED,
+    CATEGORY_CARDS,
     SCIENCE_TOPICS,
     INSTITUTIONS,
     SERVICE_EDUCATION,

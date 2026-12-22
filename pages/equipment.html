@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moved to Defence Science &amp; Innovation — Bharat Defence Archive</title>
-  <meta name="description" content="This archive has replaced detailed weapon catalogues with Defence Science &amp; Innovation — an educational, non-operational knowledge hub." />
-  <meta http-equiv="refresh" content="6;url=science.html" />
+  <title>All Equipment &amp; Weapons (66 Platforms) — Bharat Defence Archive</title>
+  <meta name="description" content="Search and filter all 66 photographed Indian Armed Forces platforms — small arms, launchers, tanks, artillery, missiles, fighters, helicopters, warships, submarines, and drones." />
   <meta name="theme-color" content="#0B1F3A" />
-  <link rel="canonical" href="https://ariomen9670-create.github.io/bharat-defence-archive/pages/science.html" />
+  <link rel="canonical" href="https://ariomen9670-create.github.io/bharat-defence-archive/pages/equipment.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bharat Defence Archive" />
+  <meta property="og:title" content="All Equipment &amp; Weapons (66 Platforms) — Bharat Defence Archive" />
+  <meta property="og:description" content="Search and filter 66 photographed Indian Armed Forces platforms with status tags, Wikimedia Commons credits, and source-linked dossiers." />
+  <meta property="og:url" content="https://ariomen9670-create.github.io/bharat-defence-archive/pages/equipment.html" />
+  <meta property="og:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/pinaka.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,26 +25,130 @@
 <body class="archive-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header id="museum-header"></header>
+
   <main id="main-content" class="container">
-    <div class="error-404-wrap" style="min-height:60vh;">
-      <div class="eyebrow">ARCHIVE UPDATE · EDUCATIONAL FOCUS</div>
-      <h1 style="font-family:var(--font-display);font-size:clamp(26px,3.8vw,44px);margin:0.5rem 0 1rem;">Section Moved to Defence Science &amp; Innovation</h1>
-      <p style="max-width:60ch;color:var(--text-soft);margin:0 0 1.8rem;">
-        To focus strictly on educational, non-operational knowledge, Bharat Defence Archive has replaced detailed weapon catalogues with <strong>Defence Science &amp; Innovation</strong> and a <strong>Global Archive Search</strong> covering articles, historical events, personalities, and institutions.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:0.8rem;justify-content:center;">
-        <a class="btn-primary" href="science.html">Open Defence Science &amp; Innovation →</a>
-        <a class="btn-ghost" href="search.html">Global Archive Search</a>
+    <div id="breadcrumbs"></div>
+    <section id="dossier-view" style="display: none;"></section>
+
+    <section id="catalog-view">
+      <div class="page-hero">
+        <div>
+          <div class="eyebrow">TRI-SERVICE CATALOGUE · 66 / 66 PHOTOGRAPHED</div>
+          <h1 style="font-family:var(--font-display);letter-spacing:0.04em;">All Weapons &amp; Equipment</h1>
+          <p>
+            Complete restored catalogue of rifles, carbines, LMGs, snipers, launchers, tanks, armoured vehicles, artillery, missiles, fighter jets, helicopters, warships, submarines, and drones — every entry photographed with status tags, attribution credits, and public source links.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+            <a class="btn-ghost" href="army.html">Army Categories (45) →</a>
+            <a class="btn-ghost" href="airforce.html">Air Force Categories (11) →</a>
+            <a class="btn-ghost" href="navy.html">Navy Categories (10) →</a>
+          </div>
+        </div>
+        <aside class="hero-meta-box">
+          <div><span>Total Platforms</span><strong>66 Platforms</strong></div>
+          <div><span>Media Coverage</span><strong>66 / 66 Photos (0 Missing)</strong></div>
+          <div><span>Branch Split</span><strong>Army 45 · IAF 11 · Navy 10</strong></div>
+          <div><span>Transparency</span><strong>Official &amp; Commons Credits</strong></div>
+        </aside>
       </div>
-      <p style="font-size:12.5px;color:var(--text-mute);margin-top:1.25rem;">You will be redirected to Defence Science &amp; Innovation in a few seconds.</p>
-    </div>
+
+      <div class="filter-bar" role="search" aria-label="Filter defence equipment">
+        <div class="filter-group">
+          <label for="filter-search">Search Name</label>
+          <input id="filter-search" type="search" placeholder="e.g. AK-203, BrahMos, Tejas..." autocomplete="off" />
+        </div>
+        <div class="filter-group">
+          <label for="filter-service">Force</label>
+          <select id="filter-service">
+            <option value="all">All Forces</option>
+            <option value="army">Indian Army (45)</option>
+            <option value="airforce">Indian Air Force (11)</option>
+            <option value="navy">Indian Navy (10)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="all">All Statuses</option>
+            <option value="In service">In service</option>
+            <option value="Ordered">Ordered</option>
+            <option value="Trials">Trials</option>
+            <option value="Development">Development</option>
+            <option value="Planned">Planned</option>
+            <option value="Legacy">Legacy</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-manufacturer">Maker</label>
+          <select id="filter-manufacturer">
+            <option value="all">All Makers</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-year">Year</label>
+          <select id="filter-year">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-sort">Sort</label>
+          <select id="filter-sort">
+            <option value="alpha-asc">Name A → Z</option>
+            <option value="alpha-desc">Name Z → A</option>
+            <option value="year-desc">Newest First</option>
+            <option value="year-asc">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <div id="filter-count" class="filter-count" aria-live="polite" style="margin: 0;">LOADING...</div>
+        <button id="filter-reset" class="btn-ghost" type="button">Reset Filters</button>
+      </div>
+
+      <div id="equipment-results" class="equip-grid"></div>
+
+      <div class="disclaimer-box">
+        <strong>Note on Images &amp; Sources:</strong> All figures come from publicly available non-classified sources (MoD, PIB, DRDO, HAL, Armed Forces portals, and reputable news reports). Where Wikimedia Commons does not carry a free-licence photo of a specific serial model (<em>UGRAM</em>, <em>PLR Jeet CQB</em>, <em>SSS T-12</em>), a clearly labelled representative class reference is displayed. Full credits appear on <a class="ui-link" href="sources.html#credits">Sources &amp; Credits</a>.
+      </div>
+    </section>
+
+    <div id="equipment-related"></div>
   </main>
+
   <footer id="museum-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
   <script src="../js/museum-data.js"></script>
   <script src="../js/museum-ui.js"></script>
+  <script src="../js/filters.js"></script>
   <script>
-    window.BDA_MUSEUM_UI.renderHeader('science');
+    window.BDA_MUSEUM_UI.renderHeader('equipment');
     window.BDA_MUSEUM_UI.renderFooter();
+    const params = new URLSearchParams(window.location.search);
+    const idParam = params.get('id');
+    const item = idParam && window.BDA_DATA ? window.BDA_DATA.getById(idParam) : null;
+    if (item) {
+      window.BDA_MUSEUM_UI.renderBreadcrumbs([
+        { label: 'Home', href: 'index.html' },
+        { label: 'Equipment', href: 'pages/equipment.html' },
+        { label: item.serviceLabel, href: `pages/${item.service}.html` },
+        { label: item.name }
+      ]);
+    } else {
+      window.BDA_MUSEUM_UI.renderBreadcrumbs([
+        { label: 'Home', href: 'index.html' },
+        { label: 'All Equipment (66)' }
+      ]);
+    }
+    window.BDA_MUSEUM_UI.renderRelatedArticles('equipment-related', 'art-defence-rnd');
   </script>
 </body>
 </html>

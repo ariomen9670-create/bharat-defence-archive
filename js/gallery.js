@@ -13,8 +13,8 @@
 (function () {
   'use strict';
 
-  if (typeof THREE === 'undefined' || !window.BDA_DATA) {
-    console.warn('Three.js or BDA_DATA missing — displaying accessible fallback gallery.');
+  if (typeof THREE === 'undefined' || !window.BDA_MUSEUM || !Array.isArray(window.BDA_MUSEUM.CATEGORY_CARDS)) {
+    console.warn('Three.js or BDA_MUSEUM.CATEGORY_CARDS missing — displaying accessible fallback gallery.');
     const fw = document.getElementById('webgl-fallback');
     const c = document.getElementById('gl-canvas');
     if (fw) fw.classList.add('active');
@@ -22,7 +22,7 @@
     return;
   }
 
-  const items = window.BDA_DATA.getGalleryItems(); // 10 featured defence systems
+  const items = window.BDA_MUSEUM.CATEGORY_CARDS; // 10 clean top-level museum & branch categories
   const COUNT = items.length;
   const COPIES = 3;
   const TOTAL = COUNT * COPIES; // 30 meshes
@@ -57,13 +57,13 @@
   const fallbackGrid = document.getElementById('webgl-fallback-grid');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Populate keyboard/screen-reader index of all 10 featured cards
+  // Populate keyboard/screen-reader index of all 10 top-level categories
   if (srLinksEl) {
     items.forEach((item, idx) => {
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = `${item.name} — ${item.serviceLabel} (${item.category})`;
+      btn.textContent = `${item.name} — ${item.kicker}`;
       btn.addEventListener('click', () => openDetail(idx));
       li.appendChild(btn);
       srLinksEl.appendChild(li);
@@ -74,17 +74,16 @@
     if (!fallbackWrap || !fallbackGrid) return;
     fallbackGrid.innerHTML = items.map((item) => `
       <article class="equip-card">
-        <a href="pages/${encodeURIComponent(item.service)}.html" class="equip-thumb" aria-label="Explore ${item.serviceLabel.replace(/"/g, '&quot;')} educational overview">
+        <a href="${item.url}" class="equip-thumb" aria-label="Open ${item.name.replace(/"/g, '&quot;')}">
           <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" loading="lazy" />
-          <span class="equip-service-tag">${item.serviceLabel}</span>
+          <span class="equip-service-tag">${item.code}</span>
         </a>
         <div class="equip-body">
-          <div class="equip-meta"><span>${item.origin}</span><span>${item.yearIntroduced}</span></div>
+          <div class="equip-meta"><span>${item.subcategories.length} Sub-categories</span></div>
           <h3>${item.name}</h3>
-          <p>${item.shortDesc}</p>
+          <p>${item.desc}</p>
           <div class="equip-foot">
-            <span style="color: var(--mute);">${item.manufacturer}</span>
-            <a class="ui-link" href="pages/science.html">Science &amp; Tech →</a>
+            <a class="ui-link" href="${item.url}">${item.cta}</a>
           </div>
         </div>
       </article>
@@ -814,7 +813,7 @@
     const steps = 3 + Math.floor(Math.random() * 4);
     target += steps * PITCH_N;
     blip(220, 0.08, 0.045);
-    showToast(`JUMPED +${steps} SYSTEMS`);
+    showToast(`JUMPED +${steps} CATEGORIES`);
   }
   crossWrap.addEventListener('click', jumpCross);
   crossWrap.addEventListener('keydown', (e) => {
@@ -848,7 +847,7 @@
   portalBtn.addEventListener('click', openPortal);
   portalClose.addEventListener('click', closePortal);
 
-  // Detail Overlay with 5×7 vanishing dark-block grid
+  // Detail Overlay with 5×7 vanishing dark-block grid (Nested Sub-Category Drill-Down)
   let blockTimers = [];
   function openDetail(itemIdx) {
     const item = items[itemIdx];
@@ -857,31 +856,32 @@
     overlayOpen = true;
     blip(440, 0.06, 0.04);
 
-    detailKicker.textContent = `ARCHIVE EXHIBIT ${String(itemIdx + 1).padStart(2, '0')} / ${COUNT} · ${item.serviceLabel.toUpperCase()}`;
-    detailTitle.textContent = item.code;
-    detailDesc.textContent = item.shortDesc;
+    detailKicker.textContent = `CATEGORY ${String(itemIdx + 1).padStart(2, '0')} / ${COUNT} · ${item.kicker}`;
+    detailTitle.textContent = item.name.toUpperCase();
+    detailDesc.textContent = item.desc;
     detailImg.onerror = () => {
       detailImg.onerror = null;
       detailImg.src = item.image;
     };
     detailImg.src = toWebp(item.image);
     detailImg.alt = item.name;
-    detailDossierLink.href = 'pages/science.html';
-    detailServiceLink.href = `pages/${item.service}.html`;
-    detailServiceLink.textContent = `${item.serviceLabel.toUpperCase()} OVERVIEW`;
-    detailNote.textContent = `Educational archive exhibit (non-operational overview). Independent public reference — not affiliated with the Government of India or Armed Forces.`;
+    detailDossierLink.href = item.url;
+    detailDossierLink.textContent = item.cta;
+    detailServiceLink.href = item.secondaryUrl;
+    detailServiceLink.textContent = item.secondaryLabel;
+    detailNote.textContent = 'Select any nested sub-category above to jump straight into that focused section. Independent educational archive — not affiliated with the Government of India or Armed Forces.';
 
-    // Populate high-level educational context (non-operational)
-    const specEntries = [
-      ['Origin', item.origin],
-      ['Institution', item.manufacturer],
-      ['Milestone Year', String(item.yearIntroduced)],
-      ['Service Branch', item.serviceLabel]
-    ];
-    detailSpecs.innerHTML = specEntries
+    // Populate clean nested sub-category drill-down cards
+    detailSpecs.classList.add('detail-subcats');
+    detailSpecs.innerHTML = item.subcategories
       .map(
-        ([k, v]) =>
-          `<div class="detail-spec-item"><span>${k}</span><strong>${v}</strong></div>`
+        (sub) => `
+          <a class="detail-subcat-card" href="${sub.url}">
+            <strong>${sub.label}</strong>
+            <span>${sub.meta}</span>
+            <em aria-hidden="true">→</em>
+          </a>
+        `
       )
       .join('');
 
@@ -1173,7 +1173,7 @@
       lastCenterItemIdx = activeCenterIdx;
       tickEl.style.left = `${(activeCenterIdx / (COUNT - 1)) * 100}%`;
       const activeItem = items[activeCenterIdx];
-      subEl.textContent = `${activeItem.serviceLabel.toUpperCase()} · ${activeItem.category.toUpperCase()} · ${activeItem.yearIntroduced}`;
+      subEl.textContent = activeItem.kicker;
     }
 
     // Scrambling monospace title while strip moves (skip when reduced motion requested)

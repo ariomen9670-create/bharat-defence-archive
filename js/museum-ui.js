@@ -182,7 +182,8 @@ window.BDA_MUSEUM_UI = (function () {
       { key: 'army', label: 'Army', href: resolveUrl('pages/army.html') },
       { key: 'airforce', label: 'Air Force', href: resolveUrl('pages/airforce.html') },
       { key: 'navy', label: 'Navy', href: resolveUrl('pages/navy.html') },
-      { key: 'science', label: 'Science & Tech', href: resolveUrl('pages/science.html') },
+      { key: 'equipment', label: 'Equipment', href: resolveUrl('pages/equipment.html') },
+      { key: 'science', label: 'Science', href: resolveUrl('pages/science.html') },
       { key: 'heroes', label: 'Heroes', href: resolveUrl('pages/heroes.html') },
       { key: 'history', label: 'Timeline', href: resolveUrl('pages/history.html') },
       { key: 'news', label: 'News', href: resolveUrl('pages/news.html') },
@@ -251,7 +252,8 @@ window.BDA_MUSEUM_UI = (function () {
         <div>© 2026 Bharat Defence Archive · Independent educational digital museum</div>
         <div class="footer-links">
           <a href="${resolveUrl('index.html')}">Home</a>
-          <a href="${resolveUrl('pages/science.html')}">Defence Science</a>
+          <a href="${resolveUrl('pages/equipment.html')}">Equipment (66)</a>
+          <a href="${resolveUrl('pages/science.html')}">Science</a>
           <a href="${resolveUrl('pages/heroes.html')}">Heroes</a>
           <a href="${resolveUrl('pages/history.html')}">Timeline</a>
           <a href="${resolveUrl('pages/news.html')}">News</a>
@@ -327,12 +329,12 @@ window.BDA_MUSEUM_UI = (function () {
           <button type="button" class="nav-icon-btn" data-close-search>ESC</button>
         </div>
         <div class="museum-modal-body">
-          <input id="bda-search-input" class="search-input-lg" type="search" placeholder="Search articles, history, personalities, science topics, institutions..." autocomplete="off" />
+          <input id="bda-search-input" class="search-input-lg" type="search" placeholder="Search equipment, science topics, history, personalities, institutions..." autocomplete="off" />
           <div class="timeline-filters" style="margin-bottom: 1rem;" id="bda-search-type-chips">
-            ${['All', 'Defence Science', 'History', 'Personality', 'Institution', 'Article', 'Curated News'].map((t, idx) => `<button type="button" class="museum-chip ${idx === 0 ? 'active' : ''}" data-stype="${t}">${t}</button>`).join('')}
+            ${['All', 'Equipment', 'Defence Science', 'History', 'Personality', 'Institution', 'Article', 'Curated News'].map((t, idx) => `<button type="button" class="museum-chip ${idx === 0 ? 'active' : ''}" data-stype="${t}">${t}</button>`).join('')}
           </div>
           <div id="bda-search-results" class="search-result-list" aria-live="polite"></div>
-          <p style="font-size:12px;color:var(--text-mute);margin:1rem 0 0;">Educational archive search only — covers articles, events, personalities, science, and institutions. <a href="${resolveUrl('pages/search.html')}" style="color:var(--accent-gold);text-decoration:underline;">Open full search page →</a></p>
+          <p style="font-size:12px;color:var(--text-mute);margin:1rem 0 0;">Search across all 66 equipment entries, science domains, history, personalities, institutions, and curated news. <a href="${resolveUrl('pages/search.html')}" style="color:var(--accent-gold);text-decoration:underline;">Open full search page →</a></p>
         </div>
       </div>
     `;
@@ -616,10 +618,19 @@ window.BDA_MUSEUM_UI = (function () {
     });
   }
 
-  /* ---- Shared Service Educational Overview Page Renderer ---- */
+  /* ---- Official Service SVG Emblems ---- */
+  const SERVICE_LOGOS = {
+    army: 'assets/logos/indian-army.svg',
+    airforce: 'assets/logos/indian-airforce.svg',
+    navy: 'assets/logos/indian-navy.svg'
+  };
+
+  /* ---- Shared Service Page Renderer: Official Logo + Nested Drill-Down Equipment + Educational Overview ---- */
   function renderServiceEducationalPage(serviceKey, containerId) {
     const host = document.getElementById(containerId);
     const data = window.BDA_MUSEUM;
+    const eqData = window.BDA_DATA;
+    const eqUi = window.BDA_UI;
     if (!host || !data) return;
     const svc = data.SERVICE_EDUCATION[serviceKey];
     if (!svc) return;
@@ -628,166 +639,375 @@ window.BDA_MUSEUM_UI = (function () {
       .map((id) => data.HEROES_EXTENDED.find((h) => h.id === id))
       .filter(Boolean);
 
+    const logoPath = SERVICE_LOGOS[serviceKey];
+    const allServiceEquip = (eqData && Array.isArray(eqData.EQUIPMENT))
+      ? eqData.EQUIPMENT.filter((e) => e.service === serviceKey)
+      : [];
+    const catOrder = (eqData && eqData.SERVICE_CATEGORIES && eqData.SERVICE_CATEGORIES[serviceKey]) || [];
+    const catMeta = (eqData && eqData.CATEGORY_META) || {};
+    const subGroups = catOrder
+      .map((cat) => {
+        const list = allServiceEquip.filter((item) => item.category === cat);
+        const sample = list.find((i) => i.image) || list[0];
+        return {
+          cat,
+          desc: (catMeta[cat] && catMeta[cat].desc) || '',
+          count: list.length,
+          thumb: sample ? sample.image : '',
+          list
+        };
+      })
+      .filter((g) => g.count > 0);
+
+    const params = new URLSearchParams(window.location.search);
+    const reqCat = params.get('cat');
+    const reqTab = params.get('tab');
+    let activeTab = reqTab === 'overview' ? 'overview' : (subGroups.length ? 'categories' : 'overview');
+    let selectedCat = (reqCat && subGroups.some((g) => g.cat === reqCat)) ? reqCat : null;
+    let showAllMode = reqCat === '__all__';
+
     host.innerHTML = `
-      <section class="page-hero">
-        <div>
-          <div class="eyebrow">${esc(svc.eyebrow)}</div>
-          <h1 style="font-family:var(--font-display);letter-spacing:0.04em;">${esc(svc.serviceName)}</h1>
-          <p style="font-family:var(--font-mono);font-size:13px;color:var(--accent-gold);margin-bottom:0.85rem;">${esc(svc.motto)}</p>
-          <p>${esc(svc.background)}</p>
+      <section class="page-hero service-page-hero">
+        <div class="service-hero-main">
+          <div class="service-hero-heading">
+            ${logoPath ? `<div class="service-logo-emblem"><img src="${resolveUrl(logoPath)}" alt="${esc(svc.serviceName)} official emblem" /></div>` : ''}
+            <div>
+              <div class="eyebrow">${esc(svc.eyebrow)}</div>
+              <h1 style="font-family:var(--font-display);letter-spacing:0.04em;margin-bottom:0.25rem;">${esc(svc.serviceName)}</h1>
+              <p style="font-family:var(--font-mono);font-size:13px;color:var(--accent-gold);margin:0;">${esc(svc.motto)}</p>
+            </div>
+          </div>
+          <p style="margin-top:1rem;">${esc(svc.background)}</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.25rem;">
             <a class="btn-x" href="${esc(svc.handleUrl)}" target="_blank" rel="noopener noreferrer">Official X: ${esc(svc.handle)} ↗</a>
-            ${bookmarkButtonHTML({ id: `service:${serviceKey}`, title: `${svc.serviceName} Educational Overview`, type: 'Overview', url: `pages/${serviceKey}.html` })}
+            <a class="btn-ghost" href="${resolveUrl(`pages/equipment.html?service=${serviceKey}`)}">Filter All ${allServiceEquip.length} Platforms →</a>
+            ${bookmarkButtonHTML({ id: `service:${serviceKey}`, title: `${svc.serviceName} Archive & Overview`, type: 'Overview', url: `pages/${serviceKey}.html` })}
           </div>
         </div>
         <aside class="hero-meta-box">
           <div><span>Headquarters</span><strong>${esc(svc.hq)}</strong></div>
           <div><span>Commemorative Day</span><strong>${esc(svc.day)}</strong></div>
           <div><span>Current Chief</span><strong>${esc(svc.chief)}</strong></div>
-          <div><span>Official Handle</span><strong>${esc(svc.handle)}</strong></div>
+          <div><span>Archive Coverage</span><strong>${subGroups.length} Sub-categories · ${allServiceEquip.length} Platforms</strong></div>
         </aside>
       </section>
 
-      <nav class="jump-nav" aria-label="Jump to section">
-        <a class="jump-pill" href="#responsibilities">Responsibilities</a>
-        <a class="jump-pill" href="#commands">Structure &amp; Commands</a>
-        <a class="jump-pill" href="#milestones">Milestones</a>
-        <a class="jump-pill" href="#traditions">Traditions</a>
-        <a class="jump-pill" href="#hadr-section">Humanitarian Relief</a>
-        <a class="jump-pill" href="#people-section">Notable Personalities</a>
-        <a class="jump-pill" href="#tech-section">Science &amp; Tech</a>
-      </nav>
+      ${subGroups.length ? `
+      <div class="service-mode-tabs" role="tablist" aria-label="Section view switcher">
+        <button type="button" class="service-mode-tab" role="tab" data-svc-tab="categories">
+          Equipment by Category <span class="pill-count">${subGroups.length}</span>
+        </button>
+        <button type="button" class="service-mode-tab" role="tab" data-svc-tab="overview">
+          Overview, Traditions &amp; HADR
+        </button>
+      </div>
+      ` : ''}
 
-      <section id="responsibilities" class="museum-section" style="padding-top:1.5rem;">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Public Mandate</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Publicly Documented Responsibilities</h2>
-          </div>
-        </div>
-        <div class="forces-showcase-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-          ${svc.responsibilities.map((r, i) => `
-            <div class="force-stat-card">
-              <div class="eyebrow">0${i + 1} · Mandate</div>
-              <p style="font-size:15px;">${esc(r)}</p>
+      <div id="svc-panel-categories" ${activeTab === 'categories' ? '' : 'hidden'}>
+        <div id="svc-drill-root"></div>
+      </div>
+
+      <div id="svc-panel-overview" ${activeTab === 'overview' ? '' : 'hidden'}>
+        <nav class="jump-nav" aria-label="Jump to section">
+          <a class="jump-pill" href="#responsibilities">Responsibilities</a>
+          <a class="jump-pill" href="#commands">Structure &amp; Commands</a>
+          <a class="jump-pill" href="#milestones">Milestones</a>
+          <a class="jump-pill" href="#traditions">Traditions</a>
+          <a class="jump-pill" href="#hadr-section">Humanitarian Relief</a>
+          <a class="jump-pill" href="#people-section">Notable Personalities</a>
+          <a class="jump-pill" href="#tech-section">Science &amp; Tech</a>
+        </nav>
+
+        <section id="responsibilities" class="museum-section" style="padding-top:1.5rem;">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Public Mandate</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Publicly Documented Responsibilities</h2>
             </div>
-          `).join('')}
-        </div>
-      </section>
-
-      <section id="commands" class="museum-section">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Institutional Architecture</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Commands &amp; Headquarters</h2>
           </div>
-        </div>
-        <div class="command-grid">
-          ${svc.commands.map((c) => `
-            <div class="command-item">
-              <strong>${esc(c.name)}</strong>
-              <span>${esc(c.hq)}</span>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-
-      <section id="milestones" class="museum-section">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Chronology</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Important Historical Milestones</h2>
-          </div>
-          <a class="ui-link" href="${resolveUrl('pages/history.html')}">Full Timeline →</a>
-        </div>
-        <div class="timeline-horizontal">
-          ${svc.milestones.map((m) => `
-            <article class="timeline-h-card">
-              <div class="tl-year">${esc(m.year)}</div>
-              <p>${esc(m.text)}</p>
-            </article>
-          `).join('')}
-        </div>
-      </section>
-
-      <section id="traditions" class="museum-section">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Ethos &amp; Heritage</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Service Traditions</h2>
-          </div>
-        </div>
-        <div class="info-panel">
-          <ul class="clean-list">
-            ${svc.traditions.map((t) => `<li>${esc(t)}</li>`).join('')}
-          </ul>
-        </div>
-      </section>
-
-      <section id="hadr-section" class="museum-section">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Disaster Relief &amp; Outreach</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Humanitarian &amp; Disaster-Relief Contributions</h2>
-          </div>
-        </div>
-        <div class="hadr-grid">
-          ${svc.hadr.map((h) => `
-            <article class="hadr-card">
-              <span class="hadr-year">${esc(h.year)}</span>
-              <h3>${esc(h.title)}</h3>
-              <p>${esc(h.desc)}</p>
-            </article>
-          `).join('')}
-        </div>
-      </section>
-
-      <section id="people-section" class="museum-section">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Leadership &amp; Valour</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Notable Personalities</h2>
-          </div>
-          <a class="ui-link" href="${resolveUrl('pages/heroes.html')}">All Heroes of Bharat →</a>
-        </div>
-        <div class="heroes-spotlight-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
-          ${people.map((p) => `
-            <article class="hero-mini-card">
-              <div class="hero-mini-photo">${heroVisualHTML(p)}</div>
-              <div class="hero-mini-body">
-                <span class="hero-group-pill">${esc(p.group)}</span>
-                <h3>${esc(p.name)}</h3>
-                <p>${esc(p.shortBio)}</p>
-                <a class="ui-link" href="${resolveUrl(`pages/heroes.html#hero-${p.id}`)}" style="font-size:11px;margin-top:0.4rem;">Read Biography →</a>
+          <div class="forces-showcase-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+            ${svc.responsibilities.map((r, i) => `
+              <div class="force-stat-card">
+                <div class="eyebrow">0${i + 1} · Mandate</div>
+                <p style="font-size:15px;">${esc(r)}</p>
               </div>
-            </article>
-          `).join('')}
-        </div>
-      </section>
-
-      <section id="tech-section" class="museum-section" style="border-bottom:0;">
-        <div class="museum-head" style="margin-bottom:1.25rem;">
-          <div>
-            <div class="museum-eyebrow">Educational Explainers</div>
-            <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">High-Level Science &amp; Technology</h2>
+            `).join('')}
           </div>
-          <a class="ui-link" href="${resolveUrl('pages/science.html')}">Explore Science Hub →</a>
-        </div>
-        <div class="hadr-grid">
-          ${svc.techExplainers.map((t) => `
-            <article class="hadr-card">
-              <span class="hadr-year" style="color:var(--accent-blue);">Educational Overview</span>
-              <h3>${esc(t.title)}</h3>
-              <p>${esc(t.text)}</p>
-            </article>
-          `).join('')}
-        </div>
-        <div class="disclaimer-box" style="margin-top:2rem;">
-          <strong>Sources:</strong> ${svc.sources.map((s) => `<a class="equip-source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join(' · ')}
-          <br /><span style="font-size:12.5px;color:var(--text-mute);">This educational overview intentionally omits weapon catalogues, operational tactics, and performance specifications.</span>
-        </div>
-      </section>
+        </section>
+
+        <section id="commands" class="museum-section">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Institutional Architecture</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Commands &amp; Headquarters</h2>
+            </div>
+          </div>
+          <div class="command-grid">
+            ${svc.commands.map((c) => `
+              <div class="command-item">
+                <strong>${esc(c.name)}</strong>
+                <span>${esc(c.hq)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section id="milestones" class="museum-section">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Chronology</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Important Historical Milestones</h2>
+            </div>
+            <a class="ui-link" href="${resolveUrl('pages/history.html')}">Full Timeline →</a>
+          </div>
+          <div class="timeline-horizontal">
+            ${svc.milestones.map((m) => `
+              <article class="timeline-h-card">
+                <div class="tl-year">${esc(m.year)}</div>
+                <p>${esc(m.text)}</p>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <section id="traditions" class="museum-section">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Ethos &amp; Heritage</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Service Traditions</h2>
+            </div>
+          </div>
+          <div class="info-panel">
+            <ul class="clean-list">
+              ${svc.traditions.map((t) => `<li>${esc(t)}</li>`).join('')}
+            </ul>
+          </div>
+        </section>
+
+        <section id="hadr-section" class="museum-section">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Disaster Relief &amp; Outreach</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Humanitarian &amp; Disaster-Relief Contributions</h2>
+            </div>
+          </div>
+          <div class="hadr-grid">
+            ${svc.hadr.map((h) => `
+              <article class="hadr-card">
+                <span class="hadr-year">${esc(h.year)}</span>
+                <h3>${esc(h.title)}</h3>
+                <p>${esc(h.desc)}</p>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <section id="people-section" class="museum-section">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Leadership &amp; Valour</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">Notable Personalities</h2>
+            </div>
+            <a class="ui-link" href="${resolveUrl('pages/heroes.html')}">All Heroes of Bharat →</a>
+          </div>
+          <div class="heroes-spotlight-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            ${people.map((p) => `
+              <article class="hero-mini-card">
+                <div class="hero-mini-photo">${heroVisualHTML(p)}</div>
+                <div class="hero-mini-body">
+                  <span class="hero-group-pill">${esc(p.group)}</span>
+                  <h3>${esc(p.name)}</h3>
+                  <p>${esc(p.shortBio)}</p>
+                  <a class="ui-link" href="${resolveUrl(`pages/heroes.html#hero-${p.id}`)}" style="font-size:11px;margin-top:0.4rem;">Read Biography →</a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <section id="tech-section" class="museum-section" style="border-bottom:0;">
+          <div class="museum-head" style="margin-bottom:1.25rem;">
+            <div>
+              <div class="museum-eyebrow">Educational Explainers</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.4vw,28px);">High-Level Science &amp; Technology</h2>
+            </div>
+            <a class="ui-link" href="${resolveUrl('pages/science.html')}">Explore Science Hub →</a>
+          </div>
+          <div class="hadr-grid">
+            ${svc.techExplainers.map((t) => `
+              <article class="hadr-card">
+                <span class="hadr-year" style="color:var(--accent-blue);">Educational Overview</span>
+                <h3>${esc(t.title)}</h3>
+                <p>${esc(t.text)}</p>
+              </article>
+            `).join('')}
+          </div>
+          <div class="disclaimer-box" style="margin-top:2rem;">
+            <strong>Sources:</strong> ${svc.sources.map((s) => `<a class="equip-source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join(' · ')}
+            <br /><span style="font-size:12.5px;color:var(--text-mute);">Historical, institutional, and equipment entries reflect publicly documented sources with full Wikimedia Commons image credits.</span>
+          </div>
+        </section>
+      </div>
     `;
+
+    function syncUrl() {
+      const next = new URL(window.location.href);
+      next.searchParams.delete('cat');
+      next.searchParams.delete('tab');
+      if (activeTab === 'overview') {
+        next.searchParams.set('tab', 'overview');
+      } else if (showAllMode) {
+        next.searchParams.set('cat', '__all__');
+      } else if (selectedCat) {
+        next.searchParams.set('cat', selectedCat);
+      }
+      window.history.replaceState({}, '', next.toString());
+    }
+
+    function updateTabs() {
+      host.querySelectorAll('[data-svc-tab]').forEach((btn) => {
+        const isActive = btn.dataset.svcTab === activeTab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      const catPanel = host.querySelector('#svc-panel-categories');
+      const ovPanel = host.querySelector('#svc-panel-overview');
+      if (catPanel) catPanel.hidden = activeTab !== 'categories';
+      if (ovPanel) ovPanel.hidden = activeTab !== 'overview';
+    }
+
+    function renderDrillRoot() {
+      const root = host.querySelector('#svc-drill-root');
+      if (!root) return;
+
+      const cardFn = (eqUi && typeof eqUi.equipmentCardHTML === 'function')
+        ? eqUi.equipmentCardHTML
+        : null;
+
+      if (!selectedCat && !showAllMode) {
+        root.innerHTML = `
+          <div class="museum-head" style="margin:1.25rem 0 1.4rem;">
+            <div>
+              <div class="museum-eyebrow">Step 1 · Choose a Sub-Category</div>
+              <h2 class="museum-title" style="font-size:clamp(21px,2.5vw,28px);">Organised ${esc(svc.serviceName)} Categories</h2>
+              <p class="museum-lead">Pick any category below to view only those platforms — clean, focused, and clutter-free.</p>
+            </div>
+            <button type="button" class="btn-ghost" data-show-all>Show All ${allServiceEquip.length} Platforms</button>
+          </div>
+          <div class="subcat-drill-grid">
+            ${subGroups.map((g) => `
+              <button type="button" class="subcat-drill-card" data-open-cat="${esc(g.cat)}">
+                <div class="subcat-drill-media">
+                  ${g.thumb ? `
+                    <picture>
+                      <source srcset="${resolveUrl(webpPath(g.thumb))}" type="image/webp" />
+                      <img src="${resolveUrl(g.thumb)}" alt="${esc(g.cat)}" loading="lazy" decoding="async" />
+                    </picture>
+                  ` : ''}
+                  <span class="subcat-drill-count">${g.count} ${g.count === 1 ? 'Item' : 'Items'}</span>
+                </div>
+                <div class="subcat-drill-body">
+                  <h3>${esc(g.cat)}</h3>
+                  <p>${esc(g.desc)}</p>
+                  <span class="subcat-drill-cta">Open Category →</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        root.querySelectorAll('[data-open-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedCat = btn.dataset.openCat;
+            showAllMode = false;
+            renderDrillRoot();
+            syncUrl();
+            root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+        const allBtn = root.querySelector('[data-show-all]');
+        if (allBtn) {
+          allBtn.addEventListener('click', () => {
+            selectedCat = null;
+            showAllMode = true;
+            renderDrillRoot();
+            syncUrl();
+          });
+        }
+        return;
+      }
+
+      if (showAllMode) {
+        root.innerHTML = `
+          <div class="subcat-active-bar">
+            <button type="button" class="btn-ghost" data-back-cats>← All Sub-Categories</button>
+            <div class="subcat-active-meta">
+              <span class="eyebrow" style="margin:0;">Showing All Categories</span>
+              <strong>${esc(svc.serviceName)} · ${allServiceEquip.length} Platforms</strong>
+            </div>
+          </div>
+          ${subGroups.map((g) => `
+            <section class="group-section" style="margin-top:2rem;">
+              <div class="group-header">
+                <div>
+                  <h2 style="margin:0;font-family:var(--font-display);font-size:22px;">${esc(g.cat)}</h2>
+                  <p style="margin:0.25rem 0 0;color:var(--soft);font-size:14px;">${esc(g.desc)}</p>
+                </div>
+                <span class="pill-count">${g.count}</span>
+              </div>
+              <div class="equip-grid">${g.list.map((item) => cardFn ? cardFn(item) : '').join('')}</div>
+            </section>
+          `).join('')}
+        `;
+      } else {
+        const group = subGroups.find((g) => g.cat === selectedCat) || subGroups[0];
+        root.innerHTML = `
+          <div class="subcat-active-bar">
+            <button type="button" class="btn-ghost" data-back-cats>← All Sub-Categories</button>
+            <div class="subcat-active-meta">
+              <span class="eyebrow" style="margin:0;">${esc(svc.serviceName)} · Sub-Category</span>
+              <strong>${esc(group.cat)} (${group.count})</strong>
+            </div>
+          </div>
+          <div class="jump-nav" style="margin-bottom:1.5rem;" aria-label="Switch sub-category">
+            ${subGroups.map((g) => `
+              <button type="button" class="jump-pill ${g.cat === group.cat ? 'active' : ''}" data-switch-cat="${esc(g.cat)}">${esc(g.cat)}<span class="pill-count">${g.count}</span></button>
+            `).join('')}
+          </div>
+          <p class="museum-lead" style="margin-bottom:1.4rem;">${esc(group.desc)}</p>
+          <div class="equip-grid">
+            ${group.list.map((item) => cardFn ? cardFn(item) : '').join('')}
+          </div>
+        `;
+        root.querySelectorAll('[data-switch-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedCat = btn.dataset.switchCat;
+            renderDrillRoot();
+            syncUrl();
+          });
+        });
+      }
+
+      const backBtn = root.querySelector('[data-back-cats]');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          selectedCat = null;
+          showAllMode = false;
+          renderDrillRoot();
+          syncUrl();
+        });
+      }
+    }
+
+    host.querySelectorAll('[data-svc-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.svcTab;
+        updateTabs();
+        syncUrl();
+      });
+    });
+
+    updateTabs();
+    renderDrillRoot();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

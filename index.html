@@ -66,13 +66,13 @@
       <a class="stage-pill-link" href="pages/army.html">Army</a>
       <a class="stage-pill-link" href="pages/airforce.html">Air Force</a>
       <a class="stage-pill-link" href="pages/navy.html">Navy</a>
-      <a class="stage-pill-link" href="pages/heroes.html">Heroes</a>
+      <a class="stage-pill-link" href="pages/equipment.html">Equipment</a>
     </div>
 
     <!-- Editorial Hero Headline & Subtitle (overlaid cleanly above gallery curve) -->
     <div class="stage-hero-cta">
       <h1 class="stage-hero-headline">BHARAT DEFENCE ARCHIVE</h1>
-      <p class="stage-hero-subtitle">Independent digital museum of India’s Armed Forces heritage, defence science, heroes &amp; verified records.</p>
+      <p class="stage-hero-subtitle">Click any category card — Army, Air Force, Navy, Science &amp; more — to explore sub-categories.</p>
     </div>
 
     <!-- Explore Archive CTA smoothly scrolls to museum sections -->
@@ -82,14 +82,14 @@
     </a>
 
     <!-- Accessible keyboard/screen-reader index of featured gallery exhibits -->
-    <ul id="stage-sr-links" class="sr-only" aria-label="Featured archive exhibits"></ul>
+    <ul id="stage-sr-links" class="sr-only" aria-label="Archive categories"></ul>
 
     <!-- Graceful Fallback if WebGL cannot initialize -->
     <div id="webgl-fallback" class="webgl-fallback" aria-live="polite">
       <div class="container">
         <div class="eyebrow">BHARAT DEFENCE ARCHIVE</div>
-        <h2>Featured Heritage Exhibits</h2>
-        <p style="color: var(--soft); margin-bottom: 1.5rem;">Interactive 3D view is unavailable on this browser. Browse the educational archive sections directly below.</p>
+        <h2>Archive Categories</h2>
+        <p style="color: var(--soft); margin-bottom: 1.5rem;">Interactive 3D view is unavailable on this browser. Browse the archive categories directly below.</p>
         <div id="webgl-fallback-grid" class="equip-grid"></div>
       </div>
     </div>
@@ -98,13 +98,13 @@
     <div id="card-labels" aria-hidden="true"></div>
 
     <!-- Spinning 3D Cross (click to jump 3–6 cards ahead; speeds up with scroll) -->
-    <div id="cross-wrap" role="button" tabindex="0" aria-label="Jump ahead in gallery" title="Click to skip ahead 3–6 cards">
+    <div id="cross-wrap" role="button" tabindex="0" aria-label="Jump ahead in gallery" title="Click to skip ahead 3–6 categories">
       <canvas id="cross-canvas"></canvas>
     </div>
 
-    <!-- Giant Scrambling Monospace Title (visual exhibit label; H1 is hero headline) -->
-    <div id="stage-title" aria-live="polite">LCA TEJAS</div>
-    <div id="stage-sub">INDIAN AIR FORCE · DRAG, ARROW KEYS, OR WHEEL</div>
+    <!-- Giant Scrambling Monospace Title (visual category label; H1 is hero headline) -->
+    <div id="stage-title" aria-live="polite">INDIAN ARMY</div>
+    <div id="stage-sub">LAND FORCES · 9 SUB-CATEGORIES · 45 PLATFORMS</div>
 
     <!-- 1px Progress Rule + Sliding Tick -->
     <div id="stage-rule" aria-hidden="true">
@@ -150,19 +150,20 @@
         <div class="museum-head reveal-up">
           <div>
             <div class="museum-eyebrow">Digital Knowledge Museum</div>
-            <h2 class="museum-title">History, Science &amp; Service — Verified &amp; Educational</h2>
-            <p class="museum-lead">Bharat Defence Archive is an independent public-education portal documenting India’s Armed Forces institutions, humanitarian heritage, defence science, notable personalities, and verified official announcements.</p>
+            <h2 class="museum-title">History, Science, Forces &amp; Equipment — All Organised</h2>
+            <p class="museum-lead">Bharat Defence Archive combines an independent digital museum (history, defence science, heroes, curated news) with the complete 66-platform equipment catalogue cleanly grouped by service and sub-category.</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
-            <a class="btn-primary" href="pages/science.html">Defence Science →</a>
+            <a class="btn-primary" href="pages/equipment.html">All 66 Platforms →</a>
+            <a class="btn-ghost" href="pages/science.html">Defence Science</a>
             <a class="btn-ghost" href="pages/search.html">Search Archive</a>
           </div>
         </div>
         <div class="pillar-strip reveal-up">
           <div class="pillar-item">
-            <div class="pillar-num">1947–2026</div>
-            <div class="pillar-label">Interactive Timeline</div>
-            <p class="pillar-note">25 verified historical, institutional, science, and national milestones.</p>
+            <div class="pillar-num">66 / 66</div>
+            <div class="pillar-label">Equipment Photographed</div>
+            <p class="pillar-note">Army (45), Air Force (11), and Navy (10) organised in clean sub-categories.</p>
           </div>
           <div class="pillar-item">
             <div class="pillar-num">8 Domains</div>
@@ -170,14 +171,14 @@
             <p class="pillar-note">Aerospace, radar, satellites, AI, robotics, cybersecurity, and R&amp;D.</p>
           </div>
           <div class="pillar-item">
-            <div class="pillar-num">14 Profiles</div>
+            <div class="pillar-num">14 / 14</div>
             <div class="pillar-label">Heroes of Bharat</div>
-            <p class="pillar-note">Military leaders, PVC awardees, scientists, and UN peacekeepers.</p>
+            <p class="pillar-note">Every leader, PVC awardee, scientist &amp; peacekeeper with a real portrait.</p>
           </div>
           <div class="pillar-item">
-            <div class="pillar-num">Curated</div>
-            <div class="pillar-label">Verified News</div>
-            <p class="pillar-note">Official PIB, MoD, and Armed Forces releases with source links.</p>
+            <div class="pillar-num">1947–2026</div>
+            <div class="pillar-label">Timeline &amp; News</div>
+            <p class="pillar-note">25 historical milestones and curated official PIB / MoD announcements.</p>
           </div>
         </div>
       </div>
@@ -318,43 +319,43 @@
     <div class="portal-grid">
       <a class="portal-link" href="index.html">
         <div><span class="idx">01</span><span class="label">Home Museum</span></div>
-        <span class="meta">Interactive 3D Stage &amp; Highlights</span>
+        <span class="meta">Category 3D Stage &amp; Highlights</span>
       </a>
       <a class="portal-link" href="pages/army.html">
         <div><span class="idx">02</span><span class="label">Indian Army</span></div>
-        <span class="meta">History · Traditions · HADR</span>
+        <span class="meta">9 Sub-categories · 45 Platforms</span>
       </a>
       <a class="portal-link" href="pages/airforce.html">
         <div><span class="idx">03</span><span class="label">Indian Air Force</span></div>
-        <span class="meta">Heritage · Airlift · Space</span>
+        <span class="meta">5 Sub-categories · 11 Platforms</span>
       </a>
       <a class="portal-link" href="pages/navy.html">
         <div><span class="idx">04</span><span class="label">Indian Navy</span></div>
-        <span class="meta">Maritime · Hydrography · HADR</span>
+        <span class="meta">5 Sub-categories · 10 Platforms</span>
+      </a>
+      <a class="portal-link" href="pages/equipment.html">
+        <div><span class="idx">05</span><span class="label">All Equipment Catalogue</span></div>
+        <span class="meta">66 Photographed Platforms</span>
       </a>
       <a class="portal-link" href="pages/science.html">
-        <div><span class="idx">05</span><span class="label">Defence Science &amp; Innovation</span></div>
+        <div><span class="idx">06</span><span class="label">Defence Science &amp; Innovation</span></div>
         <span class="meta">8 Educational Tech Domains</span>
       </a>
       <a class="portal-link" href="pages/heroes.html">
-        <div><span class="idx">06</span><span class="label">Heroes of Bharat</span></div>
-        <span class="meta">14 Verified Profiles</span>
+        <div><span class="idx">07</span><span class="label">Heroes of Bharat</span></div>
+        <span class="meta">14 Verified Portraits</span>
       </a>
       <a class="portal-link" href="pages/history.html">
-        <div><span class="idx">07</span><span class="label">Interactive Timeline</span></div>
+        <div><span class="idx">08</span><span class="label">Interactive Timeline</span></div>
         <span class="meta">1947–2026 · Awards · Days</span>
       </a>
       <a class="portal-link" href="pages/news.html">
-        <div><span class="idx">08</span><span class="label">Curated News &amp; X Feeds</span></div>
+        <div><span class="idx">09</span><span class="label">Curated News &amp; X Feeds</span></div>
         <span class="meta">6 Verified Categories</span>
       </a>
       <a class="portal-link" href="pages/sources.html">
-        <div><span class="idx">09</span><span class="label">Sources &amp; References</span></div>
-        <span class="meta">Citations &amp; Photo Credits</span>
-      </a>
-      <a class="portal-link" href="pages/about.html">
-        <div><span class="idx">10</span><span class="label">About &amp; Disclaimer</span></div>
-        <span class="meta">Mission · Policy · Search</span>
+        <div><span class="idx">10</span><span class="label">Sources &amp; About</span></div>
+        <span class="meta">Credits · Policy · Search</span>
       </a>
     </div>
 
@@ -382,17 +383,29 @@
   <script>
     (function () {
       const data = window.BDA_MUSEUM;
+      const eqData = window.BDA_DATA;
       const ui = window.BDA_MUSEUM_UI;
       if (!data || !ui) return;
 
       ui.renderHeader('home');
       ui.renderFooter();
 
-      // Armed Forces Overview Cards
+      const SERVICE_LOGOS = {
+        army: 'assets/logos/indian-army.svg',
+        airforce: 'assets/logos/indian-airforce.svg',
+        navy: 'assets/logos/indian-navy.svg'
+      };
+
+      // Armed Forces Overview Cards (Real Official Logos + Sub-category Quick Pills)
       const forcesEl = document.getElementById('home-forces-grid');
       if (forcesEl) {
         forcesEl.innerHTML = ['army', 'airforce', 'navy'].map((key) => {
           const s = data.SERVICE_EDUCATION[key];
+          const cats = (eqData && eqData.SERVICE_CATEGORIES[key]) || [];
+          const count = (eqData && eqData.EQUIPMENT.filter((e) => e.service === key).length) || 0;
+          const catPills = cats.slice(0, 4).map((c) =>
+            `<a class="force-subcat-pill" href="pages/${key}.html?cat=${encodeURIComponent(c)}">${ui.esc(c)}</a>`
+          ).join('');
           return `
             <article class="force-showcase-card">
               <div class="force-showcase-media">
@@ -401,14 +414,18 @@
                   <img src="${s.heroImage}" alt="${ui.esc(s.heroAlt)}" loading="lazy" decoding="async" />
                 </picture>
                 <span class="force-showcase-tag">${ui.esc(s.day.split('—')[0].trim())}</span>
+                <div class="force-logo-badge">
+                  <img src="${SERVICE_LOGOS[key]}" alt="${ui.esc(s.serviceName)} official emblem" loading="lazy" />
+                </div>
               </div>
               <div class="force-showcase-body">
                 <h3>${ui.esc(s.serviceName)}</h3>
                 <div class="force-motto">${ui.esc(s.motto)}</div>
-                <p>${ui.esc(s.background.slice(0, 175))}…</p>
+                <p>${ui.esc(s.background.slice(0, 140))}…</p>
+                <div class="force-subcat-pills">${catPills}</div>
                 <div class="force-meta-row">
-                  <span>${s.commands.length} Commands</span>
-                  <a class="ui-link" href="pages/${key}.html" style="font-size:11.5px;">Explore Overview →</a>
+                  <span>${cats.length} Categories · ${count} Platforms</span>
+                  <a class="ui-link" href="pages/${key}.html" style="font-size:11.5px;">Open Section →</a>
                 </div>
               </div>
             </article>
