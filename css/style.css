@@ -888,6 +888,12 @@ body.grid-mode #card-labels {
   border-bottom: 1px solid var(--line);
 }
 
+.mobile-nav-panel a.mobile-drawer-cta {
+  display: none;
+  border: 1px solid var(--line-strong);
+  padding: 0.72rem 1rem;
+}
+
 .container {
   max-width: 1380px;
   margin: 0 auto;
