@@ -78,7 +78,8 @@ window.BDA_DATA = (function () {
    */
   const CATEGORY_META = {
     'Tanks': { desc: 'Heavy armoured fighting tanks built for frontline land battles.' },
-    'Small Arms & Guns': { desc: 'Standard infantry assault rifles and battle rifles carried by soldiers.' },
+    'Small Arms & Guns': { desc: 'Verified rifles, carbines, SMGs, pistols, shotguns, machine guns, and sniper / anti-materiel rifles.' },
+    'Launchers': { desc: 'Verified shoulder-launched anti-armour systems and under-barrel grenade launchers (separate from guns).' },
     'Armoured Vehicles': { desc: 'Protected troop carriers that move soldiers safely through combat zones.' },
     'Artillery & Rockets': { desc: 'Long-range cannons, self-propelled howitzers, and rocket launchers.' },
     'Missile Systems': { desc: 'Cruise, ballistic, anti-tank, and air-to-air guided missiles.' },
@@ -99,6 +100,7 @@ window.BDA_DATA = (function () {
   const SERVICE_CATEGORIES = {
     army: [
       'Small Arms & Guns',
+      'Launchers',
       'Tanks',
       'Armoured Vehicles',
       'Artillery & Rockets',
@@ -140,7 +142,7 @@ window.BDA_DATA = (function () {
   ];
 
   /**
-   * Full Equipment Archive (39 platforms — every single one has its OWN unique photo!)
+   * Full Equipment Archive (66 platforms: 39 with local real photos + 27 verified Batch 1 Army guns & launchers with SVG placeholders)
    */
   const EQUIPMENT = [
     // ======================== HOMEPAGE 10 HERO CARDS ========================
@@ -457,7 +459,7 @@ window.BDA_DATA = (function () {
       sources: ['DRDO ARDE Overview', 'PIB India Guided Pinaka Releases']
     },
 
-    // ======================== INDIAN ARMY: SMALL ARMS & GUNS ========================
+    // ======================== INDIAN ARMY: SMALL ARMS & GUNS (26 VERIFIED ITEMS) ========================
     {
       id: 'insas',
       code: 'INSAS 5.56',
@@ -465,17 +467,27 @@ window.BDA_DATA = (function () {
       service: 'army',
       serviceLabel: 'Indian Army',
       category: 'Small Arms & Guns',
+      subType: 'Assault Rifle',
       origin: 'India',
       manufacturer: 'ARDE / AWEIL (Rifle Factory Ishapore)',
       yearIntroduced: 1998,
-      status: 'In Service (Gradually being replaced)',
+      statusTag: 'In service',
+      status: 'In service (gradually being replaced)',
       role: 'Standard Indian infantry assault rifle',
       image: 'assets/images/equipment/insas.jpg',
+      quantityNote: 'Factory output (2012): 1,00,000/yr — total Army inventory public nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2012,
+        url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268'
+      },
       shortDesc: 'India’s home-developed 5.56 mm rifle that served frontline soldiers from the 1999 Kargil War onward.',
       capabilities: [
         'Fires single shot or 3-round burst for controlled accuracy',
         'Lightweight translucent 20-round magazine lets soldiers check ammo',
-        'Includes LMG (light machine gun) version with bipod'
+        'Includes LMG (light machine gun) version with bipod',
+        'Being gradually replaced by 7.62 mm AK-203 and SIG 716i rifles'
       ],
       specs: {
         'Calibre': '5.56×45 mm NATO',
@@ -483,39 +495,57 @@ window.BDA_DATA = (function () {
         'Weight': '~4.15 kg (unloaded)',
         'Magazine': '20 rounds (rifle)'
       },
-      history: 'Designed by DRDO ARDE and produced at Indian ordnance factories, INSAS served for nearly three decades before newer AK-203 and SIG 716 inductions began.',
-      related: ['ak203', 'sig716', 'bmp2'],
-      sources: ['PIB India Republic Day 2022', 'AWEIL Public Archive']
+      history: 'Designed by DRDO ARDE and produced at Indian ordnance factories. A 2012 PIB reply listed average annual factory output at 1,00,000/yr (NOT total Army stock). INSAS 1C was later not inducted after the Army shifted calibre requirements to 7.62×51 mm in 2016.',
+      related: ['ak203', 'sig716', 'insas-lmg'],
+      sources: [
+        { type: 'Official', label: 'PIB — Ordnance Factory Annual Production', year: 2012, url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268' },
+        { type: 'Official', label: 'PIB — Lok Sabha Reply (INSAS 1C / Calibre Shift)', year: 2017, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1499336' },
+        { type: 'Media report', label: 'ThePrint — AK-203 Replacing INSAS', year: 2023, url: 'https://theprint.in/defence/india-russia-begin-joint-manufacturing-of-ak-203-rifles-in-up-might-export-them-too/1319147/' }
+      ]
     },
     {
       id: 'ak203',
       code: 'AK-203',
-      name: 'AK-203 Assault Rifle',
+      name: 'AK-203 Assault Rifle ("SHER")',
       service: 'army',
       serviceLabel: 'Indian Army',
       category: 'Small Arms & Guns',
+      subType: 'Assault Rifle',
       origin: 'India / Russia',
       manufacturer: 'IRRPL (Amethi, Uttar Pradesh)',
       yearIntroduced: 2023,
-      status: 'Active Production & Induction',
+      yearLabel: '2023 (SHER trials 2026)',
+      statusTag: 'In service',
+      status: 'Active production & induction; 100% indigenous "SHER" variant in Army trials (Dec 2026)',
       role: 'Next-generation standard soldier rifle',
       image: 'assets/images/equipment/ak203.jpg',
-      shortDesc: 'Modern Kalashnikov 7.62 mm assault rifle being manufactured in India at Korwa (Amethi) to replace INSAS.',
+      quantityNote: '6,01,427 contracted (Dec 2021; PIB 2026: over 6 lakh envisaged — multi-service programme)',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2026,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348740'
+      },
+      shortDesc: 'Licensed Kalashnikov 7.62×39 mm assault rifle manufactured in India at Korwa (Amethi). The first 100% domestically sourced unit ("SHER") entered Army trials in Dec 2026.',
       capabilities: [
-        'Rugged and reliable in dust, snow, rain, and high altitudes',
+        'Rugged design for harsh weather and sustained combat reliability',
         'Top Picatinny rail allows mounting red-dot and night-vision sights',
-        'Adjustable folding stock and comfortable ergonomic grip',
-        'Over 6 lakh rifles contracted under India–Russia joint venture'
+        'Adjustable folding stock and ergonomic grip',
+        'Russian design manufactured under licence; 100% indigenous-content "SHER" variant undergoing Army user trials before series production'
       ],
       specs: {
         'Calibre': '7.62×39 mm',
         'Action': 'Gas-operated, rotating bolt',
-        'Weight': '~3.8 kg (empty, approx.)',
-        'Magazine': '30 rounds'
+        'Weight': '~3.5 kg (SHER, PIB 2026) / ~3.8 kg (std.)',
+        'Magazine': '30 rounds (compatible with AK-47 mags)'
       },
-      history: 'Signed in December 2021 between India’s MoD and Indo-Russian Rifles Private Limited (IRRPL), with phased local production at Amethi, UP.',
-      related: ['sig716', 'insas', 'arjun'],
-      sources: ['PIB India — AK-203 Contract Release (Dec 2021)', 'MoD Annual Report']
+      history: 'Contract for 6,01,427 rifles signed in December 2021 with Indo-Russian Rifles Private Limited (IRRPL). Production started in May 2023. On 12 December 2026, the first 100% locally manufactured unit ("SHER") was handed over and slated for Indian Army user trials.',
+      related: ['sig716', 'insas', 'ak47'],
+      sources: [
+        { type: 'Official', label: 'PIB — First 100% Indigenous AK-203 "SHER"', year: 2026, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348740' },
+        { type: 'Media report', label: 'ThePrint — Joint Production & 6,01,427 Deal', year: 2023, url: 'https://theprint.in/defence/india-russia-begin-joint-manufacturing-of-ak-203-rifles-in-up-might-export-them-too/1319147/' },
+        { type: 'Media report', label: 'The Wire — AK-203 SHER Design & Trial Review', year: 2026, url: 'https://m.thewire.in/article/security/indias-new-assault-rifle-sher-in-name-russian-by-design' }
+      ]
     },
     {
       id: 'sig716',
@@ -524,27 +554,1151 @@ window.BDA_DATA = (function () {
       service: 'army',
       serviceLabel: 'Indian Army',
       category: 'Small Arms & Guns',
+      subType: 'Battle Rifle',
       origin: 'United States',
       manufacturer: 'SIG Sauer',
       yearIntroduced: 2020,
-      status: 'In Active Service (Frontline Troops)',
+      statusTag: 'In service',
+      status: 'In service (additional order + night sights ordered)',
       role: 'Heavy-hitting 7.62 mm frontline battle rifle',
       image: 'assets/images/equipment/sig716.jpg',
-      shortDesc: 'Powerful 7.62×51 mm rifle issued to frontline infantry soldiers on border duty for longer range punch.',
+      quantityNote: '1,45,400 total (72,400 in 2019 + 73,000 in 2024) — includes other services (2019 batch: 66,400 Army; 2024 split public nahi)',
+      sourceInfo: {
+        type: 'Manufacturer Official',
+        label: 'SIG Sauer',
+        year: 2024,
+        url: 'https://www.sigsauer.com/blog/indian-army-orders-an-additional-73000-sig716-rifles'
+      },
+      shortDesc: 'Powerful 7.62×51 mm NATO battle rifle procured under fast-track contracts for longer-range infantry punch.',
       capabilities: [
         'Fires heavier 7.62×51 mm NATO round with stronger reach',
-        'M-LOK rail supports modern Indian thermal and night sights',
-        'Lightweight aluminium body and adjustable stock'
+        '16-inch barrel, M-LOK handguard, and 6-position telescoping stock',
+        'In Oct 2025, MoD signed a ₹659.47 cr deal for advanced night sights (up to 500 m range)',
+        '2019 batch of 72,400 included other services (66,400 Army, 4,000 IAF, 2,000 reported as "Navy Garud" — naming discrepancy in source; Garud is IAF, MARCOS is Navy)'
       ],
       specs: {
         'Calibre': '7.62×51 mm NATO',
-        'Action': 'Direct impingement / semi & auto',
-        'Weight': '~3.8–4.0 kg (approx.)',
-        'Magazine': '20 rounds'
+        'Barrel Length': '16 inches (SIG Sauer 2024)',
+        'Handguard': 'M-LOK rail',
+        'Stock': '6-position telescoping'
       },
-      history: 'Fast-tracked in 2019–2020 for frontline Indian Army infantry; in October 2025 MoD also contracted Indian night sights for SIG 716 rifles.',
-      related: ['ak203', 'insas', 'heron'],
-      sources: ['PIB India (15 Oct 2025 Night Sights Release)', 'MoD Public Statements']
+      history: 'First fast-track contract for 72,400 rifles was awarded in February 2019 (of which 66,400 went to the Army and 6,000 to other services per media reports). A follow-on contract for 73,000 rifles was announced in August 2024, bringing the combined total to 1,45,400 (service-wise breakup of the 2024 batch is not public).',
+      related: ['ak203', 'insas', 'ugram'],
+      sources: [
+        { type: 'Manufacturer Official', label: 'SIG Sauer — Additional 73,000 Rifles Press Release', year: 2024, url: 'https://www.sigsauer.com/blog/indian-army-orders-an-additional-73000-sig716-rifles' },
+        { type: 'Media report', label: 'ETGovernment — ₹659.47 cr Night Sight Deal', year: 2025, url: 'https://government.economictimes.indiatimes.com/news/defence/govt-signs-659-47-crore-deal-to-buy-advanced-night-sight-for-indian-armys-assault-rifles/124583525' },
+        { type: 'Media report', label: 'The Wire — 2019 Batch Split (66,400 Army)', year: 2026, url: 'https://m.thewire.in/article/security/indias-new-assault-rifle-sher-in-name-russian-by-design' }
+      ]
+    },
+    {
+      id: 'ak47',
+      code: 'AK-47',
+      name: 'AK-47 Assault Rifle',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Assault Rifle',
+      origin: 'Soviet Union / Various',
+      manufacturer: 'Multiple (Upgraded by SSS Defence / Fab Defense)',
+      yearIntroduced: 1995,
+      yearLabel: 'In service (upgrade 2021)',
+      statusTag: 'In service',
+      status: 'In service (select units receiving upgrades)',
+      role: 'Proven 7.62×39 mm assault rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi (2021 report: 24 upgraded in 1 unit; "a few thousand" upgraded over prior decade)',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2021,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1741582'
+      },
+      shortDesc: 'Widely trusted 7.62×39 mm rifle remaining in Indian Army service alongside newer rifles, compatible with the indigenous 40 mm UBGL.',
+      capabilities: [
+        'Simple, rugged operating system known for reliability in harsh conditions',
+        'Compatible with OFT Trichy 40×46 mm Under Barrel Grenade Launcher (PIB 2021)',
+        'Modernised upgrade kits include rails, stocks, and grips'
+      ],
+      specs: {
+        'Calibre': '7.62×39 mm',
+        'Category': 'Assault Rifle',
+        'Compatibility': '40×46 mm UBGL (OFT Trichy)'
+      },
+      history: 'Imported and inducted during the 1990s alongside INSAS, AK-47s remain in active use across several units, with upgrade contracts awarded to firms including SSS Defence (Oct 2021).',
+      related: ['ak203', 'ubgl-40mm', 'insas'],
+      sources: [
+        { type: 'Official', label: 'PIB — OFT Trichy UBGL (In-Service AK-47 Reference)', year: 2021, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1741582' },
+        { type: 'Media report', label: 'ThePrint — SSS Defence AK-47 Upgrade Contract', year: 2021, url: 'https://theprint.in/defence/bengalurus-sss-defence-beats-israeli-firm-will-be-first-from-india-to-upgrade-armys-ak-47s/759716/' }
+      ]
+    },
+    {
+      id: 'slr-1a1',
+      code: '7.62MM SLR',
+      name: '7.62 mm SLR (1A1 Self-Loading Rifle)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Battle Rifle',
+      origin: 'India (UK design lineage)',
+      manufacturer: 'Rifle Factory Ishapore (Ordnance Factory)',
+      yearIntroduced: 1963,
+      yearLabel: 'Legacy (PIB 2012)',
+      statusTag: 'Legacy',
+      status: 'Legacy rifle (replaced as primary infantry rifle by INSAS)',
+      role: 'Former standard self-loading rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Factory output (2012): 6,000/yr — total Army inventory public nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2012,
+        url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268'
+      },
+      shortDesc: 'Indian-built 7.62 mm self-loading battle rifle (FN FAL / L1A1 lineage) that preceded the INSAS rifle.',
+      capabilities: [
+        'Long-serving 7.62 mm self-loading rifle produced at Rifle Factory Ishapore',
+        'Listed in MoD Lok Sabha factory production reply (2012)'
+      ],
+      specs: {
+        'Calibre': '7.62 mm',
+        'Type': 'Self-Loading Rifle',
+        '2012 Factory Output': '6,000/yr (NOT Army stock)'
+      },
+      history: 'Produced domestically from the 1960s onward before INSAS entered service in the late 1990s. The 2012 PIB reply lists average annual ordnance factory output, not total active Army holdings.',
+      related: ['insas', 'sig716', 'carbine-9mm'],
+      sources: [
+        { type: 'Official', label: 'PIB — Ordnance Factory Annual Production', year: 2012, url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268' }
+      ]
+    },
+    {
+      id: 'tavor-tar21',
+      code: 'TAVOR TAR-21',
+      name: 'IWI Tavor (TAR-21)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Assault Rifle',
+      origin: 'Israel',
+      manufacturer: 'Israel Weapon Industries (IWI) / PLR JV',
+      yearIntroduced: 2005,
+      yearLabel: 'In service (SF, 2017 ref.)',
+      statusTag: 'In service',
+      status: 'In service (Army Special Forces)',
+      role: 'Compact bullpup assault rifle for Special Forces',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'Economic Times',
+        year: 2017,
+        url: 'https://m.economictimes.com/news/defence/india-opens-small-arms-manufacturing-unit-in-mp-in-a-joint-venture-with-israel/articleshow/58516436.cms'
+      },
+      shortDesc: 'Israeli-origin bullpup assault rifle confirmed in service with Indian Army Special Forces.',
+      capabilities: [
+        'Compact bullpup layout suited for special operations and tight spaces',
+        'Local component/assembly hub established in Madhya Pradesh under Indo-Israeli JV'
+      ],
+      specs: {
+        'Design': 'Bullpup Assault Rifle',
+        'Users': 'Army Special Forces (also MARCOS, Garud)',
+        'Origin': 'Israel (IWI)'
+      },
+      history: 'Economic Times (May 2017, updated July 2018) reported at the inauguration of the Malanpur (MP) small-arms JV plant that the Tavor assault rifle is already in service with Indian Army Special Forces.',
+      related: ['tavor-x95', 'galil-sniper', 'negev-prahar'],
+      sources: [
+        { type: 'Media report', label: 'Economic Times — Indo-Israeli Small Arms JV', year: 2017, url: 'https://m.economictimes.com/news/defence/india-opens-small-arms-manufacturing-unit-in-mp-in-a-joint-venture-with-israel/articleshow/58516436.cms' }
+      ]
+    },
+    {
+      id: 'tavor-x95',
+      code: 'TAVOR X95',
+      name: 'IWI Tavor X95',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Assault Rifle / Carbine',
+      origin: 'Israel / India',
+      manufacturer: 'IWI / Adani–PLR Systems',
+      yearIntroduced: 2017,
+      yearLabel: 'In service (SF, 2017–21)',
+      statusTag: 'In service',
+      status: 'In service (Special Forces & central forces)',
+      role: 'Compact 5.56 mm bullpup for close-quarter combat',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'ThePrint',
+        year: 2021,
+        url: 'https://theprint.in/defence/in-boost-to-atmanirbhar-bharat-security-forces-to-get-india-made-israeli-assault-rifles/604934/'
+      },
+      shortDesc: 'Shorter, modernised variant of the Tavor family used by Special Forces, with India-made production via Adani–PLR Systems.',
+      capabilities: [
+        '5.56×45 mm compact bullpup platform for close-quarters missions',
+        'Manufactured in India under transfer of technology at Malanpur (MP)'
+      ],
+      specs: {
+        'Calibre': '5.56×45 mm',
+        'Design': 'Compact Bullpup',
+        'Maker': 'IWI / Adani–PLR Systems'
+      },
+      history: 'Confirmed in service with Special Forces (ET May 2017). ThePrint (Feb 2021) reported Indian-made X95s from Adani–PLR Systems also being procured by central security forces and state police.',
+      related: ['tavor-tar21', 'cqb-jeet', 'asmi'],
+      sources: [
+        { type: 'Media report', label: 'Economic Times — Indo-Israeli Small Arms JV', year: 2017, url: 'https://m.economictimes.com/news/defence/india-opens-small-arms-manufacturing-unit-in-mp-in-a-joint-venture-with-israel/articleshow/58516436.cms' },
+        { type: 'Media report', label: 'ThePrint — India-Made Israeli X95 Rifles', year: 2021, url: 'https://theprint.in/defence/in-boost-to-atmanirbhar-bharat-security-forces-to-get-india-made-israeli-assault-rifles/604934/' }
+      ]
+    },
+    {
+      id: 'ugram',
+      code: 'UGRAM 7.62',
+      name: 'UGRAM 7.62×51 mm Assault Rifle',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Assault Rifle',
+      origin: 'India',
+      manufacturer: 'DRDO ARDE Pune & Dvipa Defence India',
+      yearIntroduced: 2025,
+      yearLabel: '2025 (Development)',
+      statusTag: 'Development',
+      status: 'Development / Prototype (NOT inducted into Indian Army)',
+      role: 'Indigenous 7.62×51 mm assault rifle prototype',
+      image: '',
+      icon: 'gun',
+      quantityNote: '5 prototypes developed in 100 days (2025); induction order: Public data available nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB / MoST',
+        year: 2025,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2122388'
+      },
+      shortDesc: 'Indigenously designed 7.62×51 mm assault rifle created by DRDO ARDE Pune and private partner Dvipa Defence India — currently at prototype stage.',
+      capabilities: [
+        '5 prototypes built within 100 days and cleared initial ARDE testing',
+        'Supported by Technology Development Board (TDB-DST) for commercialisation',
+        'NOT yet inducted into service with the Indian Army'
+      ],
+      specs: {
+        'Calibre': '7.62×51 mm',
+        'Stage': 'Prototype / Commercialisation (2025)',
+        'Prototypes': '5 units built in 100 days'
+      },
+      history: 'According to PIB/MoST (17 April 2025), TDB-DST extended financial support to Dvipa Defence India Pvt. Ltd. to commercialise the ARDE-designed UGRAM rifle after initial prototype testing.',
+      related: ['sig716', 'ak203', 'jvpc'],
+      sources: [
+        { type: 'Official', label: 'PIB / MoST (TDB-DST) — UGRAM Assault Rifle', year: 2025, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2122388' }
+      ]
+    },
+    {
+      id: 'cqb-bharatforge',
+      code: 'DRDO–KSSL CQB',
+      name: 'DRDO–Bharat Forge CQB Carbine',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'CQB Carbine',
+      origin: 'India',
+      manufacturer: 'DRDO ARDE / Bharat Forge (KSSL)',
+      yearIntroduced: 2025,
+      yearLabel: '2025 (Ordered)',
+      statusTag: 'Ordered',
+      status: 'Ordered (contract signed Dec 2025; deliveries pending)',
+      role: 'Close-quarter battle 5.56 mm carbine',
+      image: '',
+      icon: 'gun',
+      quantityNote: '60% of 4.25 lakh+ combined Army + Navy contract (Dec 2025; Army-only number source mein nahi)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'TOI',
+        year: 2025,
+        url: 'https://timesofindia.indiatimes.com/india/india-inks-deals-worth-rs-4666-crore-for-close-quarter-battle-carbines-heavyweight-torpedoes/articleshow/126252557.cms'
+      },
+      shortDesc: 'Indigenous 5.56×45 mm CQB carbine developed by DRDO ARDE and Bharat Forge to replace vintage 9 mm Sterling-based carbines.',
+      capabilities: [
+        'Chambered in 5.56×45 mm NATO under "Buy (Indian)" category',
+        '60% share of the combined ₹2,770 cr MoD contract for 4.25 lakh+ carbines',
+        'Total contract covers BOTH Indian Army and Indian Navy (separate Army-only figure not published)'
+      ],
+      specs: {
+        'Calibre': '5.56×45 mm NATO',
+        'Contract Split': '60% of 4.25 lakh+ (Army + Navy combined)',
+        'Deal Value': '₹2,770 cr (joint total with PLR Systems)'
+      },
+      history: 'Contract formally signed on 30 December 2025 (TOI) after DG Infantry briefed on the procurement (BharatShakti, Oct 2025). Deliveries are expected to complete over roughly five years (TOI).',
+      related: ['cqb-jeet', 'carbine-9mm', 'asmi'],
+      sources: [
+        { type: 'Media report', label: 'Times of India — ₹2,770 cr CQB Carbine Deal', year: 2025, url: 'https://timesofindia.indiatimes.com/india/india-inks-deals-worth-rs-4666-crore-for-close-quarter-battle-carbines-heavyweight-torpedoes/articleshow/126252557.cms' },
+        { type: 'Media report', label: 'BharatShakti — DG Infantry CQB Briefing', year: 2025, url: 'https://bharatshakti.in/army-to-modernise-infantry-with-rs-2770-crore-carbine-deal-lt-gen-ajay-kumar/' }
+      ]
+    },
+    {
+      id: 'cqb-jeet',
+      code: 'PLR JEET CQB',
+      name: 'Adani / PLR "Jeet" CQB Carbine',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'CQB Carbine',
+      origin: 'India / Israel',
+      manufacturer: 'PLR Systems (Adani–IWI JV)',
+      yearIntroduced: 2025,
+      yearLabel: '2025 (Ordered)',
+      statusTag: 'Ordered',
+      status: 'Ordered (contract signed Dec 2025; deliveries pending)',
+      role: 'Close-quarter battle 5.56 mm carbine',
+      image: '',
+      icon: 'gun',
+      quantityNote: '40% of 4.25 lakh+ combined Army + Navy contract (Dec 2025; Army-only number source mein nahi)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'TOI',
+        year: 2025,
+        url: 'https://timesofindia.indiatimes.com/india/india-inks-deals-worth-rs-4666-crore-for-close-quarter-battle-carbines-heavyweight-torpedoes/articleshow/126252557.cms'
+      },
+      shortDesc: 'Licensed Indian-built version of the IWI Galil ACE CQB platform ordered as the L2 supplier in the 4.25 lakh+ carbine programme.',
+      capabilities: [
+        'Based on IWI Galil ACE CQB platform, locally marketed as "Jeet"',
+        '40% share of the combined ₹2,770 cr MoD contract',
+        'Total contract covers BOTH Indian Army and Indian Navy (separate Army-only figure not published)'
+      ],
+      specs: {
+        'Calibre': '5.56×45 mm NATO',
+        'Platform': 'IWI Galil ACE CQB (licence-built)',
+        'Contract Split': '40% of 4.25 lakh+ (Army + Navy combined)'
+      },
+      history: 'Awarded alongside Bharat Forge under the December 2025 MoD CQB carbine contract to ensure rapid dual-source supply and replace legacy 9 mm carbines.',
+      related: ['cqb-bharatforge', 'carbine-9mm', 'tavor-x95'],
+      sources: [
+        { type: 'Media report', label: 'Times of India — ₹2,770 cr CQB Carbine Deal', year: 2025, url: 'https://timesofindia.indiatimes.com/india/india-inks-deals-worth-rs-4666-crore-for-close-quarter-battle-carbines-heavyweight-torpedoes/articleshow/126252557.cms' },
+        { type: 'Media report', label: 'BharatShakti — DG Infantry CQB Briefing', year: 2025, url: 'https://bharatshakti.in/army-to-modernise-infantry-with-rs-2770-crore-carbine-deal-lt-gen-ajay-kumar/' }
+      ]
+    },
+    {
+      id: 'carbine-9mm',
+      code: '9MM CARBINE',
+      name: '9 mm Carbine (1A1 / 2A1, Sterling-based)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Submachine Gun / Carbine',
+      origin: 'India (UK design lineage)',
+      manufacturer: 'Small Arms Factory Kanpur (Ordnance Factory)',
+      yearIntroduced: 1962,
+      yearLabel: 'Legacy (PIB 2012)',
+      statusTag: 'Legacy',
+      status: 'Legacy system (being replaced by 5.56 mm CQB carbines)',
+      role: 'Vintage close-range submachine gun',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Factory output (2012): 5,000/yr — total Army inventory public nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2012,
+        url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268'
+      },
+      shortDesc: 'Indian adaptation of the British Sterling L2A3 9 mm SMG scheduled to be replaced by the new 5.56 mm CQB carbines.',
+      capabilities: [
+        'Simple blowback 9 mm submachine gun used for decades',
+        'Listed in MoD Lok Sabha factory production reply (2012)'
+      ],
+      specs: {
+        'Calibre': '9 mm',
+        'Design Lineage': 'British L2A3 Sterling',
+        '2012 Factory Output': '5,000/yr (NOT Army stock)'
+      },
+      history: 'After decades of reliance on Sterling-derived 1A1/2A1 carbines, the 2025 CQB carbine contracts formally paved the way for their replacement. The 2012 PIB figure reflects annual factory output only.',
+      related: ['cqb-bharatforge', 'cqb-jeet', 'asmi'],
+      sources: [
+        { type: 'Official', label: 'PIB — Ordnance Factory Annual Production', year: 2012, url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268' },
+        { type: 'Media report', label: 'BharatShakti — Replacing Vintage 1A1/2A1 Carbines', year: 2025, url: 'https://bharatshakti.in/army-to-modernise-infantry-with-rs-2770-crore-carbine-deal-lt-gen-ajay-kumar/' }
+      ]
+    },
+    {
+      id: 'jvpc',
+      code: 'JVPC 5.56×30',
+      name: 'JVPC (Joint Venture Protective Carbine)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Protective Carbine',
+      origin: 'India',
+      manufacturer: 'DRDO ARDE / SAF Kanpur',
+      yearIntroduced: 2020,
+      yearLabel: '2020 (Trials)',
+      statusTag: 'Trials',
+      status: 'Final user trials cleared (Dec 2020); Army induction quantity not announced',
+      role: 'Compact gas-operated protective carbine',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi (final user trials cleared Dec 2020)',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2020,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1679664'
+      },
+      shortDesc: 'Indigenous 5.56×30 mm semi-bullpup carbine designed by DRDO ARDE Pune that completed final Indian Army user trials in December 2020.',
+      capabilities: [
+        'Gas-operated semi-bullpup design with firing rate above 700 rounds/min',
+        'Effective range over 100 m; weighs approximately 3.0 kg',
+        'Completed final Army user trials on 7 Dec 2020'
+      ],
+      specs: {
+        'Calibre': '5.56×30 mm',
+        'Weight': '~3.0 kg (PIB 2020)',
+        'Rate of Fire': '>700 rpm',
+        'Range': '>100 m'
+      },
+      history: 'Designed by DRDO ARDE and manufactured at Small Arms Factory Kanpur. Cleared final user trials in December 2020 per MoD/PIB release; no bulk Army induction quantity is published in that release.',
+      related: ['asmi', 'cqb-bharatforge', 'ugram'],
+      sources: [
+        { type: 'Official', label: 'PIB — JVPC Final User Trials Release', year: 2020, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1679664' }
+      ]
+    },
+    {
+      id: 'asmi',
+      code: 'ASMI 9MM',
+      name: 'ASMI 9 mm Machine Pistol / SMG',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'SMG / Machine Pistol',
+      origin: 'India',
+      manufacturer: 'DRDO ARDE / Infantry School / Lokesh Machines',
+      yearIntroduced: 2024,
+      yearLabel: '2024 (Delivered)',
+      statusTag: 'In service',
+      status: 'In service (first 550 units delivered Oct 2024)',
+      role: 'Compact indigenous 9 mm submachine gun',
+      image: '',
+      icon: 'gun',
+      quantityNote: '550 units delivered (Oct 2024; ₹4.60 cr contract, Apr 2024)',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2021,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1688547'
+      },
+      shortDesc: 'India’s first indigenously developed private-sector-produced SMG, jointly designed by DRDO ARDE and the Infantry School.',
+      capabilities: [
+        'Aluminium upper receiver and carbon-fibre lower receiver',
+        'Lightweight compact design (under 2.4 kg per ET 2024 report)',
+        'First order of 550 units delivered on time by Lokesh Machines in Oct 2024'
+      ],
+      specs: {
+        'Calibre': '9×19 mm',
+        'Weight': '<2.4 kg (ET 2024)',
+        'First Delivery': '550 units (Oct 2024)'
+      },
+      history: 'Unveiled by MoD/PIB in January 2021 (estimated cost under ₹50,000). A ₹4.60 cr contract for 550 units was signed with Lokesh Machines (Apr 2024) and delivered in full in October 2024.',
+      related: ['taurus-t9', 'jvpc', 'cqb-bharatforge'],
+      sources: [
+        { type: 'Official', label: 'PIB — Indigenous ASMI Machine Pistol', year: 2021, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1688547' },
+        { type: 'Media report', label: 'Economic Times — 550 ASMI Units Delivered', year: 2024, url: 'https://m.economictimes.com/news/defence/lokesh-machines-delivers-first-indigenous-submachine-guns-to-indian-army/articleshow/113839998.cms' },
+        { type: 'Media report', label: 'News9live — 550 ASMI Contract (₹4.60 cr)', year: 2024, url: 'https://www.news9live.com/india/indigenisation-of-indian-defence-sector-gets-a-1100-gun-boost-2490323' }
+      ]
+    },
+    {
+      id: 'pistol-9mm',
+      code: '9MM PISTOL AUTO',
+      name: '9 mm Pistol Auto (1A)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Pistol',
+      origin: 'India',
+      manufacturer: 'Rifle Factory Ishapore (Ordnance Factory)',
+      yearIntroduced: 1981,
+      yearLabel: 'Legacy (PIB 2012)',
+      statusTag: 'Legacy',
+      status: 'Legacy ordnance-built standard sidearm',
+      role: 'Standard 9 mm service sidearm',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Factory output (2012): 12,000/yr — total Army inventory public nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2012,
+        url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268'
+      },
+      shortDesc: 'Indian ordnance-manufactured 9 mm semi-automatic service pistol listed in official Ministry of Defence production figures.',
+      capabilities: [
+        'Produced domestically at Indian Ordnance Factories',
+        'Listed in MoD Lok Sabha factory production reply (2012)'
+      ],
+      specs: {
+        'Calibre': '9 mm',
+        'Type': 'Semi-automatic Pistol',
+        '2012 Factory Output': '12,000/yr (NOT Army stock)'
+      },
+      history: 'The 2012 PIB reply cites an average annual production of 12,000 pistols/year at ordnance factories — this is factory output, not total Army inventory.',
+      related: ['asmi', 'taurus-t9', 'carbine-9mm'],
+      sources: [
+        { type: 'Official', label: 'PIB — Ordnance Factory Annual Production', year: 2012, url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268' }
+      ]
+    },
+    {
+      id: 'taurus-t9',
+      code: 'TAURUS T9',
+      name: 'Taurus T9 Machine Pistol',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Machine Pistol',
+      origin: 'India / Brazil',
+      manufacturer: 'Jindal Defence & Taurus (ToT)',
+      yearIntroduced: 2024,
+      yearLabel: '2024 (Ordered)',
+      statusTag: 'Ordered',
+      status: 'Ordered (550-unit contract signed Apr 2024)',
+      role: '9×19 mm close-range machine pistol',
+      image: '',
+      icon: 'gun',
+      quantityNote: '550 units contracted (Apr 2024; ₹4.26 cr)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'News9live',
+        year: 2024,
+        url: 'https://www.news9live.com/india/indigenisation-of-indian-defence-sector-gets-a-1100-gun-boost-2490323'
+      },
+      shortDesc: '9×19 mm machine pistol ordered under transfer of technology between Jindal Defence and Brazil’s Taurus Armas.',
+      capabilities: [
+        'Contracted alongside 550 ASMI units as part of a 1,100-gun procurement push',
+        'Built under India–Brazil manufacturing transfer of technology'
+      ],
+      specs: {
+        'Calibre': '9×19 mm',
+        'Contract Qty': '550 units (Apr 2024)',
+        'Deal Value': '₹4.26 cr'
+      },
+      history: 'News9live (6 April 2024) reported a ₹4.26 cr Indian Army contract with Jindal Defence (Taurus ToT) for 550 Taurus T9 9×19 mm machine pistols.',
+      related: ['asmi', 'pistol-9mm', 'cqb-bharatforge'],
+      sources: [
+        { type: 'Media report', label: 'News9live — 1,100-Gun Contract Report (ASMI & T9)', year: 2024, url: 'https://www.news9live.com/india/indigenisation-of-indian-defence-sector-gets-a-1100-gun-boost-2490323' }
+      ]
+    },
+    {
+      id: 'sss-t12',
+      code: 'SSS T-12',
+      name: 'SSS Defence T-12 Shotgun',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Shotgun',
+      origin: 'India',
+      manufacturer: 'SSS Defence (Bengaluru)',
+      yearIntroduced: 2026,
+      yearLabel: '2026 (Ordered)',
+      statusTag: 'Ordered',
+      status: 'Ordered (contracts signed; deliveries starting Jul 2026)',
+      role: '12-gauge semi-auto counter-drone shotgun',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi (multiple unit + 2 directorate contracts, 2026)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'ThePrint',
+        year: 2026,
+        url: 'https://theprint.in/defence/homegrown-sss-defence-makes-its-debut-in-the-indian-army-its-shotgun-to-tackle-drones/2969646/'
+      },
+      shortDesc: 'Homegrown 12-gauge semi-automatic shotgun ordered by Indian Army units primarily for counter-drone pellet defence.',
+      capabilities: [
+        'Gas-operated semi-auto shotgun with 5-round magazine and 20-inch barrel',
+        'Weight ~3.8 kg; effective counter-drone pellet range 50–100 m',
+        'Multiple contracts signed with Army units and two directorates (Jun 2026)'
+      ],
+      specs: {
+        'Calibre': '12-gauge',
+        'Weight': '~3.8 kg',
+        'Barrel / Mag': '20-inch barrel · 5 rounds',
+        'Effective Range': '50–100 m'
+      },
+      history: 'ThePrint (25 June 2026) reported SSS Defence’s debut Army contracts for the T-12 shotgun, with initial deliveries slated to begin the following month (July 2026).',
+      related: ['cqb-bharatforge', 'ak47'],
+      sources: [
+        { type: 'Media report', label: 'ThePrint — SSS Defence T-12 Counter-Drone Shotgun', year: 2026, url: 'https://theprint.in/defence/homegrown-sss-defence-makes-its-debut-in-the-indian-army-its-shotgun-to-tackle-drones/2969646/' }
+      ]
+    },
+    {
+      id: 'insas-lmg',
+      code: 'INSAS LMG',
+      name: '5.56 mm INSAS LMG',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Light Machine Gun',
+      origin: 'India',
+      manufacturer: 'Ordnance Factory Board / AWEIL',
+      yearIntroduced: 1998,
+      statusTag: 'In service',
+      status: 'In service (being replaced by Negev NG7 / Prahar)',
+      role: 'Squad-level 5.56 mm light machine gun',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Factory output (2012): 6,000/yr — total Army inventory public nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2018,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1548369'
+      },
+      shortDesc: 'Light machine gun variant of the INSAS family providing automatic squad fire; slated for replacement by the 7.62 mm Negev NG7 / Prahar.',
+      capabilities: [
+        'Heavier barrel and bipod for sustained automatic fire',
+        'Showcased by the Indian Army at Parakram Parv (PIB Sep 2018)'
+      ],
+      specs: {
+        'Calibre': '5.56×45 mm NATO',
+        'Role': 'Squad Automatic Weapon',
+        '2012 Factory Output': '6,000/yr (NOT Army stock)'
+      },
+      history: 'Inducted alongside the INSAS rifle in the late 1990s. The 2012 PIB reply lists ordnance factory annual output (6,000/yr), NOT total Army holdings. Gradually being replaced by the 7.62×51 mm IWI Negev NG7 / Prahar.',
+      related: ['insas', 'negev-prahar', 'mmg-762'],
+      sources: [
+        { type: 'Official', label: 'PIB Hyderabad — Parakram Parv Display', year: 2018, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1548369' },
+        { type: 'Official', label: 'PIB — Ordnance Factory Annual Production', year: 2012, url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268' }
+      ]
+    },
+    {
+      id: 'negev-prahar',
+      code: 'NEGEV NG7 / PRAHAR',
+      name: 'IWI Negev NG7 / "Prahar" LMG',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Light Machine Gun',
+      origin: 'Israel / India',
+      manufacturer: 'IWI / Adani–PLR Systems (Gwalior)',
+      yearIntroduced: 2020,
+      yearLabel: '2020 (Prahar 2026)',
+      statusTag: 'In service',
+      status: 'In service (2020 imports) + licensed Indian "Prahar" deliveries started Mar 2026',
+      role: 'Standard next-gen 7.62×51 mm light machine gun',
+      image: '',
+      icon: 'gun',
+      quantityNote: '2020 import: 16,479 ordered (IWI cites 16,000 delivered) · Indian "Prahar": 2,000 delivered Mar 2026 out of ~40,000–41,000 order',
+      sourceInfo: {
+        type: 'Manufacturer Official',
+        label: 'IWI',
+        year: 2026,
+        url: 'https://iwi.net/first-batch-of-lmgs-delivered/'
+      },
+      shortDesc: 'Single platform card: "Prahar" is the licensed Indian-manufactured variant of IWI’s 7.62×51 mm Negev NG7 light machine gun, replacing INSAS LMGs.',
+      capabilities: [
+        'Same gun platform: Israeli-made Negev NG7 (2020) and Indian-built "Prahar" (2026)',
+        '7.62×51 mm calibre with up to 1,000 m effective range and ~7.6–8 kg weight',
+        'Localisation note: IWI CEO stated ~50% domestic content (target 100%); TOI/ET reported >90% sourced domestically'
+      ],
+      specs: {
+        'Calibre': '7.62×51 mm NATO',
+        'Barrel / Range': '508 mm barrel · ~1,000 m effective range',
+        'Weight': '7.6 kg (NG7) / ~8 kg (Prahar, TOI)',
+        'Status': 'Merged single card (Negev NG7 = Prahar)'
+      },
+      history: 'India first ordered 16,479 Negev LMGs from Israel in 2020 (ET Jun 2025; IWI cites 16,000 delivered). Under a subsequent domestic licence-production contract through Adani–PLR Systems (Gwalior), the first batch of 2,000 Indian-built "Prahar" LMGs was delivered on 28 March 2026 — part of a ~40,000 (TOI) to ~41,000 (IWI/BusinessLine) total order.',
+      related: ['insas-lmg', 'mmg-762', 'tavor-x95'],
+      sources: [
+        { type: 'Manufacturer Official', label: 'IWI — Prahar Is Licensed Negev NG7 (2,000 Delivered)', year: 2026, url: 'https://iwi.net/first-batch-of-lmgs-delivered/' },
+        { type: 'Media report', label: 'Times of India — First 2,000 Prahar LMGs (~40,000 Order)', year: 2026, url: 'https://timesofindia.indiatimes.com/india/big-boost-for-army-adani-defence-delivers-first-batch-of-2000-prahar-light-machine-guns/articleshow/129869104.cms' },
+        { type: 'Media report', label: 'Economic Times — 2020 Order for 16,479 Negev LMGs', year: 2025, url: 'https://m.economictimes.com/news/defence/indian-army-is-testing-an-ai-machine-gun-that-can-detect-decide-and-destroy-enemy-on-its-own-watch-live-demo/articleshow/122045586.cms' }
+      ]
+    },
+    {
+      id: 'mmg-762',
+      code: '7.62MM MMG',
+      name: '7.62 mm MMG (Medium Machine Gun)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Medium Machine Gun',
+      origin: 'India',
+      manufacturer: 'Ordnance Factory (OFB / AWEIL)',
+      yearIntroduced: 1970,
+      yearLabel: 'Legacy (PIB 2012)',
+      statusTag: 'Legacy',
+      status: 'Ordnance-produced medium machine gun (2012 PIB ref.)',
+      role: 'Sustained-fire tripod/vehicle machine gun',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Factory output (2012): 300/yr — total Army inventory public nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2012,
+        url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268'
+      },
+      shortDesc: 'Sustained-fire 7.62 mm medium machine gun built domestically at Indian ordnance factories.',
+      capabilities: [
+        'Listed in MoD Lok Sabha factory production reply (2012)',
+        'Supports infantry defensive fire positions'
+      ],
+      specs: {
+        'Calibre': '7.62 mm',
+        'Type': 'Medium Machine Gun',
+        '2012 Factory Output': '300/yr (NOT Army stock)'
+      },
+      history: 'The 2012 PIB Lok Sabha reply documents average annual ordnance factory output of 300 MMGs/year — this figure is NOT total active Army inventory.',
+      related: ['negev-prahar', 'insas-lmg', 'nsv-127'],
+      sources: [
+        { type: 'Official', label: 'PIB — Ordnance Factory Annual Production', year: 2012, url: 'https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=84268' }
+      ]
+    },
+    {
+      id: 'nsv-127',
+      code: 'NSV 12.7MM',
+      name: 'NSV 12.7 mm Heavy Machine Gun',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Heavy Machine Gun',
+      origin: 'Soviet Union / India',
+      manufacturer: 'Licence-built in India',
+      yearIntroduced: 1990,
+      yearLabel: 'In service (2022 ref.)',
+      statusTag: 'In service',
+      status: 'In service (Indian defence forces)',
+      role: 'Heavy 12.7 mm machine gun',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi (source says "Indian defence forces", not Army-only)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'India Today',
+        year: 2022,
+        url: 'https://www.indiatoday.in/india/story/here-a-look-at-what-russian-military-equipment-indian-defence-uses-1922205-2022-03-08'
+      },
+      shortDesc: 'Russian-origin 12.7 mm heavy machine gun licence-manufactured in India for Indian defence forces.',
+      capabilities: [
+        'Heavy 12.7 mm anti-material / air-defence / vehicle-mounted role',
+        'Licence-built domestically in India (India Today 2022)'
+      ],
+      specs: {
+        'Calibre': '12.7 mm',
+        'Origin': 'Russia / Soviet Union (licence-built in India)'
+      },
+      history: 'Reported by India Today (March 2022) among Russian-origin systems licence-built and operated by Indian defence forces (article does not break out Army-only totals).',
+      related: ['mmg-762', 'osv-96'],
+      sources: [
+        { type: 'Media report', label: 'India Today — Russian Equipment in Indian Defence', year: 2022, url: 'https://www.indiatoday.in/india/story/here-a-look-at-what-russian-military-equipment-indian-defence-uses-1922205-2022-03-08' }
+      ]
+    },
+    {
+      id: 'dragunov-svd',
+      code: 'DRAGUNOV SVD',
+      name: 'Dragunov SVD Sniper Rifle',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Sniper Rifle',
+      origin: 'Soviet Union / Russia',
+      manufacturer: 'Kalashnikov Concern / Izhmash',
+      yearIntroduced: 1990,
+      yearLabel: 'In service (2021 est.)',
+      statusTag: 'In service',
+      status: 'In service (mainstay DMR / sniper rifle)',
+      role: 'Semi-automatic designated marksman / sniper rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Estimate: 6,000–7,000 (ThePrint 2021 estimate — official count public nahi)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'ThePrint',
+        year: 2021,
+        url: 'https://theprint.in/defence/bengalurus-sss-defence-beats-israeli-firm-will-be-first-from-india-to-upgrade-armys-ak-47s/759716/'
+      },
+      shortDesc: 'Long-serving Russian-origin 7.62×54 mmR semi-automatic sniper rifle forming the mainstay of Indian Army marksman units.',
+      capabilities: [
+        'Effective kill range reported around 800 m (TOI 2019)',
+        'Upgrades evaluated to extend usability alongside newer bolt-action snipers'
+      ],
+      specs: {
+        'Calibre': '7.62×54 mmR',
+        'Effective Range': '~800 m (TOI 2019)',
+        'Est. Fleet': '6,000–7,000 (2021 estimate)'
+      },
+      history: 'Operated for decades as the primary sniper/DMR platform before newer .338 Lapua and .50 cal purchases supplemented long-range units. ThePrint (Oct 2021) noted an estimate of 6,000–7,000 rifles.',
+      related: ['scorpio-tgt', 'barrett-m95', 'galil-sniper'],
+      sources: [
+        { type: 'Media report', label: 'ThePrint — Dragunov Estimate & Upgrade Note', year: 2021, url: 'https://theprint.in/defence/bengalurus-sss-defence-beats-israeli-firm-will-be-first-from-india-to-upgrade-armys-ak-47s/759716/' },
+        { type: 'Media report', label: 'Times of India — Sniper Procurement Report', year: 2019, url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms' },
+        { type: 'Media report', label: 'India Today — Russian Equipment Overview', year: 2022, url: 'https://www.indiatoday.in/india/story/here-a-look-at-what-russian-military-equipment-indian-defence-uses-1922205-2022-03-08' }
+      ]
+    },
+    {
+      id: 'scorpio-tgt',
+      code: 'SCORPIO TGT',
+      name: 'Beretta / Victrix Scorpio TGT Sniper',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Sniper Rifle',
+      origin: 'Italy',
+      manufacturer: 'Beretta / Victrix Armaments',
+      yearIntroduced: 2019,
+      statusTag: 'In service',
+      status: 'In service (limited emergency purchase, 2019)',
+      role: 'Long-range .338 Lapua Magnum sniper rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi ("limited number" emergency purchase, 2019)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'ThePrint',
+        year: 2019,
+        url: 'https://theprint.in/defence/indian-army-soldiers-along-the-loc-to-get-deadly-sniper-rifles-this-month/176464/'
+      },
+      shortDesc: 'Italian .338 Lapua Magnum precision bolt-action sniper rifle inducted via emergency procurement to supplement Dragunov SVD rifles.',
+      capabilities: [
+        'Chambered in .338 Lapua Magnum for greater precision and reach than 7.62 mm',
+        'Procured under emergency fast-track powers in January 2019'
+      ],
+      specs: {
+        'Calibre': '.338 Lapua Magnum',
+        'Origin': 'Italy (Beretta / Victrix Armaments)',
+        'Procurement': 'Emergency purchase (2019)'
+      },
+      history: 'Inducted alongside Barrett M95 rifles under limited-quantity emergency procurement reported by ThePrint and TOI in January 2019.',
+      related: ['barrett-m95', 'dragunov-svd', 'sako-sniper'],
+      sources: [
+        { type: 'Media report', label: 'ThePrint — Emergency Sniper Procurement', year: 2019, url: 'https://theprint.in/defence/indian-army-soldiers-along-the-loc-to-get-deadly-sniper-rifles-this-month/176464/' },
+        { type: 'Media report', label: 'Times of India — Urgent Sniper Buy', year: 2019, url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms' }
+      ]
+    },
+    {
+      id: 'barrett-m95',
+      code: 'BARRETT M95',
+      name: 'Barrett M95 (.50 Cal AMR)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Anti-Materiel Rifle',
+      origin: 'United States',
+      manufacturer: 'Barrett Firearms',
+      yearIntroduced: 2019,
+      statusTag: 'In service',
+      status: 'In service (limited emergency purchase, 2019)',
+      role: 'Heavy .50 cal anti-materiel sniper rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi ("limited number" emergency purchase, 2019)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'ThePrint',
+        year: 2019,
+        url: 'https://theprint.in/defence/indian-army-soldiers-along-the-loc-to-get-deadly-sniper-rifles-this-month/176464/'
+      },
+      shortDesc: 'US-made .50 BMG (12.7×99 mm) bolt-action bullpup anti-materiel rifle capable of long-range precision engagements.',
+      capabilities: [
+        'Fires heavy .50 cal / 12.7×99 mm rounds with 5-round detachable magazine',
+        'Reported weight ~10 kg and effective range up to ~1,800 m (ThePrint 2019)'
+      ],
+      specs: {
+        'Calibre': '.50 cal (12.7×99 mm)',
+        'Weight': '~10 kg',
+        'Effective Range': '~1,800 m',
+        'Magazine': '5 rounds'
+      },
+      history: 'Procured in limited numbers under emergency purchase alongside the Beretta/Victrix Scorpio TGT in January 2019.',
+      related: ['scorpio-tgt', 'osv-96', 'dragunov-svd'],
+      sources: [
+        { type: 'Media report', label: 'ThePrint — Emergency Sniper Procurement', year: 2019, url: 'https://theprint.in/defence/indian-army-soldiers-along-the-loc-to-get-deadly-sniper-rifles-this-month/176464/' },
+        { type: 'Media report', label: 'Times of India — Urgent Sniper Buy', year: 2019, url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms' }
+      ]
+    },
+    {
+      id: 'galil-sniper',
+      code: 'GALIL SNIPER',
+      name: 'IWI Galil Sniper Rifle',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Sniper Rifle',
+      origin: 'Israel',
+      manufacturer: 'Israel Weapon Industries (IWI)',
+      yearIntroduced: 2005,
+      yearLabel: 'In service (Para SF)',
+      statusTag: 'In service',
+      status: 'In service (Army Special Forces / Para SF)',
+      role: 'Semi-automatic precision rifle for Special Forces',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'TOI',
+        year: 2019,
+        url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms'
+      },
+      shortDesc: 'Israeli-origin sniper rifle operated by Indian Army Para SF alongside Tavor rifles.',
+      capabilities: [
+        'Used by Special Forces (Para SF) as confirmed by TOI (2019) and ET (2017)',
+        'Listed among platforms planned for domestic JV production at Malanpur (MP)'
+      ],
+      specs: {
+        'Origin': 'Israel (IWI)',
+        'Users': 'Army Special Forces (Para SF)'
+      },
+      history: 'Confirmed in Indian Army Special Forces service in Economic Times (May 2017) and Times of India (Jan 2019).',
+      related: ['sako-sniper', 'tavor-tar21', 'dragunov-svd'],
+      sources: [
+        { type: 'Media report', label: 'Times of India — Urgent Sniper Buy (Para SF Galil)', year: 2019, url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms' },
+        { type: 'Media report', label: 'Economic Times — Indo-Israeli Small Arms JV', year: 2017, url: 'https://m.economictimes.com/news/defence/india-opens-small-arms-manufacturing-unit-in-mp-in-a-joint-venture-with-israel/articleshow/58516436.cms' }
+      ]
+    },
+    {
+      id: 'sako-sniper',
+      code: 'SAKO SNIPER',
+      name: 'Sako Sniper Rifle (Finland)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Sniper Rifle',
+      origin: 'Finland',
+      manufacturer: 'Sako',
+      yearIntroduced: 2019,
+      yearLabel: 'In service (Para SF, 2019 ref.)',
+      statusTag: 'In service',
+      status: 'In service (Army Special Forces / Para SF)',
+      role: 'Long-range precision sniper rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'TOI',
+        year: 2019,
+        url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms'
+      },
+      shortDesc: 'Finnish long-range bolt-action sniper rifle reported in service with Indian Army Para SF.',
+      capabilities: [
+        'Reported kill range around 2,400 m (TOI 2019)',
+        'Specialised long-range precision rifle used by Para SF'
+      ],
+      specs: {
+        'Origin': 'Finland (Sako)',
+        'Reported Range': '~2,400 m (TOI 2019)',
+        'Users': 'Army Special Forces (Para SF)'
+      },
+      history: 'Times of India (12 Jan 2019) reported Finnish Sako sniper rifles in service with Para SF alongside Israeli Galil snipers.',
+      related: ['galil-sniper', 'scorpio-tgt', 'barrett-m95'],
+      sources: [
+        { type: 'Media report', label: 'Times of India — Urgent Sniper Buy (Para SF Sako)', year: 2019, url: 'https://timesofindia.indiatimes.com/india/army-goes-for-urgent-buy-of-sniper-rifles/articleshow/67496103.cms' }
+      ]
+    },
+    {
+      id: 'osv-96',
+      code: 'OSV-96',
+      name: 'OSV-96 Anti-Materiel Rifle',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Small Arms & Guns',
+      subType: 'Anti-Materiel Rifle',
+      origin: 'Russia',
+      manufacturer: 'KBP Instrument Design Bureau',
+      yearIntroduced: 2000,
+      yearLabel: 'In service (2022 ref.)',
+      statusTag: 'In service',
+      status: 'In service (Indian defence forces)',
+      role: 'Heavy 12.7×108 mm semi-auto anti-materiel rifle',
+      image: '',
+      icon: 'gun',
+      quantityNote: 'Public data available nahi (source says "Indian defence forces", not Army-only)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'India Today',
+        year: 2022,
+        url: 'https://www.indiatoday.in/india/story/here-a-look-at-what-russian-military-equipment-indian-defence-uses-1922205-2022-03-08'
+      },
+      shortDesc: 'Russian-origin 12.7×108 mm heavy sniper/anti-materiel rifle reported in Indian defence forces inventory.',
+      capabilities: [
+        'Chambered in 12.7×108 mm with reported range up to 1,800 m (India Today 2022)',
+        'Designed for long-range engagement of equipment and fortified targets'
+      ],
+      specs: {
+        'Calibre': '12.7×108 mm',
+        'Reported Range': 'Up to 1,800 m (India Today 2022)',
+        'Origin': 'Russia'
+      },
+      history: 'Listed by India Today (March 2022) among Russian-origin firearms operated by Indian defence forces (Army-specific quantities are not published).',
+      related: ['barrett-m95', 'nsv-127', 'dragunov-svd'],
+      sources: [
+        { type: 'Media report', label: 'India Today — Russian Equipment in Indian Defence', year: 2022, url: 'https://www.indiatoday.in/india/story/here-a-look-at-what-russian-military-equipment-indian-defence-uses-1922205-2022-03-08' }
+      ]
+    },
+
+    // ======================== INDIAN ARMY: LAUNCHERS (4 VERIFIED ITEMS, SEPARATE FROM GUNS) ========================
+    {
+      id: 'ubgl-40mm',
+      code: '40×46MM UBGL',
+      name: '40×46 mm Under Barrel Grenade Launcher (UBGL)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Launchers',
+      subType: 'Grenade Launcher',
+      origin: 'India',
+      manufacturer: 'Ordnance Factory Tiruchirappalli (OFT / AWEIL)',
+      yearIntroduced: 2021,
+      yearLabel: 'In service (2021 ref.)',
+      statusTag: 'In service',
+      status: 'In service (mounts on TAR & AK-47 rifles)',
+      role: 'Single-shot under-barrel 40 mm grenade launcher',
+      image: '',
+      icon: 'launcher',
+      quantityNote: 'Public data available nahi',
+      sourceInfo: {
+        type: 'Official',
+        label: 'PIB',
+        year: 2021,
+        url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1741582'
+      },
+      shortDesc: 'Indigenous 40×46 mm breech-loaded grenade launcher made by OFT Trichy that attaches underneath TAR and in-service AK-47 rifles.',
+      capabilities: [
+        'Single-shot breech-loaded launcher with 400 m range',
+        'Lightweight ~1.6 kg attachment adding squad explosive firepower'
+      ],
+      specs: {
+        'Calibre': '40×46 mm',
+        'Weight': '~1.6 kg (PIB 2021)',
+        'Range': '400 m',
+        'Mounts On': 'TAR & in-service AK-47'
+      },
+      history: 'Documented by PIB Chennai (2 August 2021) highlighting Ordnance Factory Tiruchirappalli’s indigenous 40×46 mm UBGL.',
+      related: ['ak47', 'carl-gustaf-m2m3', 'saab-at4'],
+      sources: [
+        { type: 'Official', label: 'PIB Chennai — OFT Trichy 40×46 mm UBGL', year: 2021, url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1741582' }
+      ]
+    },
+    {
+      id: 'carl-gustaf-m2m3',
+      code: 'CARL-GUSTAF M2/M3',
+      name: 'Carl-Gustaf M2 / M3 (84 mm)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Launchers',
+      subType: 'Recoilless Rifle / Launcher',
+      origin: 'Sweden / India',
+      manufacturer: 'Saab / MIL & AWEIL (Ordnance)',
+      yearIntroduced: 1974,
+      yearLabel: 'Since 1974',
+      statusTag: 'In service',
+      status: 'In service (operated since 1970s)',
+      role: 'Reusable 84 mm multi-role shoulder-launched weapon',
+      image: '',
+      icon: 'launcher',
+      quantityNote: 'Public data available nahi',
+      sourceInfo: {
+        type: 'Manufacturer Official',
+        label: 'Saab',
+        year: 2024,
+        url: 'https://www.saab.com/markets/india/stories/2024/three-things-to-know-about-saabs-carl-gustaf-manufacturing-facility-in-india'
+      },
+      shortDesc: 'Iconic reusable 84 mm shoulder-launched weapon operated by the Indian Army since the mid-1970s across anti-armour, bunker, smoke, and illumination roles.',
+      capabilities: [
+        'Fires anti-tank, HEDP, smoke, illumination, and tracer rounds',
+        'M2 weighs ~14 kg and lighter M3 weighs ~10 kg (ET 2026)',
+        'Ammunition produced domestically by Munitions India Limited (MIL)'
+      ],
+      specs: {
+        'Calibre': '84 mm',
+        'Weight': '14 kg (M2) / 10 kg (M3)',
+        'In Service Since': '1974 (Saab / ET)'
+      },
+      history: 'First supplies reached India in 1974, followed by a 1976 local production agreement. Remains a core infantry fire-support launcher ahead of planned M4 induction.',
+      related: ['carl-gustaf-m4', 'saab-at4', 'ubgl-40mm'],
+      sources: [
+        { type: 'Manufacturer Official', label: 'Saab — Carl-Gustaf in India Since 1970s', year: 2024, url: 'https://www.saab.com/markets/india/stories/2024/three-things-to-know-about-saabs-carl-gustaf-manufacturing-facility-in-india' },
+        { type: 'Media report', label: 'Economic Times — Carl-Gustaf M2/M3/M4 Overview', year: 2026, url: 'https://m.economictimes.com/news/defence/indian-army-plans-to-induct-450-carl-gustaf-m4-rocket-launchers-heres-what-they-can-do/articleshow/132339943.cms' }
+      ]
+    },
+    {
+      id: 'carl-gustaf-m4',
+      code: 'CARL-GUSTAF M4',
+      name: 'Carl-Gustaf M4 (84 mm)',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Launchers',
+      subType: 'Recoilless Rifle / Launcher',
+      origin: 'Sweden / India',
+      manufacturer: 'Saab FFVO India (Jhajjar, Haryana)',
+      yearIntroduced: 2026,
+      yearLabel: '2026 (Planned)',
+      statusTag: 'Planned',
+      status: 'Planned / RFP stage (450 planned — NOT yet inducted)',
+      role: 'Next-gen lightweight 84 mm shoulder-launched weapon',
+      image: '',
+      icon: 'launcher',
+      quantityNote: '450 planned (ET/TOI Jul 2026 — NOT yet delivered or inducted)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'Economic Times',
+        year: 2026,
+        url: 'https://m.economictimes.com/news/defence/indian-army-plans-to-induct-450-carl-gustaf-m4-rocket-launchers-heres-what-they-can-do/articleshow/132339943.cms'
+      },
+      shortDesc: 'Lighter, upgraded 84 mm Carl-Gustaf M4 being manufactured in Haryana; Indian Army plans to induct 450 units.',
+      capabilities: [
+        'Weighs under 7 kg (vs 14 kg M2 / 10 kg M3); range up to 1,000 m',
+        'Operates in extreme climates from -20°C to 50°C (RFP)',
+        'Built at Saab’s 100% FDI plant in Jhajjar, Haryana (groundbreaking Mar 2024)'
+      ],
+      specs: {
+        'Calibre': '84 mm',
+        'Weight': '<7 kg (ET 2026)',
+        'Range': 'Up to 1,000 m',
+        'Planned Qty': '450 units (RFP stage, Jul 2026)'
+      },
+      history: 'Saab broke ground on its Jhajjar (Haryana) plant on 4 March 2024 to produce Carl-Gustaf M4 launchers. In July 2026, ET/TOI reported the Indian Army plans to induct 450 M4 units.',
+      related: ['carl-gustaf-m2m3', 'saab-at4', 'ubgl-40mm'],
+      sources: [
+        { type: 'Media report', label: 'Economic Times / TOI — 450 Carl-Gustaf M4 Planned', year: 2026, url: 'https://m.economictimes.com/news/defence/indian-army-plans-to-induct-450-carl-gustaf-m4-rocket-launchers-heres-what-they-can-do/articleshow/132339943.cms' },
+        { type: 'Manufacturer Official', label: 'Saab — Jhajjar Haryana M4 Plant', year: 2024, url: 'https://www.saab.com/markets/india/stories/2024/three-things-to-know-about-saabs-carl-gustaf-manufacturing-facility-in-india' }
+      ]
+    },
+    {
+      id: 'saab-at4',
+      code: 'SAAB AT4',
+      name: 'Saab AT4 Anti-Armour Launcher',
+      service: 'army',
+      serviceLabel: 'Indian Army',
+      category: 'Launchers',
+      subType: 'Anti-Armour Launcher',
+      origin: 'Sweden',
+      manufacturer: 'Saab',
+      yearIntroduced: 2025,
+      yearLabel: '2025 (Delivered)',
+      statusTag: 'In service',
+      status: 'Delivered (completed Feb 2025; Army + IAF)',
+      role: 'Single-use lightweight anti-armour launcher',
+      image: '',
+      icon: 'launcher',
+      quantityNote: 'Public data available nahi (multi-service delivery: Indian Army + IAF)',
+      sourceInfo: {
+        type: 'Media report',
+        label: 'ThePrint',
+        year: 2025,
+        url: 'https://theprint.in/defence/swedish-firm-saab-delivers-its-latest-at4-rocket-systems-to-india-pitches-for-multi-role-fighters/2482577/'
+      },
+      shortDesc: 'Disposable, unguided shoulder-fired anti-armour rocket system delivered by Saab to both the Indian Army and Indian Air Force.',
+      capabilities: [
+        'Single-shot, lightweight, easy-to-carry anti-armour launcher',
+        'Contract awarded in 2022; deliveries completed as announced in Feb 2025'
+      ],
+      specs: {
+        'Type': 'Disposable Unguided Anti-Armour System',
+        'Origin': 'Sweden (Saab)',
+        'Users': 'Indian Army & Indian Air Force'
+      },
+      history: 'Following a 2022 contract, ThePrint (6 February 2025) confirmed Saab completed deliveries of AT4 rocket systems to India for both the Army and Air Force.',
+      related: ['carl-gustaf-m2m3', 'carl-gustaf-m4', 'ubgl-40mm'],
+      sources: [
+        { type: 'Media report', label: 'ThePrint — Saab AT4 Deliveries Completed', year: 2025, url: 'https://theprint.in/defence/swedish-firm-saab-delivers-its-latest-at4-rocket-systems-to-india-pitches-for-multi-role-fighters/2482577/' }
+      ]
     },
 
     // ======================== INDIAN ARMY: ARMOURED VEHICLES ========================

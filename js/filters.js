@@ -31,20 +31,36 @@
     initCatalog();
   }
 
-  function renderDossier(item, container) {
-    const imgClass = ui.needsContain(item.image, item.id) ? 'thumb-contain' : '';
+  function formatSource(s) {
+    if (typeof s === 'string') return `<li>${ui.escAttr(s)}</li>`;
+    if (s && s.url) {
+      const badge = s.type ? `<span class="source-type-pill" style="margin-right:0.4rem;">${ui.escAttr(s.type)}</span>` : '';
+      const yr = s.year ? ` (${ui.escAttr(s.year)})` : '';
+      return `<li>${badge}<a class="equip-source-link" href="${ui.escAttr(s.url)}" target="_blank" rel="noopener noreferrer">${ui.escAttr(s.label)}${yr} ↗</a></li>`;
+    }
+    return `<li>${ui.escAttr((s && s.label) || '')}</li>`;
+  }
 
+  function renderDossier(item, container) {
     const specRows = Object.entries(item.specs || {})
-      .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
+      .map(([k, v]) => `<tr><th>${ui.escAttr(k)}</th><td>${ui.escAttr(v)}</td></tr>`)
       .join('');
 
-    const capItems = (item.capabilities || []).map((c) => `<li>${c}</li>`).join('');
-    const sourceItems = (item.sources || []).map((s) => `<li>${s}</li>`).join('');
+    const capItems = (item.capabilities || []).map((c) => `<li>${ui.escAttr(c)}</li>`).join('');
+    const sourceItems = (item.sources || []).map(formatSource).join('');
     const relatedCards = (item.related || [])
       .map((id) => data.getById(id))
       .filter(Boolean)
       .map((rel) => ui.equipmentCardHTML(rel))
       .join('');
+    const statusPill = item.statusTag
+      ? `<span class="equip-status-inline ${ui.statusClass(item.statusTag)}">${ui.escAttr(item.statusTag)}</span>`
+      : '';
+    const qtyRow = item.quantityNote
+      ? `<tr><th>Quantity / Note</th><td>${ui.escAttr(item.quantityNote)}</td></tr>`
+      : '';
+    const yearDisplay = item.yearLabel || item.yearIntroduced;
+    const subCaption = item.subType ? `${item.category} · ${item.subType}` : item.category;
 
     container.innerHTML = `
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
@@ -54,32 +70,30 @@
 
       <div class="dossier-layout">
         <figure class="dossier-media" style="margin: 0;">
-          <picture>
-            <source srcset="${ui.assetPath(ui.webpPath(item.image))}" type="image/webp" />
-            <img src="${ui.assetPath(item.image)}" alt="${item.name.replace(/"/g, '&quot;')}" class="${imgClass}" decoding="async" />
-          </picture>
-          <figcaption>${item.serviceLabel} · ${item.category} · Ref: BDA-${item.id.toUpperCase()}</figcaption>
+          ${ui.equipmentMediaHTML(item, true)}
+          <figcaption>${ui.escAttr(item.serviceLabel)} · ${ui.escAttr(subCaption)} · Ref: BDA-${item.id.toUpperCase()}</figcaption>
         </figure>
 
         <div>
-          <div class="eyebrow">${item.serviceLabel} / ${item.category}</div>
+          <div class="eyebrow">${ui.escAttr(item.serviceLabel)} / ${ui.escAttr(subCaption)}</div>
           <h1 style="margin: 0 0 0.7rem; font-family: var(--font); font-size: clamp(28px, 3.6vw, 44px); font-weight: 500; line-height: 1.12;">
-            ${item.name}
+            ${ui.escAttr(item.name)}${statusPill}
           </h1>
           <p style="font-size: 16.5px; color: var(--soft); max-width: 60ch; margin: 0 0 1.4rem;">
-            ${item.shortDesc}
+            ${ui.escAttr(item.shortDesc)}
           </p>
 
           <div class="dossier-section">
             <h2>Quick Overview</h2>
             <table class="spec-table">
-              <tr><th>Name</th><td>${item.name}</td></tr>
-              <tr><th>Country</th><td>${item.origin}</td></tr>
-              <tr><th>Maker / Developer</th><td>${item.manufacturer}</td></tr>
-              <tr><th>Category</th><td>${item.category}</td></tr>
-              <tr><th>Introduced</th><td>${item.yearIntroduced}</td></tr>
-              <tr><th>Status</th><td>${item.status}</td></tr>
-              <tr><th>Main Role</th><td>${item.role}</td></tr>
+              <tr><th>Name</th><td>${ui.escAttr(item.name)}</td></tr>
+              <tr><th>Country</th><td>${ui.escAttr(item.origin)}</td></tr>
+              <tr><th>Maker / Developer</th><td>${ui.escAttr(item.manufacturer)}</td></tr>
+              <tr><th>Category</th><td>${ui.escAttr(subCaption)}</td></tr>
+              <tr><th>Year</th><td>${ui.escAttr(yearDisplay)}</td></tr>
+              <tr><th>Status</th><td>${ui.escAttr(item.status)}</td></tr>
+              ${qtyRow}
+              <tr><th>Main Role</th><td>${ui.escAttr(item.role)}</td></tr>
             </table>
           </div>
 
@@ -95,7 +109,7 @@
 
           <div class="dossier-section">
             <h2>Background &amp; History</h2>
-            <p style="font-size: 15.5px; color: var(--soft); margin: 0;">${item.history}</p>
+            <p style="font-size: 15.5px; color: var(--soft); margin: 0;">${ui.escAttr(item.history)}</p>
           </div>
 
           <div class="dossier-section">
@@ -104,7 +118,7 @@
           </div>
 
           <div class="disclaimer-box">
-            <strong>Note:</strong> All figures come from publicly available official sources and may vary slightly by model or upgrade version.
+            <strong>Note:</strong> All figures come from publicly available official, manufacturer, or reputable media sources and may vary slightly by model or upgrade version. Where factory output is cited, it is NOT total service inventory.
           </div>
         </div>
       </div>
@@ -174,7 +188,8 @@
         if (m !== 'all' && item.manufacturer !== m) return false;
         if (y !== 'all' && String(item.yearIntroduced) !== y) return false;
         if (q) {
-          const hay = `${item.name} ${item.code} ${item.category} ${item.manufacturer} ${item.origin} ${item.shortDesc}`.toLowerCase();
+          const srcLabel = (item.sourceInfo && item.sourceInfo.label) || '';
+          const hay = `${item.name} ${item.code} ${item.category} ${item.subType || ''} ${item.statusTag || ''} ${item.manufacturer} ${item.origin} ${item.shortDesc} ${item.quantityNote || ''} ${srcLabel}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;

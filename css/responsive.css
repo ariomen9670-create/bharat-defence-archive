@@ -209,4 +209,8 @@
   .container {
     padding: 1.8rem 1rem 3.5rem;
   }
+
+  .equip-source-link {
+    min-height: 44px;
+  }
 }
