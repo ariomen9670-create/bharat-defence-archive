@@ -48,6 +48,46 @@
   const detailServiceLink = document.getElementById('detail-service-link');
   const detailNote = document.getElementById('detail-note');
   const paletteBtns = Array.from(document.querySelectorAll('.palette-btn'));
+  const srLinksEl = document.getElementById('stage-sr-links');
+  const fallbackWrap = document.getElementById('webgl-fallback');
+  const fallbackGrid = document.getElementById('webgl-fallback-grid');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Populate keyboard/screen-reader index of all 10 featured cards
+  if (srLinksEl) {
+    items.forEach((item, idx) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = `${item.name} — ${item.serviceLabel} (${item.category})`;
+      btn.addEventListener('click', () => openDetail(idx));
+      li.appendChild(btn);
+      srLinksEl.appendChild(li);
+    });
+  }
+
+  function showWebGLFallback() {
+    if (!fallbackWrap || !fallbackGrid) return;
+    fallbackGrid.innerHTML = items.map((item) => `
+      <article class="equip-card">
+        <a href="pages/equipment.html?id=${encodeURIComponent(item.id)}" class="equip-thumb" aria-label="View ${item.name.replace(/"/g, '&quot;')} details">
+          <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" loading="lazy" />
+          <span class="equip-service-tag">${item.category}</span>
+        </a>
+        <div class="equip-body">
+          <div class="equip-meta"><span>${item.serviceLabel}</span><span>${item.yearIntroduced}</span></div>
+          <h3>${item.name}</h3>
+          <p>${item.shortDesc}</p>
+          <div class="equip-foot">
+            <span style="color: var(--mute);">${item.origin}</span>
+            <a class="ui-link" href="pages/equipment.html?id=${encodeURIComponent(item.id)}">Details →</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    fallbackWrap.classList.add('active');
+    if (canvas) canvas.style.display = 'none';
+  }
 
   // Palette targets (lerped at 5% per frame into uBase)
   const PALETTES = {
@@ -82,6 +122,7 @@
     });
   } catch (err) {
     console.error('WebGL init failed:', err);
+    showWebGLFallback();
     return;
   }
   renderer.setPixelRatio(dpr);
@@ -683,8 +724,34 @@
     }
   });
 
+  let lastFocusBeforeDialog = null;
+
+  function getFocusable(container) {
+    return Array.from(container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter((el) => el.offsetParent !== null);
+  }
+
+  function trapFocus(e, container) {
+    const focusables = getFocusable(container);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   // Keyboard navigation
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      if (overlayOpen) trapFocus(e, detailOverlay);
+      else if (portalOpen) trapFocus(e, portalDrawer);
+      return;
+    }
     if (e.key === 'Escape') {
       if (overlayOpen) closeDetail();
       else if (portalOpen) closePortal();
@@ -736,15 +803,24 @@
 
   // Portal Drawer
   function openPortal() {
+    lastFocusBeforeDialog = document.activeElement;
     portalOpen = true;
     portalDrawer.classList.add('open');
     portalDrawer.setAttribute('aria-hidden', 'false');
+    portalBtn.setAttribute('aria-expanded', 'true');
     blip(440, 0.045, 0.03);
+    setTimeout(() => portalClose.focus(), 50);
   }
   function closePortal() {
     portalOpen = false;
     portalDrawer.classList.remove('open');
     portalDrawer.setAttribute('aria-hidden', 'true');
+    portalBtn.setAttribute('aria-expanded', 'false');
+    if (lastFocusBeforeDialog && typeof lastFocusBeforeDialog.focus === 'function') {
+      lastFocusBeforeDialog.focus();
+    } else {
+      portalBtn.focus();
+    }
   }
   portalBtn.addEventListener('click', openPortal);
   portalClose.addEventListener('click', closePortal);
@@ -754,6 +830,7 @@
   function openDetail(itemIdx) {
     const item = items[itemIdx];
     if (!item) return;
+    lastFocusBeforeDialog = document.activeElement;
     overlayOpen = true;
     blip(440, 0.06, 0.04);
 
@@ -781,26 +858,32 @@
       )
       .join('');
 
-    // Build 5×7 block overlay that vanishes randomly (300–1000 ms)
+    // Build 5×7 block overlay that vanishes randomly (300–1000 ms), or immediately if reducedMotion
     blockTimers.forEach((id) => clearTimeout(id));
     blockTimers = [];
     detailBlocks.innerHTML = '';
-    for (let i = 0; i < 35; i++) {
-      const cell = document.createElement('div');
-      cell.className = 'block-cell';
-      detailBlocks.appendChild(cell);
-      const delay = 300 + Math.random() * 700;
-      blockTimers.push(setTimeout(() => cell.classList.add('gone'), delay));
+    if (!reducedMotion) {
+      for (let i = 0; i < 35; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'block-cell';
+        detailBlocks.appendChild(cell);
+        const delay = 300 + Math.random() * 700;
+        blockTimers.push(setTimeout(() => cell.classList.add('gone'), delay));
+      }
     }
 
     detailOverlay.classList.add('open');
     detailOverlay.setAttribute('aria-hidden', 'false');
+    setTimeout(() => detailClose.focus(), 50);
   }
 
   function closeDetail() {
     overlayOpen = false;
     detailOverlay.classList.remove('open');
     detailOverlay.setAttribute('aria-hidden', 'true');
+    if (lastFocusBeforeDialog && typeof lastFocusBeforeDialog.focus === 'function') {
+      lastFocusBeforeDialog.focus();
+    }
   }
   detailClose.addEventListener('click', closeDetail);
 
@@ -831,7 +914,7 @@
     cCtx.fillStyle = '#000';
     cCtx.fillRect(0, 0, cw, ch);
 
-    const speed = 1.05 + Math.min(velNorm * 14.0, 9.0);
+    const speed = reducedMotion ? 0 : (1.05 + Math.min(velNorm * 14.0, 9.0));
     crossAngle += dt * speed;
 
     const cx = cw * 0.5;
@@ -1066,9 +1149,9 @@
       subEl.textContent = `${activeItem.serviceLabel.toUpperCase()} · ${activeItem.category.toUpperCase()} · ${activeItem.yearIntroduced}`;
     }
 
-    // Scrambling monospace title while strip moves
+    // Scrambling monospace title while strip moves (skip when reduced motion requested)
     const deltaVel = Math.abs(target - pos);
-    if (deltaVel > 0.004) {
+    if (!reducedMotion && deltaVel > 0.004) {
       scrambleTick++;
       if (scrambleTick % 3 === 0) {
         titleEl.textContent = randomCode();

@@ -9,11 +9,22 @@ window.BDA_UI = (function () {
     const btn = document.getElementById('mobile-menu-btn');
     const panel = document.getElementById('mobile-nav-panel');
     if (btn && panel) {
+      btn.setAttribute('aria-controls', 'mobile-nav-panel');
       btn.addEventListener('click', () => {
         const open = panel.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel.classList.contains('open')) {
+          panel.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.focus();
+        }
+      });
     }
+    document.querySelectorAll('.main-nav a.active').forEach((link) => {
+      link.setAttribute('aria-current', 'page');
+    });
   }
 
   function assetPath(relPath) {

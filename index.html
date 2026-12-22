@@ -13,6 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' fill='none'%3E%3Crect width='40' height='46' fill='%230f0e14'/%3E%3Cline x1='20' y1='4' x2='20' y2='36' stroke='%23e7e4ee' stroke-width='2'/%3E%3Cline x1='8' y1='18' x2='32' y2='18' stroke='%23e7e4ee' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='7' stroke='%23e7e4ee' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='2.5' fill='%23e7e4ee'/%3E%3C/svg%3E" />
 </head>
 <body class="stage-page">
+  <a class="skip-link" href="#stage-main">Skip to main content</a>
   <!-- Single fixed full-viewport WebGL Canvas (EXACT 10 featured posters untouched) -->
   <canvas id="gl-canvas" aria-label="Interactive curved gallery of Indian defence platforms"></canvas>
 
@@ -24,7 +25,7 @@
     <a class="nav-item nav-archive ui-link" href="pages/equipment.html">ALL WEAPONS</a>
     <button id="btn-grid-toggle" class="nav-item nav-toggle ui-link" type="button">LIST/GRID</button>
 
-    <a class="nav-logo" href="index.html" aria-label="Bharat Defence Archive Home">
+    <a class="nav-logo" href="index.html" aria-label="Bharat Defence Archive Home" aria-current="page">
       <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="20" y1="2" x2="20" y2="38" stroke="#e7e4ee" stroke-width="1.6" />
         <line x1="7" y1="18" x2="33" y2="18" stroke="#e7e4ee" stroke-width="1.6" />
@@ -38,7 +39,7 @@
       <span>BDA</span>
     </a>
 
-    <button id="btn-portal" class="nav-item nav-portal ui-link" type="button">MENU</button>
+    <button id="btn-portal" class="nav-item nav-portal ui-link" type="button" aria-controls="portal-drawer" aria-expanded="false">MENU</button>
     <a class="nav-item nav-history ui-link" href="pages/history.html">HISTORY</a>
   </nav>
 
@@ -50,22 +51,37 @@
     <a class="stage-pill-link" href="pages/news.html">News &amp; X</a>
   </div>
 
-  <!-- Tilted Card Labels Layer (synced via CPU mirror cardPt) -->
-  <div id="card-labels" aria-hidden="true"></div>
+  <main id="stage-main">
+    <!-- Accessible keyboard/screen-reader index of featured gallery platforms -->
+    <ul id="stage-sr-links" class="sr-only" aria-label="Featured defence platforms"></ul>
 
-  <!-- Spinning 3D Cross (click to jump 3–6 cards ahead; speeds up with scroll) -->
-  <div id="cross-wrap" role="button" tabindex="0" aria-label="Jump ahead in gallery" title="Click to skip ahead 3–6 cards">
-    <canvas id="cross-canvas"></canvas>
-  </div>
+    <!-- Shown automatically if WebGL cannot initialize -->
+    <div id="webgl-fallback" class="webgl-fallback" aria-live="polite">
+      <div class="container">
+        <div class="eyebrow">BHARAT DEFENCE ARCHIVE</div>
+        <h2>Featured Defence Platforms</h2>
+        <p style="color: var(--soft); margin-bottom: 1.5rem;">Interactive 3D view is unavailable on this browser. Browse all featured platforms directly below.</p>
+        <div id="webgl-fallback-grid" class="equip-grid"></div>
+      </div>
+    </div>
 
-  <!-- Giant Scrambling Monospace Title -->
-  <h1 id="stage-title">LCA TEJAS</h1>
-  <div id="stage-sub">INDIAN AIR FORCE · FIGHTER AIRCRAFT · SCROLL OR DRAG</div>
+    <!-- Tilted Card Labels Layer (synced via CPU mirror cardPt) -->
+    <div id="card-labels" aria-hidden="true"></div>
 
-  <!-- 1px Progress Rule + Sliding Tick -->
-  <div id="stage-rule" aria-hidden="true">
-    <div id="stage-tick"></div>
-  </div>
+    <!-- Spinning 3D Cross (click to jump 3–6 cards ahead; speeds up with scroll) -->
+    <div id="cross-wrap" role="button" tabindex="0" aria-label="Jump ahead in gallery" title="Click to skip ahead 3–6 cards">
+      <canvas id="cross-canvas"></canvas>
+    </div>
+
+    <!-- Giant Scrambling Monospace Title -->
+    <h1 id="stage-title">LCA TEJAS</h1>
+    <div id="stage-sub">INDIAN AIR FORCE · FIGHTER AIRCRAFT · SCROLL OR DRAG</div>
+
+    <!-- 1px Progress Rule + Sliding Tick -->
+    <div id="stage-rule" aria-hidden="true">
+      <div id="stage-tick"></div>
+    </div>
+  </main>
 
   <!-- Stage Footer -->
   <footer class="stage-footer">
@@ -95,7 +111,7 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
   <!-- Detail Overlay (clip-path inset + 5×7 dark block reveal) -->
-  <section id="detail-overlay" aria-hidden="true" aria-label="Equipment quick overview">
+  <section id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
     <button id="detail-close" class="detail-close ui-link" type="button">CLOSE [ESC]</button>
     <div class="detail-media">
       <img id="detail-img" src="" alt="" />
@@ -117,7 +133,7 @@
   </section>
 
   <!-- Full-Screen Archive Navigation Menu Drawer -->
-  <section id="portal-drawer" aria-hidden="true" aria-label="Bharat Defence Archive menu">
+  <section id="portal-drawer" role="dialog" aria-modal="true" aria-label="Bharat Defence Archive menu" aria-hidden="true">
     <div class="portal-header">
       <div>
         <div class="eyebrow" style="margin-bottom: 4px;">INDIAN DEFENCE INFORMATION &amp; TECHNOLOGY PORTAL</div>
