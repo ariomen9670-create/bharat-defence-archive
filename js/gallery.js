@@ -1027,10 +1027,30 @@
       c.mat.uniforms.uHover.value = c.hover;
 
       // Position tilted DOM label above card top-left corner (+2px right, -0.6% H up)
+      // On mobile strip, only show the active center card label to avoid horizontal collisions.
+      // In LIST/GRID mode, show crisp labels beneath the 10 unique cards (copy === 1).
       if (gridMix < 0.35 && absX < 0.68) {
-        const angle = Math.atan2(tr.y - tl.y, tr.x - tl.x);
-        c.lbl.style.opacity = String((1 - gridMix / 0.35) * (absX > 0.52 ? 1 - (absX - 0.52) / 0.16 : 1));
-        c.lbl.style.transform = `translate3d(${(tl.x + 2).toFixed(1)}px, ${(tl.y - H * 0.006 - 15).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad)`;
+        const showStripLbl = isMobile ? absX < PITCH_N * 0.55 : true;
+        if (showStripLbl) {
+          const angle = Math.atan2(tr.y - tl.y, tr.x - tl.x);
+          const fadeEdge = isMobile ? (1 - smoothstep(PITCH_N * 0.32, PITCH_N * 0.55, absX)) : (absX > 0.52 ? 1 - (absX - 0.52) / 0.16 : 1);
+          c.lbl.style.opacity = String((1 - gridMix / 0.35) * fadeEdge);
+          c.lbl.style.width = '';
+          c.lbl.style.textAlign = '';
+          c.lbl.style.fontSize = '';
+          c.lbl.style.transform = `translate3d(${(tl.x + 2).toFixed(1)}px, ${(tl.y - H * 0.006 - 15).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad)`;
+        } else {
+          c.lbl.style.opacity = '0';
+        }
+      } else if (gridMix > 0.65 && c.copy === 1) {
+        const gridFade = (gridMix - 0.65) / 0.35;
+        c.lbl.style.opacity = String(gridFade);
+        c.lbl.style.width = `${Math.max(40, gr.w).toFixed(1)}px`;
+        c.lbl.style.textAlign = 'center';
+        c.lbl.style.fontSize = isMobile ? '10px' : '11px';
+        c.lbl.style.overflow = 'hidden';
+        c.lbl.style.textOverflow = 'ellipsis';
+        c.lbl.style.transform = `translate3d(${gr.x.toFixed(1)}px, ${(gr.y + gr.h + 4).toFixed(1)}px, 0)`;
       } else {
         c.lbl.style.opacity = '0';
       }

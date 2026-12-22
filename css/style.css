@@ -152,13 +152,21 @@ code {
 .stage-nav .nav-item {
   position: fixed;
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
   text-shadow: 0 2px 10px rgba(15, 14, 20, 0.9);
 }
 
-.nav-archive { left: 26%; top: 2.2%; }
-.nav-toggle  { left: 36.2%; top: 5.2%; }
-.nav-portal  { left: 60.5%; top: 5.2%; }
-.nav-history { left: 68.5%; top: 2.2%; }
+.stage-nav .nav-item::after {
+  bottom: 10px;
+}
+
+.nav-archive { left: 26%; top: 1.2%; }
+.nav-toggle  { left: 36.2%; top: 4.2%; }
+.nav-portal  { left: 60.5%; top: 4.2%; }
+.nav-history { left: 68.5%; top: 1.2%; }
 
 .nav-logo {
   position: fixed;
@@ -213,11 +221,14 @@ code {
 
 .stage-pill-link {
   font-family: var(--font);
-  font-size: max(11px, 0.76vw);
+  font-size: max(12px, 0.78vw);
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 6px 11px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   background: rgba(15, 14, 20, 0.72);
@@ -339,11 +350,17 @@ code {
 .stage-footer .foot-sfx {
   position: fixed;
   left: 1.4%;
-  bottom: 2.2%;
+  bottom: 1.4%;
   z-index: 20;
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
   gap: 8px;
+}
+
+.stage-footer .foot-sfx::after {
+  bottom: 10px;
 }
 
 .foot-sfx svg {
@@ -367,7 +384,7 @@ code {
   left: 28.2%;
   bottom: 2.2%;
   z-index: 20;
-  font-size: max(11px, 0.8vw);
+  font-size: max(12px, 0.8vw);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--mute);
@@ -391,7 +408,7 @@ code {
   left: 69.5%;
   bottom: 2.2%;
   z-index: 20;
-  font-size: max(11px, 0.8vw);
+  font-size: max(12px, 0.8vw);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--mute);
@@ -400,7 +417,7 @@ code {
 .palette-list {
   position: fixed;
   right: 1.4%;
-  bottom: 2.2%;
+  bottom: 1.4%;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -409,12 +426,17 @@ code {
 }
 
 .palette-btn {
-  font-size: max(10px, 0.76vw);
+  font-size: max(12px, 0.78vw);
   line-height: 1.25;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--txt);
-  opacity: 0.65;
+  opacity: 0.72;
+  min-height: 28px;
+  padding: 2px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
   transition: opacity 0.25s ease;
   text-align: right;
 }
@@ -861,7 +883,9 @@ body.grid-mode #card-labels {
   display: none;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
-  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1rem;
   font-family: var(--font);
   font-size: 13px;
   letter-spacing: 0.06em;
@@ -1011,9 +1035,12 @@ body.grid-mode #card-labels {
 }
 
 .jump-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 13px;
   font-weight: 500;
-  padding: 0.48rem 0.9rem;
+  padding: 0.48rem 0.95rem;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   color: var(--soft);
@@ -1138,6 +1165,7 @@ body.grid-mode #card-labels {
 .filter-group input,
 .filter-group select {
   width: 100%;
+  min-height: 44px;
   background: rgba(10, 9, 14, 0.95);
   border: 1px solid var(--line-strong);
   border-radius: 6px;
@@ -1260,8 +1288,20 @@ body.grid-mode #card-labels {
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid var(--line);
-  padding-top: 0.85rem;
+  padding-top: 0.35rem;
   font-size: 13px;
+}
+
+.equip-foot .ui-link,
+.news-body .ui-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.equip-foot .ui-link::after,
+.news-body .ui-link::after {
+  bottom: 10px;
 }
 
 /* Dedicated Equipment Dossier View */
@@ -1514,6 +1554,14 @@ body.grid-mode #card-labels {
   margin-bottom: 2.5rem;
 }
 
+.x-mini-row .btn-ghost {
+  white-space: normal;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-height: 44px;
+  line-height: 1.35;
+}
+
 /* Projects & News Cards */
 .projects-grid,
 .news-grid {
@@ -1651,9 +1699,13 @@ body.grid-mode #card-labels {
 }
 
 .chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-size: 13px;
   font-weight: 500;
-  padding: 0.5rem 0.95rem;
+  padding: 0.5rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   color: var(--soft);

@@ -86,15 +86,15 @@
   }
 
   .nav-toggle {
-    left: 6%;
-    top: 3.4%;
+    left: 4%;
+    top: 1.2%;
     font-size: 13px;
   }
 
   .nav-portal {
     left: auto;
-    right: 6%;
-    top: 3.4%;
+    right: 4%;
+    top: 1.2%;
     font-size: 13px;
   }
 
@@ -104,35 +104,53 @@
 
   #stage-title {
     left: 6%;
-    top: 81.5%;
+    top: 76.5%;
     font-size: 10.5vw;
   }
 
   #stage-sub {
     left: 6.2%;
-    top: 86.2%;
+    top: 81.2%;
     font-size: 12px;
+    max-width: 88vw;
   }
 
   #stage-rule {
     left: 6%;
-    top: 89.8%;
-    width: 52%;
+    top: 84.8%;
+    width: 60%;
   }
 
   #cross-wrap {
     width: 44vw;
-    top: 70%;
+    top: 65%;
   }
 
   .stage-footer .foot-sfx {
-    left: 6%;
-    bottom: 2.6%;
+    left: 4%;
+    bottom: 1.2%;
+  }
+
+  .foot-brand {
+    bottom: 2.4%;
   }
 
   .palette-list {
-    right: 6%;
-    bottom: 2.6%;
+    left: 4%;
+    right: 4%;
+    bottom: 48px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .palette-btn {
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 11px;
+    justify-content: center;
+    text-align: center;
   }
 
   #detail-overlay {
