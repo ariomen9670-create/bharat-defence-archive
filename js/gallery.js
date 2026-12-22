@@ -89,16 +89,16 @@
     if (canvas) canvas.style.display = 'none';
   }
 
-  // Palette targets (lerped at 5% per frame into uBase)
+  // Palette targets (lerped at 5% per frame into uBase — dignified Indian defence tints)
   const PALETTES = {
-    BLACK:  [0.055, 0.055, 0.065],
-    RED:    [0.085, 0.050, 0.060],
-    GREEN:  [0.059, 0.055, 0.078],
-    YELLOW: [0.080, 0.075, 0.050],
-    BLUE:   [0.050, 0.060, 0.090]
+    NAVY:   [0.043, 0.122, 0.227], // #0B1F3A
+    CHAKRA: [0.025, 0.070, 0.200], // Deep Chakra Blue
+    OLIVE:  [0.045, 0.100, 0.095], // Muted defence slate-olive
+    SLATE:  [0.055, 0.105, 0.165], // Steel naval blue
+    DEEP:   [0.027, 0.075, 0.145]  // Midnight Navy
   };
-  let targetBase = new THREE.Vector3(...PALETTES.GREEN);
-  let currentBase = new THREE.Vector3(...PALETTES.GREEN);
+  let targetBase = new THREE.Vector3(...PALETTES.NAVY);
+  let currentBase = new THREE.Vector3(...PALETTES.NAVY);
 
   // Dimensions & layout constants (normalized in viewport widths)
   const CARD_WN = 0.174;
@@ -271,7 +271,12 @@
         float k = clamp(min(min(xEdge / (0.12 * W), bottom / (0.19 * H)), top / (0.09 * H)), 0.0, 1.0);
         float mask = pow(1.0 - k, 1.7);
 
-        vec3 L = vec3(lr, lg, lb) + vec3(0.16, 0.15, 0.34);
+        vec3 chakraGlow = vec3(0.06, 0.14, 0.42);
+        vec3 navyGlow   = vec3(0.043, 0.122, 0.227);
+        vec3 goldGlow   = vec3(0.52, 0.43, 0.22);
+        float wGold = lr * 0.22;
+        float wChakra = clamp(lg * 0.55 + lb * 0.45, 0.0, 1.0);
+        vec3 L = mix(navyGlow, chakraGlow, wChakra) + goldGlow * wGold;
         float luma = dot(L, vec3(0.299, 0.587, 0.114));
         L = mix(L, vec3(luma), 0.12); // desaturated 12%
 

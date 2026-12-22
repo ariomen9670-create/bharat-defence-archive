@@ -1,25 +1,40 @@
 /* ============================================================================
-   BHARAT DEFENCE ARCHIVE — Core Design System (v2 — Larger Readable Fonts & Modern UI)
-   Preserves the signature #0f0e14 WebGL curved-gallery stage while delivering
-   comfortable normal-website typography, grouped visual categories, and
-   official X (Twitter) feed cards across all archive pages.
+   BHARAT DEFENCE ARCHIVE — Core Design System (v3 — Unified Indian Defence Theme)
+   Dignified Navy (#0B1F3A), Chakra Blue (#000080), muted gold (#C5A55A), and
+   thin tricolour (#FF9933 / #FFFFFF / #138808) accents across all pages.
+   ALL existing animations, transitions, timings, and easing are preserved verbatim.
    ============================================================================ */
 
 :root {
-  --txt: #f0edf6;
-  --mute: rgba(240, 237, 246, 0.68);
-  --soft: rgba(240, 237, 246, 0.86);
-  --line: rgba(240, 237, 246, 0.16);
-  --line-strong: rgba(240, 237, 246, 0.36);
-  --base: #0f0e14;
-  --surface: rgba(22, 21, 30, 0.92);
-  --surface-elev: rgba(30, 29, 40, 0.96);
-  --surface-media: #0d0c13;
-  --olive: #7e8d6e;
-  --gold: #d4bd8c;
-  --accent-blue: #7ab8f5;
+  --saffron: #FF9933;
+  --white: #FFFFFF;
+  --india-green: #138808;
+  --chakra: #000080;
+  --chakra-soft: #6f9cf0;
+  --txt: #f3f6fa;
+  --mute: rgba(243, 246, 250, 0.72);
+  --soft: rgba(243, 246, 250, 0.88);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(197, 165, 90, 0.40);
+  --base: #0B1F3A;
+  --base-deep: #071528;
+  --surface: rgba(12, 34, 62, 0.94);
+  --surface-elev: rgba(18, 46, 82, 0.96);
+  --surface-media: #08182d;
+  --olive: #5f7a58;
+  --gold: #C5A55A;
+  --accent-blue: #7ab3f5;
   --accent-green: #7dd19c;
   --danger-mute: #d0827d;
+  --tricolour-line: linear-gradient(
+    90deg,
+    #FF9933 0%,
+    #FF9933 33.333%,
+    #FFFFFF 33.333%,
+    #FFFFFF 66.666%,
+    #138808 66.666%,
+    #138808 100%
+  );
   --font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -58,6 +73,19 @@ body.stage-page {
   -webkit-user-select: none;
 }
 
+/* Thin dignified tricolour border line at top of homepage */
+body.stage-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--tricolour-line);
+  z-index: 90;
+  pointer-events: none;
+}
+
 html:has(body.stage-page) {
   height: 100%;
   height: 100dvh;
@@ -70,7 +98,7 @@ body.archive-page {
   min-height: 100svh;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(126, 141, 110, 0.12), transparent 65%),
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(0, 0, 128, 0.24), transparent 65%),
     var(--base);
 }
 
@@ -113,7 +141,7 @@ code {
   left: 1rem;
   z-index: 200;
   background: var(--gold);
-  color: #0f0e14;
+  color: #0B1F3A;
   font-family: var(--font);
   font-size: 13px;
   font-weight: 600;
@@ -2060,4 +2088,705 @@ body.grid-mode #card-labels {
 
 .notice-banner strong {
   color: var(--gold);
+}
+
+/* ============================================================================
+   v3 UNIFIED INDIAN DEFENCE THEME OVERRIDES (NO MOTION CHANGES)
+   ============================================================================ */
+.site-header {
+  background: rgba(11, 31, 58, 0.94);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.site-header::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--tricolour-line);
+}
+
+.mobile-nav-panel {
+  background: var(--base-deep);
+}
+
+.stage-pill-link {
+  background: rgba(11, 31, 58, 0.80);
+  border-color: rgba(197, 165, 90, 0.45);
+}
+
+.stage-pill-link:hover {
+  border-color: var(--gold);
+  background: rgba(197, 165, 90, 0.18);
+}
+
+#toast,
+.detail-close {
+  background: rgba(11, 31, 58, 0.94);
+  border-color: var(--line-strong);
+}
+
+#detail-overlay,
+#portal-drawer {
+  background: rgba(7, 21, 40, 0.96);
+}
+
+.detail-media {
+  background: var(--base-deep);
+  border-color: var(--line-strong);
+}
+
+.block-cell {
+  background: #071528;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #0B1F3A;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #d9bc73;
+  border-color: #d9bc73;
+  color: #071528;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.btn-x {
+  background: rgba(0, 0, 128, 0.30);
+  border-color: rgba(122, 179, 245, 0.45);
+}
+
+.btn-x:hover {
+  background: #FFFFFF;
+  color: #0B1F3A;
+  border-color: #FFFFFF;
+}
+
+.page-hero {
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 2.3rem;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--tricolour-line);
+  opacity: 0.9;
+}
+
+.official-social-bar {
+  border-color: rgba(197, 165, 90, 0.38);
+  background: linear-gradient(90deg, rgba(0, 0, 128, 0.26), rgba(12, 34, 62, 0.94));
+}
+
+.filter-group input,
+.filter-group select {
+  background: var(--base-deep);
+}
+
+.equip-service-tag,
+.equip-status-tag {
+  background: rgba(7, 21, 40, 0.92);
+}
+
+.equip-qty {
+  color: #f0e8d2;
+  background: rgba(197, 165, 90, 0.10);
+  border-left: 2px solid var(--gold);
+}
+
+.equip-placeholder {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(197, 165, 90, 0.10), transparent 62%),
+    linear-gradient(180deg, rgba(14, 38, 70, 0.96), rgba(8, 24, 45, 0.98));
+}
+
+.timeline-item.highlight {
+  border-color: rgba(197, 165, 90, 0.52);
+  background: linear-gradient(135deg, rgba(197, 165, 90, 0.09), rgba(12, 34, 62, 0.96));
+}
+
+.disclaimer-box {
+  border-color: rgba(197, 165, 90, 0.42);
+  background: rgba(197, 165, 90, 0.08);
+}
+
+.x-embed-wrap {
+  background: var(--base-deep);
+}
+
+.site-footer {
+  position: relative;
+  border-top: 0;
+  background: var(--base-deep);
+  padding: 2.2rem 1.5rem 2rem;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--tricolour-line);
+}
+
+.footer-disclaimer {
+  max-width: 1380px;
+  margin: 1.1rem auto 0;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+
+.footer-disclaimer strong {
+  color: var(--gold);
+}
+
+/* Status badge refined harmony on Navy */
+.status-development {
+  color: #cfe0ff;
+  border-color: rgba(122, 179, 245, 0.50);
+  background: rgba(0, 0, 128, 0.42);
+}
+
+.status-planned {
+  color: #ffd5a8;
+  border-color: rgba(255, 153, 51, 0.45);
+  background: rgba(94, 52, 10, 0.72);
+}
+
+/* ============================================================================
+   IMAGE CREDIT LINE
+   ============================================================================ */
+.media-credit {
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.4;
+  margin-top: 0.4rem;
+}
+
+.media-credit a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.media-credit a:hover {
+  color: #FFFFFF;
+}
+
+/* ============================================================================
+   HEROES OF BHARAT (pages/heroes.html)
+   ============================================================================ */
+.heroes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.hero-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+}
+
+.hero-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hero-photo {
+  position: relative;
+  background: var(--surface-media);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+}
+
+.hero-photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.hero-photo img.pos-right {
+  object-position: 78% 25%;
+}
+
+.hero-photo img.pos-left {
+  object-position: 22% 20%;
+}
+
+.hero-photo img.pos-katari {
+  object-position: 62% 35%;
+}
+
+.hero-body {
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hero-rank {
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-body h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--txt);
+}
+
+.hero-service-meta {
+  font-size: 13px;
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
+.hero-body p {
+  margin: 0.15rem 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--soft);
+  flex: 1;
+}
+
+.hero-awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.hero-award-pill {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid rgba(197, 165, 90, 0.48);
+  background: rgba(197, 165, 90, 0.12);
+  color: #f2dfb0;
+}
+
+.hero-credit {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.4;
+}
+
+.hero-credit a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================================================
+   FORCE OVERVIEW, COMMANDS, INDIGENOUS, AWARDS, DAYS & JOIN SECTIONS
+   ============================================================================ */
+.force-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0 0 1.8rem;
+}
+
+.force-stat-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.25rem 1.35rem;
+}
+
+.force-stat-card .eyebrow {
+  margin-bottom: 0.35rem;
+  font-size: 11px;
+}
+
+.force-stat-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--txt);
+}
+
+.force-stat-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.command-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--base-deep);
+  padding: 0.85rem 1rem;
+}
+
+.command-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+.command-item span {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+/* War timeline photo */
+.timeline-flex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.timeline-flex.no-media {
+  grid-template-columns: 1fr;
+}
+
+.timeline-media {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-media);
+}
+
+.timeline-media picture {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.timeline-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timeline-media figcaption {
+  padding: 0.5rem 0.7rem;
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.38;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-media figcaption a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+/* Indigenous Defence cards */
+.indigenous-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 1.2rem;
+}
+
+.indigenous-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.indigenous-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.indigenous-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-media);
+  border-bottom: 1px solid var(--line);
+}
+
+.indigenous-thumb picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.indigenous-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.indigenous-thumb img.thumb-contain {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.indigenous-body {
+  padding: 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.indigenous-body h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.indigenous-body p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.55;
+  flex: 1;
+}
+
+/* Gallantry Awards grid */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.award-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.award-card .award-rank {
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.award-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.award-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+.award-category-pill {
+  align-self: flex-start;
+  font-family: var(--font);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  border: 1px solid rgba(122, 179, 245, 0.42);
+  color: var(--accent-blue);
+  background: rgba(0, 0, 128, 0.25);
+}
+
+/* Important Defence Days table */
+.days-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-top: 1.2rem;
+}
+
+.days-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.days-table th,
+.days-table td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.days-table thead th {
+  font-family: var(--font);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--base-deep);
+}
+
+.days-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.days-date {
+  font-family: var(--font);
+  font-weight: 500;
+  color: #f2dfb0;
+  white-space: nowrap;
+}
+
+/* How to Join cards */
+.join-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.2rem;
+}
+
+.join-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.join-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.join-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.join-meta {
+  font-size: 12.5px;
+  color: var(--mute);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Equipment card credit note */
+.equip-photo-credit {
+  font-size: 11px;
+  color: var(--mute);
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.equip-photo-credit a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Responsive rules for new v3 components */
+@media (max-width: 1180px) {
+  .heroes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .force-overview-grid,
+  .indigenous-grid,
+  .awards-grid,
+  .join-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .command-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline-flex {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-media {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 759px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photo {
+    aspect-ratio: 4 / 3;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .force-overview-grid,
+  .indigenous-grid,
+  .awards-grid,
+  .join-grid,
+  .command-grid {
+    grid-template-columns: 1fr;
+  }
 }

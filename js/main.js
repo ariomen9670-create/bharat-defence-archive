@@ -39,14 +39,18 @@ window.BDA_UI = (function () {
   const CONTAIN_IDS = new Set([
     'tejas', 'su30mki', 'rafale', 'vikrant', 'arihant',
     'arjun', 't90', 'prachand', 'akash', 'pinaka',
-    'agni5', 'visakhapatnam', 'ak203', 'sig716'
+    'agni5', 'visakhapatnam', 'ak203', 'sig716',
+    'ak47', 'slr-1a1', 'tavor-tar21', 'tavor-x95', 'carbine-9mm',
+    'jvpc', 'asmi', 'pistol-9mm', 'mmg-762', 'dragunov-svd',
+    'barrett-m95', 'galil-sniper', 'carl-gustaf-m4', 'saab-at4'
   ]);
+  const CONTAIN_PATH_RE = new RegExp(`/(${Array.from(CONTAIN_IDS).join('|')})\\.jpe?g$`, 'i');
 
   function needsContain(relPath, id) {
     if (id && CONTAIN_IDS.has(id)) return true;
-    // Root poster assets (assets/images/*.jpg) and portrait equipment assets
+    // Root poster assets (assets/images/*.jpg) and portrait/cutout equipment assets
     if (/^assets\/images\/[^/]+\.jpe?g$/i.test(relPath)) return true;
-    return /\/(agni5|visakhapatnam|ak203|sig716)\.jpe?g$/i.test(relPath);
+    return CONTAIN_PATH_RE.test(relPath);
   }
 
   function slug(text) {
@@ -145,6 +149,9 @@ window.BDA_UI = (function () {
            <a class="equip-source-link" href="${escAttr(item.sourceInfo.url)}" target="_blank" rel="noopener noreferrer">${escAttr(item.sourceInfo.label)} (${escAttr(item.sourceInfo.year)}) ↗</a>
          </div>`
       : '';
+    const photoCreditHTML = item.photoCredit
+      ? `<div class="equip-photo-credit">Photo: ${escAttr(item.photoCredit.artist)} (${escAttr(item.photoCredit.license)})${item.photoCredit.url ? ` · <a href="${escAttr(item.photoCredit.url)}" target="_blank" rel="noopener noreferrer">Commons ↗</a>` : ''}</div>`
+      : '';
 
     return `
       <article class="equip-card" data-id="${item.id}">
@@ -162,6 +169,7 @@ window.BDA_UI = (function () {
           <p>${escAttr(item.shortDesc)}</p>
           ${qtyHTML}
           ${sourceHTML}
+          ${photoCreditHTML}
           <div class="equip-foot">
             <span style="color: var(--mute);">${escAttr(item.origin)}</span>
             <a class="ui-link" href="equipment.html?id=${encodeURIComponent(item.id)}">Details →</a>
@@ -238,6 +246,199 @@ window.BDA_UI = (function () {
       .join('');
   }
 
+  function renderServiceOverview(serviceKey, containerId) {
+    const el = document.getElementById(containerId);
+    const info = window.BDA_DATA && window.BDA_DATA.SERVICE_OVERVIEWS && window.BDA_DATA.SERVICE_OVERVIEWS[serviceKey];
+    if (!el || !info) return;
+    const cmds = (info.commands || [])
+      .map((c) => `<div class="command-item"><strong>${escAttr(c.name)}</strong><span>${escAttr(c.hq)}</span></div>`)
+      .join('');
+    el.innerHTML = `
+      <section class="info-panel" style="margin-bottom: 2rem;" aria-label="Service overview">
+        <div class="eyebrow">ROLE · MOTTO · HISTORY · STRUCTURE</div>
+        <h3>${escAttr(info.motto)}</h3>
+        <div class="force-overview-grid">
+          <div class="force-stat-card">
+            <div class="eyebrow">Primary Role</div>
+            <p>${escAttr(info.role)}</p>
+          </div>
+          <div class="force-stat-card">
+            <div class="eyebrow">Brief History</div>
+            <p>${escAttr(info.history)}</p>
+          </div>
+          <div class="force-stat-card">
+            <div class="eyebrow">HQ &amp; Commemorative Day</div>
+            <p><strong style="color:var(--txt);">${escAttr(info.hq)}</strong></p>
+            <p style="margin-top:0.45rem; color:var(--gold); font-family:var(--font); font-size:12.5px;">${escAttr(info.day)}</p>
+          </div>
+        </div>
+        <div class="eyebrow" style="margin-bottom:0.4rem;">Commands &amp; Headquarters</div>
+        <div class="command-grid">${cmds}</div>
+        <p style="font-size:12px; color:var(--mute); margin:1rem 0 0;">Source: ${escAttr(info.source)}</p>
+      </section>
+    `;
+  }
+
+  function renderHeroesPage(containerId) {
+    const el = document.getElementById(containerId);
+    const heroes = (window.BDA_DATA && window.BDA_DATA.HEROES_OF_BHARAT) || [];
+    if (!el || !heroes.length) return;
+    const groupOrder = ['Military Leaders', 'Param Vir Chakra Awardees', 'Defence Science'];
+    const groupDesc = {
+      'Military Leaders': 'Commanders who shaped India’s Army, Air Force, and Navy after Independence and led during defining conflicts.',
+      'Param Vir Chakra Awardees': 'Recipients of India’s highest wartime gallantry decoration for extraordinary courage in the face of the enemy.',
+      'Defence Science': 'Scientists and visionaries who drove India’s self-reliance in missiles, space launch vehicles, and strategic deterrence.'
+    };
+    el.innerHTML = groupOrder
+      .map((grp, gi) => {
+        const list = heroes.filter((h) => h.group === grp);
+        if (!list.length) return '';
+        const cards = list
+          .map((h) => {
+            const pc = h.photoCredit;
+            const awardsHTML = (h.awards || [])
+              .map((a) => `<span class="hero-award-pill">${escAttr(a)}</span>`)
+              .join('');
+            const creditHTML = pc
+              ? `<div class="hero-credit">Photo: ${escAttr(pc.artist)} · ${escAttr(pc.license)}${pc.url ? ` · <a href="${escAttr(pc.url)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a>` : ''}</div>`
+              : '';
+            return `
+              <article class="hero-card">
+                <div class="hero-photo">
+                  <picture>
+                    <source srcset="${assetPath(webpPath(h.image))}" type="image/webp" />
+                    <img src="${assetPath(h.image)}" alt="${escAttr(h.alt || h.name)}" class="${escAttr(h.imgPos || '')}" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div class="hero-body">
+                  <div class="hero-rank">${escAttr(h.rank)}</div>
+                  <h3>${escAttr(h.name)}</h3>
+                  <div class="hero-service-meta">${escAttr(h.service)} · ${escAttr(h.lifespan)}</div>
+                  <p>${escAttr(h.contribution)}</p>
+                  <div class="hero-awards">${awardsHTML}</div>
+                  ${creditHTML}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+        return `
+          <section id="group-${slug(grp)}" class="cat-group-block">
+            <div class="section-head" style="margin-top:${gi === 0 ? '1rem' : '3rem'};">
+              <h2>${String(gi + 1).padStart(2, '0')} · ${escAttr(grp)}</h2>
+              <span class="section-sub">${list.length} ${list.length === 1 ? 'Profile' : 'Profiles'}</span>
+            </div>
+            <p class="cat-group-desc">${escAttr(groupDesc[grp] || '')}</p>
+            <div class="heroes-grid">${cards}</div>
+          </section>
+        `;
+      })
+      .join('');
+  }
+
+  function renderIndigenousSection(containerId) {
+    const el = document.getElementById(containerId);
+    const list = (window.BDA_DATA && window.BDA_DATA.INDIGENOUS_DEFENCE) || [];
+    if (!el || !list.length) return;
+    el.innerHTML = list
+      .map((item) => {
+        const pc = item.photoCredit;
+        const creditHTML = pc
+          ? `<div class="media-credit">Photo: ${escAttr(pc.artist)} (${escAttr(pc.license)})${pc.url ? ` · <a href="${escAttr(pc.url)}" target="_blank" rel="noopener noreferrer">Commons ↗</a>` : ''}</div>`
+          : '';
+        return `
+          <article class="indigenous-card">
+            <div class="indigenous-thumb">
+              <picture>
+                <source srcset="${assetPath(webpPath(item.image))}" type="image/webp" />
+                <img src="${assetPath(item.image)}" alt="${escAttr(item.name)}" class="${item.contain ? 'thumb-contain' : ''}" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="indigenous-body">
+              <span class="status-tag">${escAttr(item.tag)}</span>
+              <h3>${escAttr(item.name)}</h3>
+              <p>${escAttr(item.summary)}</p>
+              <div class="project-meta">
+                <div>Source: ${escAttr(item.source)}</div>
+                ${creditHTML}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function renderGallantryAwards(containerId) {
+    const el = document.getElementById(containerId);
+    const list = (window.BDA_DATA && window.BDA_DATA.GALLANTRY_AWARDS) || [];
+    if (!el || !list.length) return;
+    el.innerHTML = list
+      .map(
+        (a) => `
+          <article class="award-card">
+            <span class="award-rank">Precedence: ${escAttr(a.precedence)} · ${escAttr(a.instituted)}</span>
+            <h3>${escAttr(a.name)}</h3>
+            <span class="award-category-pill">${escAttr(a.category)}</span>
+            <p>${escAttr(a.desc)}</p>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  function renderDefenceDays(containerId) {
+    const el = document.getElementById(containerId);
+    const list = (window.BDA_DATA && window.BDA_DATA.DEFENCE_DAYS) || [];
+    if (!el || !list.length) return;
+    el.innerHTML = `
+      <div class="days-table-wrap">
+        <table class="days-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Observance</th>
+              <th scope="col">Significance</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map(
+                (d) => `
+                  <tr>
+                    <td class="days-date">${escAttr(d.date)}</td>
+                    <td><strong>${escAttr(d.name)}</strong></td>
+                    <td>${escAttr(d.note)}</td>
+                  </tr>
+                `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderJoinPathways(containerId) {
+    const el = document.getElementById(containerId);
+    const list = (window.BDA_DATA && window.BDA_DATA.JOIN_PATHWAYS) || [];
+    if (!el || !list.length) return;
+    el.innerHTML = list
+      .map(
+        (j) => `
+          <article class="join-card">
+            <span class="status-tag">${escAttr(j.service)}</span>
+            <h3>${escAttr(j.title)}</h3>
+            <p>${escAttr(j.summary)}</p>
+            <div class="join-meta">
+              Official portal: <a class="equip-source-link" href="${escAttr(j.portal)}" target="_blank" rel="noopener noreferrer">${escAttr(j.portalLabel)} ↗</a>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  }
+
   document.addEventListener('DOMContentLoaded', initNav);
 
   return {
@@ -253,6 +454,12 @@ window.BDA_UI = (function () {
     equipmentMediaHTML,
     equipmentCardHTML,
     renderSocialBanner,
-    renderGroupedServicePage
+    renderGroupedServicePage,
+    renderServiceOverview,
+    renderHeroesPage,
+    renderIndigenousSection,
+    renderGallantryAwards,
+    renderDefenceDays,
+    renderJoinPathways
   };
 })();

@@ -142,7 +142,7 @@ window.BDA_DATA = (function () {
   ];
 
   /**
-   * Full Equipment Archive (66 platforms: 39 with local real photos + 27 verified Batch 1 Army guns & launchers with SVG placeholders)
+   * Full Equipment Archive (66 platforms: 58 with local real photos + 8 verified Army guns/launchers with labelled placeholders)
    */
   const EQUIPMENT = [
     // ======================== HOMEPAGE 10 HERO CARDS ========================
@@ -605,7 +605,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (select units receiving upgrades)',
       role: 'Proven 7.62×39 mm assault rifle',
-      image: '',
+      image: 'assets/images/equipment/ak47.jpg',
+      photoCredit: {"artist": "User:Nemo5576", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:AK-47_type_II_noBG.png", "note": "AK-47 Type II"},
       icon: 'gun',
       quantityNote: 'Public data available nahi (2021 report: 24 upgraded in 1 unit; "a few thousand" upgraded over prior decade)',
       sourceInfo: {
@@ -647,7 +648,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Legacy',
       status: 'Legacy rifle (replaced as primary infantry rifle by INSAS)',
       role: 'Former standard self-loading rifle',
-      image: '',
+      image: 'assets/images/equipment/slr-1a1.jpg',
+      photoCredit: {"artist": "Jan Hrdonka", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:SLRL1A1.jpg", "note": "7.62 mm L1A1 SLR"},
       icon: 'gun',
       quantityNote: 'Factory output (2012): 6,000/yr — total Army inventory public nahi',
       sourceInfo: {
@@ -687,7 +689,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (Army Special Forces)',
       role: 'Compact bullpup assault rifle for Special Forces',
-      image: '',
+      image: 'assets/images/equipment/tavor-tar21.jpg',
+      photoCredit: {"artist": "MathKnight", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:IWI-Tavor-TAR-21w1.jpg", "note": "IWI Tavor TAR-21"},
       icon: 'gun',
       quantityNote: 'Public data available nahi',
       sourceInfo: {
@@ -727,7 +730,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (Special Forces & central forces)',
       role: 'Compact 5.56 mm bullpup for close-quarter combat',
-      image: '',
+      image: 'assets/images/equipment/tavor-x95.jpg',
+      photoCredit: {"artist": "User:TheStriker / User:MathKnight", "license": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:MicroTavorX95MARS-white.jpg", "note": "IWI Tavor X95"},
       icon: 'gun',
       quantityNote: 'Public data available nahi',
       sourceInfo: {
@@ -893,7 +897,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Legacy',
       status: 'Legacy system (being replaced by 5.56 mm CQB carbines)',
       role: 'Vintage close-range submachine gun',
-      image: '',
+      image: 'assets/images/equipment/carbine-9mm.jpg',
+      photoCredit: {"artist": "US Naval History and Heritage Command", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Submachine_Gun,_9mm,_L2A3,_Sterling,_British,_S-N_UF57A5347_(NHHC_2002-11-2).jpg", "note": "9 mm Sterling L2A3 submachine gun"},
       icon: 'gun',
       quantityNote: 'Factory output (2012): 5,000/yr — total Army inventory public nahi',
       sourceInfo: {
@@ -934,7 +939,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Trials',
       status: 'Final user trials cleared (Dec 2020); Army induction quantity not announced',
       role: 'Compact gas-operated protective carbine',
-      image: '',
+      image: 'assets/images/equipment/jvpc.jpg',
+      photoCredit: {"artist": "FoxtAl", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:DRDOJVPC.png", "note": "DRDO JVPC (Modern Sub Machine Carbine)"},
       icon: 'gun',
       quantityNote: 'Public data available nahi (final user trials cleared Dec 2020)',
       sourceInfo: {
@@ -976,7 +982,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (first 550 units delivered Oct 2024)',
       role: 'Compact indigenous 9 mm submachine gun',
-      image: '',
+      image: 'assets/images/equipment/asmi.jpg',
+      photoCredit: {"artist": "Government of India", "license": "GODL-India", "url": "https://commons.wikimedia.org/wiki/File:ASMI_Configuration.jpg", "note": "ASMI 9 mm Machine Pistol"},
       icon: 'gun',
       quantityNote: '550 units delivered (Oct 2024; ₹4.60 cr contract, Apr 2024)',
       sourceInfo: {
@@ -1019,7 +1026,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Legacy',
       status: 'Legacy ordnance-built standard sidearm',
       role: 'Standard 9 mm service sidearm',
-      image: '',
+      image: 'assets/images/equipment/pistol-9mm.jpg',
+      photoCredit: {"artist": "U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:FN_Hi_Power.jpg", "note": "Browning Hi-Power pattern 9 mm pistol"},
       icon: 'gun',
       quantityNote: 'Factory output (2012): 12,000/yr — total Army inventory public nahi',
       sourceInfo: {
@@ -1181,7 +1189,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (2020 imports) + licensed Indian "Prahar" deliveries started Mar 2026',
       role: 'Standard next-gen 7.62×51 mm light machine gun',
-      image: '',
+      image: 'assets/images/equipment/negev-prahar.jpg',
+      photoCredit: {"artist": "IDF Spokesperson's Unit photographer", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:SoI--IDF-Negev-NG7.jpg", "note": "IWI Negev NG7 LMG"},
       icon: 'gun',
       quantityNote: '2020 import: 16,479 ordered (IWI cites 16,000 delivered) · Indian "Prahar": 2,000 delivered Mar 2026 out of ~40,000–41,000 order',
       sourceInfo: {
@@ -1225,7 +1234,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Legacy',
       status: 'Ordnance-produced medium machine gun (2012 PIB ref.)',
       role: 'Sustained-fire tripod/vehicle machine gun',
-      image: '',
+      image: 'assets/images/equipment/mmg-762.jpg',
+      photoCredit: {"artist": "FN Herstal", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:FN_MAG_Machine_Gun_Left.jpg", "note": "FN MAG 7.62 mm MMG pattern"},
       icon: 'gun',
       quantityNote: 'Factory output (2012): 300/yr — total Army inventory public nahi',
       sourceInfo: {
@@ -1265,7 +1275,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (Indian defence forces)',
       role: 'Heavy 12.7 mm machine gun',
-      image: '',
+      image: 'assets/images/equipment/nsv-127.jpg',
+      photoCredit: {"artist": "Vitaly V. Kuzmin", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:NSV_machine_gun-04.jpg", "note": "NSV 12.7 mm Heavy Machine Gun"},
       icon: 'gun',
       quantityNote: 'Public data available nahi (source says "Indian defence forces", not Army-only)',
       sourceInfo: {
@@ -1304,7 +1315,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (mainstay DMR / sniper rifle)',
       role: 'Semi-automatic designated marksman / sniper rifle',
-      image: '',
+      image: 'assets/images/equipment/dragunov-svd.jpg',
+      photoCredit: {"artist": "Hokos", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:SVD_Dragunov.jpg", "note": "Dragunov SVD Sniper Rifle"},
       icon: 'gun',
       quantityNote: 'Estimate: 6,000–7,000 (ThePrint 2021 estimate — official count public nahi)',
       sourceInfo: {
@@ -1385,7 +1397,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (limited emergency purchase, 2019)',
       role: 'Heavy .50 cal anti-materiel sniper rifle',
-      image: '',
+      image: 'assets/images/equipment/barrett-m95.jpg',
+      photoCredit: {"artist": "Rhk111", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Barrett_Model_95_Rifle_@_PA_121st_Anniversary_Exhibit.jpg", "note": "Barrett M95 .50 cal AMR"},
       icon: 'gun',
       quantityNote: 'Public data available nahi ("limited number" emergency purchase, 2019)',
       sourceInfo: {
@@ -1427,7 +1440,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (Army Special Forces / Para SF)',
       role: 'Semi-automatic precision rifle for Special Forces',
-      image: '',
+      image: 'assets/images/equipment/galil-sniper.jpg',
+      photoCredit: {"artist": "Cpl. Alejandro Pena", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:2013_GAF_Galil_sniper_rifle_(4).jpg", "note": "IWI Galil Sniper Rifle"},
       icon: 'gun',
       quantityNote: 'Public data available nahi',
       sourceInfo: {
@@ -1467,7 +1481,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (Army Special Forces / Para SF)',
       role: 'Long-range precision sniper rifle',
-      image: '',
+      image: 'assets/images/equipment/sako-sniper.jpg',
+      photoCredit: {"artist": "Silar", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:02022_0603_Sako_TRG-22.jpg", "note": "Sako TRG Sniper Rifle"},
       icon: 'gun',
       quantityNote: 'Public data available nahi',
       sourceInfo: {
@@ -1507,7 +1522,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (Indian defence forces)',
       role: 'Heavy 12.7×108 mm semi-auto anti-materiel rifle',
-      image: '',
+      image: 'assets/images/equipment/osv-96.jpg',
+      photoCredit: {"artist": "Vitaly V. Kuzmin", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A1%D0%92-96_12,7-%D0%BC%D0%BC_%D1%81%D0%BD%D0%B0%D0%B9%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%B8%D0%BD%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_-_%D0%9C%D0%90%D0%9A%D0%A1-2009_01.jpg", "note": "OSV-96 12.7 mm Anti-Materiel Rifle"},
       icon: 'gun',
       quantityNote: 'Public data available nahi (source says "Indian defence forces", not Army-only)',
       sourceInfo: {
@@ -1590,7 +1606,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'In service (operated since 1970s)',
       role: 'Reusable 84 mm multi-role shoulder-launched weapon',
-      image: '',
+      image: 'assets/images/equipment/carl-gustaf-m2m3.jpg',
+      photoCredit: {"artist": "Blackburn", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:FFV_Carl_Gustaf,_Muzzle_flash.JPG", "note": "Carl-Gustaf 84 mm recoilless rifle"},
       icon: 'launcher',
       quantityNote: 'Public data available nahi',
       sourceInfo: {
@@ -1632,7 +1649,8 @@ window.BDA_DATA = (function () {
       statusTag: 'Planned',
       status: 'Planned / RFP stage (450 planned — NOT yet inducted)',
       role: 'Next-gen lightweight 84 mm shoulder-launched weapon',
-      image: '',
+      image: 'assets/images/equipment/carl-gustaf-m4.jpg',
+      photoCredit: {"artist": "User:Reise Reise", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Carl_Gustav_M4_(1)_(brightened,_no_background)_(leveled).png", "note": "Carl-Gustaf M4 84 mm"},
       icon: 'launcher',
       quantityNote: '450 planned (ET/TOI Jul 2026 — NOT yet delivered or inducted)',
       sourceInfo: {
@@ -1675,7 +1693,8 @@ window.BDA_DATA = (function () {
       statusTag: 'In service',
       status: 'Delivered (completed Feb 2025; Army + IAF)',
       role: 'Single-use lightweight anti-armour launcher',
-      image: '',
+      image: 'assets/images/equipment/saab-at4.jpg',
+      photoCredit: {"artist": "KASP", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:AT4_2.jpg", "note": "Saab AT4 Anti-Armour Launcher"},
       icon: 'launcher',
       quantityNote: 'Public data available nahi (multi-service delivery: Indian Army + IAF)',
       sourceInfo: {
@@ -2515,6 +2534,8 @@ window.BDA_DATA = (function () {
     {
       year: '1999',
       highlight: false,
+      image: 'assets/images/history/war-1999.jpg',
+      photoCredit: {"artist": "Cgirish", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:18_Garhwal_Riles_Point_4700.jpg", "note": "Point 4700, Kargil War 1999"},
       title: 'Kargil War (Operation Vijay / Safed Sagar)',
       background: 'In May 1999, intrusions were discovered on high mountain peaks above the vital Kargil–Dras highway in Jammu & Kashmir.',
       context: 'Indian Army soldiers climbed steep icy ridges under heavy fire (Operation Vijay) while the IAF carried out precision mountain air strikes (Operation Safed Sagar).',
@@ -2525,6 +2546,8 @@ window.BDA_DATA = (function () {
     {
       year: '1984',
       highlight: false,
+      image: 'assets/images/history/siachen-1984.jpg',
+      photoCredit: {"artist": "Ravi Baghel, Marcus Nüsser", "license": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Siachen_Glacier_Satellite_Image,_1.jpg", "note": "Siachen Glacier satellite view"},
       title: 'Operation Meghdoot (Siachen Glacier)',
       background: 'To secure high mountain passes overlooking the Siachen Glacier beyond map point NJ9842, India moved troops onto the Saltoro Ridge in April 1984.',
       context: 'Soldiers and supplies were airlifted onto the world’s highest battlefield amid sub-zero temperatures and blizzards.',
@@ -2535,6 +2558,8 @@ window.BDA_DATA = (function () {
     {
       year: '1971',
       highlight: false,
+      image: 'assets/images/history/war-1971.jpg',
+      photoCredit: {"artist": "Indian Navy", "license": "GODL-India", "url": "https://commons.wikimedia.org/wiki/File:1971_Instrument_of_Surrender.jpg", "note": "1971 Instrument of Surrender, Dhaka"},
       title: 'Indo-Pak War of 1971 (Vijay Diwas)',
       background: 'A major crisis and refugee emergency in East Pakistan led to full-scale war on 3 December 1971 on both Eastern and Western fronts.',
       context: 'India fought a fast, tightly coordinated tri-service war featuring INS Vikrant sea strikes, missile boat attacks (Operation Trident), IAF air superiority, and rapid ground advances.',
@@ -2545,6 +2570,8 @@ window.BDA_DATA = (function () {
     {
       year: '1965',
       highlight: false,
+      image: 'assets/images/history/war-1965.jpg',
+      photoCredit: {"artist": "Abhinayrathore at English Wikipedia", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:1965_Indo-Pak_War_DestroyedShermanTank.jpg", "note": "1965 Indo-Pak War battlefield"},
       title: 'Indo-Pak War of 1965',
       background: 'Border clashes in Rann of Kutch and infiltrations led to full-scale fighting in August–September 1965 across Kashmir and Punjab.',
       context: 'Witnessed major tank battles in the plains and intense air combat.',
@@ -2555,6 +2582,8 @@ window.BDA_DATA = (function () {
     {
       year: '1962',
       highlight: false,
+      image: 'assets/images/history/war-1962.jpg',
+      photoCredit: {"artist": "Unknown author", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Indian_soldiers_on_patrol_during_the_1962_Sino-Indian_border_war.jpg", "note": "Indian soldiers on patrol, 1962"},
       title: 'Sino-Indian War',
       background: 'Unresolved Himalayan border disputes erupted into fighting in October–November 1962 in Ladakh and NEFA (now Arunachal Pradesh).',
       context: 'Troops operated under extreme winter conditions with limited roads and supplies.',
@@ -2575,6 +2604,8 @@ window.BDA_DATA = (function () {
     {
       year: '1947–48',
       highlight: false,
+      image: 'assets/images/history/war-1947.jpg',
+      photoCredit: {"artist": "Government of India", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Indian_soldiers_landing_at_Srinagar_airfield_during_the_1947%E2%80%931948_war.jpg", "note": "Indian soldiers landing at Srinagar airfield, 1947"},
       title: 'First Indo-Pak War (Jammu & Kashmir)',
       background: 'Following Partition and the accession of Jammu & Kashmir in October 1947, Indian troops flew into Srinagar to defend the valley.',
       context: 'Marked independent India’s first joint Army–Air Force campaign in snowbound mountain passes like Zoji La.',
@@ -2746,6 +2777,932 @@ window.BDA_DATA = (function () {
     }
   ];
 
+
+  /**
+   * Heroes of Bharat (8 verified profiles across 3 groups)
+   */
+  const HEROES_OF_BHARAT = [
+  {
+    "id": "km-cariappa",
+    "group": "Military Leaders",
+    "name": "Field Marshal K. M. Cariappa",
+    "rank": "Field Marshal (5-Star)",
+    "service": "Indian Army",
+    "lifespan": "28 Jan 1899 – 15 May 1993",
+    "image": "assets/images/heroes/cariappa.jpg",
+    "imgPos": "pos-right",
+    "alt": "President Giani Zail Singh presenting the Field Marshal baton to K. M. Cariappa",
+    "contribution": "Became the first Indian Commander-in-Chief of the Indian Army on 15 January 1949 (celebrated annually as Army Day). Commanded Indian forces on the Western Front during the 1947–48 Jammu & Kashmir war and guided the post-Independence transition of the Army.",
+    "awards": [
+      "Field Marshal (1986)",
+      "Order of the British Empire (OBE)"
+    ],
+    "photoCredit": {
+      "artist": "President's Secretariat (GODL-India)",
+      "license": "GODL-India",
+      "url": "https://commons.wikimedia.org/wiki/File:President_Giani_Zail_Singh_presenting_the_Rank_of_Field_Marshal_to_K.M._Cariappa.jpg",
+      "note": "Field Marshal K. M. Cariappa receiving the baton of Field Marshal"
+    }
+  },
+  {
+    "id": "sam-manekshaw",
+    "group": "Military Leaders",
+    "name": "Field Marshal Sam Manekshaw",
+    "rank": "Field Marshal (5-Star)",
+    "service": "Indian Army (8 Gorkha Rifles)",
+    "lifespan": "3 Apr 1914 – 27 Jun 2008",
+    "image": "assets/images/heroes/manekshaw.jpg",
+    "imgPos": "pos-left",
+    "alt": "Field Marshal Sam Manekshaw being conferred rank at Rashtrapati Bhavan",
+    "contribution": "Served as Chief of the Army Staff (1969–1973) and led the Indian Army to decisive victory in the 1971 Indo-Pak War, resulting in the liberation of Bangladesh. First Indian officer promoted to the five-star rank of Field Marshal (January 1973).",
+    "awards": [
+      "Field Marshal (1973)",
+      "Padma Vibhushan",
+      "Padma Bhushan",
+      "Military Cross (MC)"
+    ],
+    "photoCredit": {
+      "artist": "Rashtrapathi Bhavan, India",
+      "license": "GODL-India",
+      "url": "https://commons.wikimedia.org/wiki/File:FM_Manekshaw_-_Rashtrapathi_Bhavan.jpg",
+      "note": "Field Marshal Sam Manekshaw at Rashtrapati Bhavan"
+    }
+  },
+  {
+    "id": "arjan-singh",
+    "group": "Military Leaders",
+    "name": "Marshal of the Air Force Arjan Singh",
+    "rank": "Marshal of the Air Force (5-Star)",
+    "service": "Indian Air Force",
+    "lifespan": "15 Apr 1919 – 16 Sep 2017",
+    "image": "assets/images/heroes/arjansingh.jpg",
+    "imgPos": "",
+    "alt": "Official portrait of Marshal of the Air Force Arjan Singh in uniform holding the marshal baton",
+    "contribution": "Led the Indian Air Force as Chief of the Air Staff (1964–1969), steering IAF operations through the 1965 Indo-Pak War. Remains the first and only five-star officer of the Indian Air Force (conferred January 2002).",
+    "awards": [
+      "Marshal of the Air Force (2002)",
+      "Padma Vibhushan (1965)",
+      "Distinguished Flying Cross (DFC)"
+    ],
+    "photoCredit": {
+      "artist": "Indian Air Force",
+      "license": "GODL-India",
+      "url": "https://commons.wikimedia.org/wiki/File:Marshal_Arjan_Singh.jpg",
+      "note": "Marshal of the Air Force Arjan Singh"
+    }
+  },
+  {
+    "id": "rd-katari",
+    "group": "Military Leaders",
+    "name": "Admiral R. D. Katari",
+    "rank": "Admiral",
+    "service": "Indian Navy",
+    "lifespan": "8 Oct 1911 – 21 Jan 1983",
+    "image": "assets/images/heroes/katari.jpg",
+    "imgPos": "pos-katari",
+    "alt": "Admiral Ram Dass Katari at Naval Headquarters taking over as the first Indian Chief of the Naval Staff",
+    "contribution": "Became the first Indian Chief of the Naval Staff on 22 April 1958 (serving until 4 June 1962). Oversaw the induction of India’s first aircraft carrier, INS Vikrant (1961), and naval operations during the 1961 Liberation of Goa.",
+    "awards": [
+      "First Indian CNS (1958–1962)",
+      "Viceroy's Gold Medal (IMMTS Dufferin)"
+    ],
+    "photoCredit": {
+      "artist": "Indian Navy",
+      "license": "GODL-India",
+      "url": "https://commons.wikimedia.org/wiki/File:Adm_Katari.jpg",
+      "note": "Admiral Ram Dass Katari"
+    }
+  },
+  {
+    "id": "somnath-sharma",
+    "group": "Param Vir Chakra Awardees",
+    "name": "Major Somnath Sharma, PVC",
+    "rank": "Major",
+    "service": "Indian Army (4th Bn, Kumaon Regiment)",
+    "lifespan": "31 Jan 1923 – 3 Nov 1947",
+    "image": "assets/images/heroes/somnath-sharma.jpg",
+    "imgPos": "",
+    "alt": "Bronze memorial bust of Major Somnath Sharma at Param Yodha Sthal, National War Memorial, New Delhi",
+    "contribution": "India’s first recipient of the Param Vir Chakra (posthumous). Despite a fractured arm in plaster, he led D Company of 4 Kumaon against heavily outnumbering raiders at Badgam on 3 November 1947, holding the vital approach to Srinagar airfield until his last breath.",
+    "awards": [
+      "Param Vir Chakra (Posthumous, 1947)",
+      "First PVC Awardee"
+    ],
+    "photoCredit": {
+      "artist": "Krishna Chaitanya Velaga",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Major_Somnath_Sharma_statue_at_Param_Yodha_Sthal_Delhi.jpg",
+      "note": "Major Somnath Sharma memorial bust at Param Yodha Sthal, National War Memorial"
+    }
+  },
+  {
+    "id": "vikram-batra",
+    "group": "Param Vir Chakra Awardees",
+    "name": "Captain Vikram Batra, PVC",
+    "rank": "Captain",
+    "service": "Indian Army (13th Bn, Jammu & Kashmir Rifles)",
+    "lifespan": "9 Sep 1974 – 7 Jul 1999",
+    "image": "assets/images/heroes/vikram-batra.jpg",
+    "imgPos": "",
+    "alt": "Bronze memorial bust of Captain Vikram Batra at Param Yodha Sthal, National War Memorial, New Delhi",
+    "contribution": "Led daring high-altitude assaults during the 1999 Kargil War (Operation Vijay), capturing strategic Point 5140 and leading the assault on Point 4875. Famously signalled 'Yeh Dil Maange More!' after securing Point 5140 and made the supreme sacrifice saving a wounded fellow officer on 7 July 1999.",
+    "awards": [
+      "Param Vir Chakra (Posthumous, 1999)"
+    ],
+    "photoCredit": {
+      "artist": "Krishna Chaitanya Velaga",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Captain_Vikram_Batra_statue_at_Param_Yodha_Sthal_Delhi.jpg",
+      "note": "Captain Vikram Batra memorial bust at Param Yodha Sthal, National War Memorial"
+    }
+  },
+  {
+    "id": "yogendra-yadav",
+    "group": "Param Vir Chakra Awardees",
+    "name": "Subedar Major Yogendra Singh Yadav, PVC",
+    "rank": "Subedar Major & Hony Captain (Retd)",
+    "service": "Indian Army (18th Bn, The Grenadiers)",
+    "lifespan": "Born 10 May 1980",
+    "image": "assets/images/heroes/yogendra-yadav.jpg",
+    "imgPos": "",
+    "alt": "Official Indian Army portrait of Subedar Major and Honorary Captain Yogendra Singh Yadav, PVC",
+    "contribution": "Youngest-ever recipient of the Param Vir Chakra (aged 19). On the night of 3–4 July 1999 during Operation Vijay, he volunteered to lead the Ghatak Platoon climb up the steep, ice-bound face of Tiger Hill (~16,500 ft). Despite multiple bullet wounds, he fixed ropes and silenced enemy bunkers, enabling the capture of Tiger Hill.",
+    "awards": [
+      "Param Vir Chakra (1999)",
+      "Youngest PVC Recipient"
+    ],
+    "photoCredit": {
+      "artist": "Indian Army",
+      "license": "GODL-India",
+      "url": "https://commons.wikimedia.org/wiki/File:Sub_Maj_%26_Hony_Capt_Yogendra_Singh_Yadav,_PVC.jpg",
+      "note": "Subedar Major & Hony Capt Yogendra Singh Yadav, PVC"
+    }
+  },
+  {
+    "id": "apj-abdul-kalam",
+    "group": "Defence Science",
+    "name": "Dr. A. P. J. Abdul Kalam",
+    "rank": "Scientist & 11th President of India",
+    "service": "DRDO / ISRO",
+    "lifespan": "15 Oct 1931 – 27 Jul 2015",
+    "image": "assets/images/heroes/abdul-kalam.jpg",
+    "imgPos": "",
+    "alt": "Official Government of India portrait of Dr. A. P. J. Abdul Kalam",
+    "contribution": "Known as the 'Missile Man of India'. Directed India’s SLV-3 rocket programme at ISRO, led DRDO’s Integrated Guided Missile Development Programme (Prithvi, Agni, Akash, Trishul, Nag), served as Chief Scientific Adviser / Secretary DRDO (1992–1999), and coordinated the 1998 Pokhran-II nuclear tests before becoming India’s 11th President (2002–2007).",
+    "awards": [
+      "Bharat Ratna (1997)",
+      "Padma Vibhushan (1990)",
+      "Padma Bhushan (1981)"
+    ],
+    "photoCredit": {
+      "artist": "Government of India",
+      "license": "GODL-India",
+      "url": "https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam_(cropped)_3x4.jpg",
+      "note": "Dr. A. P. J. Abdul Kalam official portrait"
+    }
+  }
+];
+
+  /**
+   * Force Overviews — Role, History, Motto, Commands
+   */
+  const SERVICE_OVERVIEWS = {
+  "army": {
+    "motto": "Service Before Self (सेवा परमो धर्मः)",
+    "hq": "Integrated HQ of MoD (Army), New Delhi",
+    "day": "15 January (Army Day)",
+    "role": "Primary land-based branch responsible for defending India’s land borders, high-altitude regions, internal security support, humanitarian assistance, and UN peacekeeping missions.",
+    "history": "Rooted in regiments raised across the 18th–19th centuries and reorganised after Independence in 1947. On 15 January 1949, General (later Field Marshal) K. M. Cariappa became the first Indian Commander-in-Chief. Fought in 1947–48, 1961 (Goa), 1962, 1965, 1971, Siachen (1984), Kargil (1999), and Operation Sindoor (2025).",
+    "commands": [
+      {
+        "name": "Northern Command",
+        "hq": "Udhampur, J&K"
+      },
+      {
+        "name": "Western Command",
+        "hq": "Chandimandir, Haryana"
+      },
+      {
+        "name": "Eastern Command",
+        "hq": "Kolkata, West Bengal"
+      },
+      {
+        "name": "Southern Command",
+        "hq": "Pune, Maharashtra"
+      },
+      {
+        "name": "Central Command",
+        "hq": "Lucknow, Uttar Pradesh"
+      },
+      {
+        "name": "South Western Command",
+        "hq": "Jaipur, Rajasthan"
+      },
+      {
+        "name": "ARTRAC (Training)",
+        "hq": "Shimla, Himachal Pradesh"
+      }
+    ],
+    "source": "Indian Army / Ministry of Defence / NIOS Public Curriculum"
+  },
+  "airforce": {
+    "motto": "Touch the Sky with Glory (नभः स्पृशं दीप्तम्)",
+    "hq": "Air Headquarters (Vayu Bhavan), New Delhi",
+    "day": "8 October (Air Force Day — raised 1932)",
+    "role": "Secures Indian airspace, delivers precision air defence and strike power, executes strategic airlift and mountain logistics, supports disaster relief, and contributes to joint tri-service operations.",
+    "history": "Established on 8 October 1932. Earned the prefix 'Royal' in 1945 for World War II service, dropped upon India becoming a Republic in 1950. Played decisive roles in Srinagar airlift (1947), 1965, 1971 air superiority, Siachen airlift (1984), Kargil Operation Safed Sagar (1999), and Operation Sindoor (2025).",
+    "commands": [
+      {
+        "name": "Western Air Command",
+        "hq": "New Delhi"
+      },
+      {
+        "name": "Eastern Air Command",
+        "hq": "Upper Shillong, Meghalaya"
+      },
+      {
+        "name": "Central Air Command",
+        "hq": "Prayagraj, Uttar Pradesh"
+      },
+      {
+        "name": "South Western Air Command",
+        "hq": "Gandhinagar, Gujarat"
+      },
+      {
+        "name": "Southern Air Command",
+        "hq": "Thiruvananthapuram, Kerala"
+      },
+      {
+        "name": "Training Command",
+        "hq": "Bengaluru, Karnataka"
+      },
+      {
+        "name": "Maintenance Command",
+        "hq": "Nagpur, Maharashtra"
+      }
+    ],
+    "source": "Indian Air Force / Ministry of Defence / PIB"
+  },
+  "navy": {
+    "motto": "May the Lord of the Oceans Be Auspicious Unto Us (शं नो वरुणः)",
+    "hq": "Integrated HQ of MoD (Navy), New Delhi",
+    "day": "4 December (Navy Day — Operation Trident, 1971)",
+    "role": "Safeguards India’s maritime borders, sea lanes of communication, exclusive economic zone, anti-piracy patrols, humanitarian assistance and disaster relief (HADR), and credible sea-based deterrence.",
+    "history": "Reorganised after Independence from the Royal Indian Navy; Vice Admiral R. D. Katari became the first Indian CNS on 22 April 1958. Inducted INS Vikrant (1961), executed Operation Trident & Python against Karachi harbour (4–5 Dec 1971), adopted its new naval ensign in September 2022, and commissioned the indigenous carrier INS Vikrant (R11) on 2 September 2022.",
+    "commands": [
+      {
+        "name": "Western Naval Command",
+        "hq": "Mumbai, Maharashtra"
+      },
+      {
+        "name": "Eastern Naval Command",
+        "hq": "Visakhapatnam, Andhra Pradesh"
+      },
+      {
+        "name": "Southern Naval Command (Training)",
+        "hq": "Kochi, Kerala"
+      },
+      {
+        "name": "Tri-Service: Andaman & Nicobar Command",
+        "hq": "Sri Vijaya Puram (Port Blair)"
+      }
+    ],
+    "source": "Indian Navy / Ministry of Defence / PIB"
+  }
+};
+
+  /**
+   * Indigenous Defence Pillars & Flagship Systems
+   */
+  const INDIGENOUS_DEFENCE = [
+  {
+    "name": "DRDO (Defence R&D Organisation)",
+    "tag": "R&D Agency · Est. 1958",
+    "image": "assets/images/indigenous/drdo-bhavan.jpg",
+    "contain": false,
+    "summary": "India’s premier defence research agency under the Ministry of Defence, formed in 1958. Develops missiles (Agni, Prithvi, Akash, Astra, Nag), artillery (Pinaka, ATAGS), radars (Netra AEW&C), sonars, and electronic warfare systems across a network of defence laboratories.",
+    "source": "DRDO / ORF Public Report",
+    "photoCredit": {
+      "artist": "Imahesh3847",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:DRDO_Bhavan_Delhi.jpg",
+      "note": "DRDO Bhavan, New Delhi"
+    }
+  },
+  {
+    "name": "HAL (Hindustan Aeronautics Ltd)",
+    "tag": "Aerospace PSU · Est. 1940",
+    "image": "assets/images/indigenous/hal-expo.jpg",
+    "contain": false,
+    "summary": "Established in 1940 in Bengaluru, HAL designs, manufactures, upgrades, and maintains aircraft, helicopters, and avionics for India’s armed forces — including LCA Tejas, ALH Dhruv, LCH Prachand, LUH, and licensed Su-30MKI airframes.",
+    "source": "HAL / Ministry of Defence",
+    "photoCredit": {
+      "artist": "Gpkp",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:9th_Bengaluru_Space_Expo_2026,_Bangalore_International_Exhibition_Centre_349.jpg",
+      "note": "HAL / Indian aerospace exhibition, Bengaluru"
+    }
+  },
+  {
+    "name": "LCA Tejas",
+    "tag": "4th-Gen Fighter · IAF Service 2016",
+    "image": "assets/images/tejas.jpg",
+    "contain": true,
+    "summary": "Designed by ADA/DRDO and built by HAL, Tejas is India’s indigenous delta-wing, single-engine multirole light fighter with carbon-composite airframe and fly-by-wire controls. Mk1A upgrades add AESA radar, electronic warfare suite, and mid-air refuelling.",
+    "source": "ADA / HAL / PIB",
+    "photoCredit": {
+      "artist": "Existing repo poster (editorial)",
+      "license": "Local project asset",
+      "url": "",
+      "note": "Homepage poster"
+    }
+  },
+  {
+    "name": "BrahMos Cruise Missile",
+    "tag": "India–Russia JV · Est. 1998",
+    "image": "assets/images/equipment/brahmos.jpg",
+    "contain": false,
+    "summary": "Named after the Brahmaputra and Moskva rivers, BrahMos is a supersonic cruise missile jointly developed by DRDO and Russia’s NPO Mashinostroyeniya. Deployed across land, warship, submarine, and Su-30MKI air-launched variants, and exported to friendly nations.",
+    "source": "BrahMos Aerospace / DRDO / PIB",
+    "photoCredit": {
+      "artist": "Existing repo photo (Wikimedia/GODL)",
+      "license": "CC / GODL-India",
+      "url": "",
+      "note": "Equipment photo"
+    }
+  },
+  {
+    "name": "Arjun Main Battle Tank",
+    "tag": "Heavy Armour · DRDO CVRDE",
+    "image": "assets/images/arjun.jpg",
+    "contain": true,
+    "summary": "Developed by DRDO’s Combat Vehicles Research and Development Establishment (CVRDE) in Chennai, Arjun MBT features Kanchan composite armour, a 120 mm rifled main gun, and hydropneumatic suspension. Upgraded Mk-1A incorporates enhanced firepower, mobility, and protection.",
+    "source": "DRDO / MoD Press Releases",
+    "photoCredit": {
+      "artist": "Existing repo poster (editorial)",
+      "license": "Local project asset",
+      "url": "",
+      "note": "Homepage poster"
+    }
+  },
+  {
+    "name": "INS Vikrant (IAC-1)",
+    "tag": "Aircraft Carrier · Comm. 2 Sep 2022",
+    "image": "assets/images/vikrant.jpg",
+    "contain": true,
+    "summary": "India’s first indigenously designed and built aircraft carrier, designed by the Warship Design Bureau and constructed by Cochin Shipyard Limited (CSL), Kochi. Commissioned on 2 September 2022, carrying India’s name and legacy of the original INS Vikrant (1961–1997).",
+    "source": "Indian Navy / PIB (2022)",
+    "photoCredit": {
+      "artist": "Existing repo poster (editorial)",
+      "license": "Local project asset",
+      "url": "",
+      "note": "Homepage poster"
+    }
+  }
+];
+
+  /**
+   * Gallantry Awards of India (Official Order of Precedence)
+   */
+  const GALLANTRY_AWARDS = [
+  {
+    "precedence": "1st",
+    "category": "Wartime",
+    "name": "Param Vir Chakra (PVC)",
+    "instituted": "26 Jan 1950 (eff. 15 Aug 1947)",
+    "desc": "India’s highest military decoration, awarded for most conspicuous bravery or pre-eminent act of valour or self-sacrifice in the presence of the enemy. Twenty-one heroes have received it since 1947."
+  },
+  {
+    "precedence": "2nd",
+    "category": "Peacetime",
+    "name": "Ashoka Chakra",
+    "instituted": "4 Jan 1952 (renamed 1967)",
+    "desc": "Highest peacetime gallantry decoration (equivalent to PVC), awarded for valour, courageous action, or self-sacrifice away from the battlefield."
+  },
+  {
+    "precedence": "3rd",
+    "category": "Wartime",
+    "name": "Maha Vir Chakra (MVC)",
+    "instituted": "26 Jan 1950 (eff. 15 Aug 1947)",
+    "desc": "Second-highest wartime gallantry award for acts of conspicuous gallantry in the presence of the enemy, on land, at sea, or in the air."
+  },
+  {
+    "precedence": "4th",
+    "category": "Peacetime",
+    "name": "Kirti Chakra",
+    "instituted": "4 Jan 1952 (renamed 1967)",
+    "desc": "Second-highest peacetime gallantry award (formerly Ashoka Chakra Class II), recognising conspicuous gallantry otherwise than in the face of the enemy."
+  },
+  {
+    "precedence": "5th",
+    "category": "Wartime",
+    "name": "Vir Chakra (VrC)",
+    "instituted": "26 Jan 1950 (eff. 15 Aug 1947)",
+    "desc": "Third-highest wartime gallantry award for acts of gallantry in the presence of the enemy."
+  },
+  {
+    "precedence": "6th",
+    "category": "Peacetime",
+    "name": "Shaurya Chakra",
+    "instituted": "4 Jan 1952 (renamed 1967)",
+    "desc": "Third-highest peacetime gallantry award (formerly Ashoka Chakra Class III), awarded for gallantry otherwise than in the face of the enemy."
+  }
+];
+
+  /**
+   * Important Defence Days in India
+   */
+  const DEFENCE_DAYS = [
+  {
+    "date": "15 January",
+    "name": "Indian Army Day",
+    "note": "Marks Gen. (later FM) K. M. Cariappa taking over as the first Indian C-in-C of the Army in 1949."
+  },
+  {
+    "date": "26 January",
+    "name": "Republic Day",
+    "note": "Celebrates India’s Constitution (1950); Kartavya Path parade showcases all three services & indigenous systems."
+  },
+  {
+    "date": "30 January",
+    "name": "Martyrs’ Day (Shaheed Diwas)",
+    "note": "National remembrance day honouring those who laid down their lives for India."
+  },
+  {
+    "date": "1 February",
+    "name": "Indian Coast Guard Day",
+    "note": "Marks the formal establishment of the Indian Coast Guard under the Ministry of Defence (1977/1978)."
+  },
+  {
+    "date": "11 May",
+    "name": "National Technology Day",
+    "note": "Commemorates India’s Pokhran-II tests (1998) and indigenous science & defence engineering milestones."
+  },
+  {
+    "date": "26 July",
+    "name": "Kargil Vijay Diwas",
+    "note": "Honours victory in the 1999 Kargil War (Operation Vijay / Safed Sagar) and the soldiers who served."
+  },
+  {
+    "date": "15 August",
+    "name": "Independence Day",
+    "note": "Celebrates India’s Independence (1947); gallantry awards are announced on Independence & Republic Day."
+  },
+  {
+    "date": "8 October",
+    "name": "Indian Air Force Day",
+    "note": "Commemorates the raising of the Indian Air Force on 8 October 1932."
+  },
+  {
+    "date": "27 October",
+    "name": "Infantry Day",
+    "note": "Marks the historic airlift of Indian troops to Srinagar airfield in 1947 to defend Jammu & Kashmir."
+  },
+  {
+    "date": "4 December",
+    "name": "Indian Navy Day",
+    "note": "Commemorates Operation Trident, the Navy’s missile-boat attack on Karachi harbour (1971)."
+  },
+  {
+    "date": "7 December",
+    "name": "Armed Forces Flag Day",
+    "note": "Observed since 1949 to honour personnel and raise welfare funds for ex-servicemen and families."
+  },
+  {
+    "date": "16 December",
+    "name": "Vijay Diwas",
+    "note": "Marks India’s decisive victory in the 1971 Indo-Pak War and the liberation of Bangladesh."
+  },
+  {
+    "date": "19 December",
+    "name": "Goa Liberation Day",
+    "note": "Commemorates the success of Operation Vijay (1961) integrating Goa, Daman, and Diu into India."
+  }
+];
+
+  /**
+   * Ways to Join the Indian Armed Forces (Official Portals)
+   */
+  const JOIN_PATHWAYS = [
+  {
+    "title": "NDA & Naval Academy (After 12th)",
+    "service": "Army · Navy · Air Force (Officers)",
+    "summary": "Conducted twice a year by UPSC for unmarried Indian citizens aged 16.5–19.5 years who have passed or are appearing in Class 12 (PCM required for Air Force & Navy). Selection includes written exam, 5-day SSB interview, and medical examination. Open to women cadets since 2021.",
+    "portal": "https://upsc.gov.in",
+    "portalLabel": "upsc.gov.in"
+  },
+  {
+    "title": "CDS Examination (After Graduation)",
+    "service": "IMA · INA · AFA · OTA Chennai (Officers)",
+    "summary": "Conducted twice a year by UPSC for graduates entering as Commissioned Officers (Permanent or Short Service Commission). Includes written exam, 5-day SSB/AFSB interview, and medical tests. OTA Chennai trains both men and women graduates for Short Service Commission.",
+    "portal": "https://upsc.gov.in",
+    "portalLabel": "upsc.gov.in"
+  },
+  {
+    "title": "AFCAT (Air Force Common Admission Test)",
+    "service": "Indian Air Force (Flying & Ground Duty)",
+    "summary": "Conducted twice a year for graduates and engineers applying to Flying, Ground Duty (Technical), and Ground Duty (Non-Technical) branches. Stages include online written exam, Air Force Selection Board (AFSB), and medical clearance.",
+    "portal": "https://afcat.cdac.in",
+    "portalLabel": "afcat.cdac.in"
+  },
+  {
+    "title": "TES / 10+2 B.Tech Entry",
+    "service": "Indian Army & Navy (Technical Officers)",
+    "summary": "Direct officer entry after Class 12 (PCM) based on JEE Main scores and prescribed board percentage cut-offs, followed by SSB interview and medicals. Selected cadets pursue a fully funded engineering degree and commissioning.",
+    "portal": "https://joinindianarmy.nic.in",
+    "portalLabel": "joinindianarmy.nic.in"
+  },
+  {
+    "title": "NCC Special, JAG & Direct Navy Entries",
+    "service": "Army · Navy (Officers)",
+    "summary": "Eligible NCC ‘C’ Certificate holders, Law graduates (JAG), and Engineering graduates (SSC Tech / Navy B.Tech & INET streams) can apply directly for SSB shortlisting without a written exam via official service portals.",
+    "portal": "https://joinindiannavy.gov.in",
+    "portalLabel": "joinindiannavy.gov.in"
+  },
+  {
+    "title": "Agnipath / Agniveer Entry",
+    "service": "Army · Navy · Air Force (Soldier / Sailor / Airman)",
+    "summary": "Four-year engagement route for Class 10/12 candidates (17.5–21 years, role-specific streams). Involves an online test, physical fitness test, adaptability checks, and medical examination, with up to 25% eligible to apply for permanent cadre retention.",
+    "portal": "https://agnipathvayu.cdac.in",
+    "portalLabel": "agnipathvayu.cdac.in"
+  }
+];
+
+  /**
+   * National War Memorial hero photo credit
+   */
+  const MEMORIAL_MEDIA = {
+    image: 'assets/images/history/national-war-memorial.jpg',
+    alt: 'Amar Chakra obelisk and eternal flame at the National War Memorial, New Delhi',
+    photoCredit: {"artist": "Ministry of Defence", "license": "GODL-India", "url": "https://commons.wikimedia.org/wiki/File:Amar_Chakra,_National_War_Memorial,_New_Delhi_(cropped).jpg", "note": "Amar Chakra, National War Memorial, New Delhi"}
+  };
+
+  /**
+   * Full Wikimedia Commons / GODL-India attribution manifest (36 newly added assets)
+   */
+  const PHOTO_CREDITS = {
+  "assets/images/heroes/cariappa.jpg": {
+    "commons_title": "File:President Giani Zail Singh presenting the Rank of Field Marshal to K.M. Cariappa.jpg",
+    "note": "Field Marshal K. M. Cariappa receiving the baton of Field Marshal",
+    "artist": "President's Secretariat (GODL-India)",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:President_Giani_Zail_Singh_presenting_the_Rank_of_Field_Marshal_to_K.M._Cariappa.jpg",
+    "dims": "1000x741",
+    "jpg_kb": 187.6,
+    "webp_kb": 151.5
+  },
+  "assets/images/heroes/manekshaw.jpg": {
+    "commons_title": "File:FM Manekshaw - Rashtrapathi Bhavan.jpg",
+    "note": "Field Marshal Sam Manekshaw at Rashtrapati Bhavan",
+    "artist": "Rashtrapathi Bhavan, India",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FM_Manekshaw_-_Rashtrapathi_Bhavan.jpg",
+    "dims": "1000x750",
+    "jpg_kb": 179.9,
+    "webp_kb": 142.6
+  },
+  "assets/images/heroes/arjansingh.jpg": {
+    "commons_title": "File:Marshal Arjan Singh.jpg",
+    "note": "Marshal of the Air Force Arjan Singh",
+    "artist": "Indian Air Force",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Marshal_Arjan_Singh.jpg",
+    "dims": "833x1000",
+    "jpg_kb": 115.3,
+    "webp_kb": 69.1
+  },
+  "assets/images/heroes/katari.jpg": {
+    "commons_title": "File:Adm Katari.jpg",
+    "note": "Admiral Ram Dass Katari",
+    "artist": "Indian Navy",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Adm_Katari.jpg",
+    "dims": "1000x980",
+    "jpg_kb": 198.5,
+    "webp_kb": 125.5
+  },
+  "assets/images/heroes/somnath-sharma.jpg": {
+    "commons_title": "File:Major Somnath Sharma statue at Param Yodha Sthal Delhi.jpg",
+    "note": "Major Somnath Sharma memorial bust at Param Yodha Sthal, National War Memorial",
+    "artist": "Krishna Chaitanya Velaga",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Major_Somnath_Sharma_statue_at_Param_Yodha_Sthal_Delhi.jpg",
+    "dims": "1000x1000",
+    "jpg_kb": 218.4,
+    "webp_kb": 158.3
+  },
+  "assets/images/heroes/vikram-batra.jpg": {
+    "commons_title": "File:Captain Vikram Batra statue at Param Yodha Sthal Delhi.jpg",
+    "note": "Captain Vikram Batra memorial bust at Param Yodha Sthal, National War Memorial",
+    "artist": "Krishna Chaitanya Velaga",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Captain_Vikram_Batra_statue_at_Param_Yodha_Sthal_Delhi.jpg",
+    "dims": "1000x1000",
+    "jpg_kb": 201.8,
+    "webp_kb": 135.6
+  },
+  "assets/images/heroes/yogendra-yadav.jpg": {
+    "commons_title": "File:Sub Maj & Hony Capt Yogendra Singh Yadav, PVC.jpg",
+    "note": "Subedar Major & Hony Capt Yogendra Singh Yadav, PVC",
+    "artist": "Indian Army",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sub_Maj_%26_Hony_Capt_Yogendra_Singh_Yadav,_PVC.jpg",
+    "dims": "723x1000",
+    "jpg_kb": 83.2,
+    "webp_kb": 43.6
+  },
+  "assets/images/heroes/abdul-kalam.jpg": {
+    "commons_title": "File:A. P. J. Abdul Kalam (cropped) 3x4.jpg",
+    "note": "Dr. A. P. J. Abdul Kalam official portrait",
+    "artist": "Government of India",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam_(cropped)_3x4.jpg",
+    "dims": "750x1000",
+    "jpg_kb": 88.8,
+    "webp_kb": 41.7
+  },
+  "assets/images/history/war-1947.jpg": {
+    "commons_title": "File:Indian soldiers landing at Srinagar airfield during the 1947–1948 war.jpg",
+    "note": "Indian soldiers landing at Srinagar airfield, 1947",
+    "artist": "Government of India",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_soldiers_landing_at_Srinagar_airfield_during_the_1947%E2%80%931948_war.jpg",
+    "dims": "1000x719",
+    "jpg_kb": 156.6,
+    "webp_kb": 113.1
+  },
+  "assets/images/history/war-1962.jpg": {
+    "commons_title": "File:Indian soldiers on patrol during the 1962 Sino-Indian border war.jpg",
+    "note": "Indian soldiers on patrol, 1962",
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_soldiers_on_patrol_during_the_1962_Sino-Indian_border_war.jpg",
+    "dims": "1000x720",
+    "jpg_kb": 166.4,
+    "webp_kb": 124.2
+  },
+  "assets/images/history/war-1965.jpg": {
+    "commons_title": "File:1965 Indo-Pak War DestroyedShermanTank.jpg",
+    "note": "1965 Indo-Pak War battlefield",
+    "artist": "Abhinayrathore at English Wikipedia",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1965_Indo-Pak_War_DestroyedShermanTank.jpg",
+    "dims": "1000x637",
+    "jpg_kb": 142.7,
+    "webp_kb": 106.6
+  },
+  "assets/images/history/war-1971.jpg": {
+    "commons_title": "File:1971 Instrument of Surrender.jpg",
+    "note": "1971 Instrument of Surrender, Dhaka",
+    "artist": "Indian Navy",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1971_Instrument_of_Surrender.jpg",
+    "dims": "936x666",
+    "jpg_kb": 138.7,
+    "webp_kb": 110.7
+  },
+  "assets/images/history/war-1999.jpg": {
+    "commons_title": "File:18 Garhwal Riles Point 4700.jpg",
+    "note": "Point 4700, Kargil War 1999",
+    "artist": "Cgirish",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:18_Garhwal_Riles_Point_4700.jpg",
+    "dims": "1000x696",
+    "jpg_kb": 168.7,
+    "webp_kb": 121.2
+  },
+  "assets/images/history/siachen-1984.jpg": {
+    "commons_title": "File:Siachen Glacier Satellite Image, 1.jpg",
+    "note": "Siachen Glacier satellite view",
+    "artist": "Ravi Baghel, Marcus Nüsser",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Siachen_Glacier_Satellite_Image,_1.jpg",
+    "dims": "713x660",
+    "jpg_kb": 201.7,
+    "webp_kb": 156.3
+  },
+  "assets/images/history/national-war-memorial.jpg": {
+    "commons_title": "File:Amar Chakra, National War Memorial, New Delhi (cropped).jpg",
+    "note": "Amar Chakra, National War Memorial, New Delhi",
+    "artist": "Ministry of Defence",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amar_Chakra,_National_War_Memorial,_New_Delhi_(cropped).jpg",
+    "dims": "1000x716",
+    "jpg_kb": 131.1,
+    "webp_kb": 86.8
+  },
+  "assets/images/indigenous/drdo-bhavan.jpg": {
+    "commons_title": "File:DRDO Bhavan Delhi.jpg",
+    "note": "DRDO Bhavan, New Delhi",
+    "artist": "Imahesh3847",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DRDO_Bhavan_Delhi.jpg",
+    "dims": "1000x564",
+    "jpg_kb": 161.0,
+    "webp_kb": 130.2
+  },
+  "assets/images/indigenous/hal-expo.jpg": {
+    "commons_title": "File:9th Bengaluru Space Expo 2026, Bangalore International Exhibition Centre 349.jpg",
+    "note": "HAL / Indian aerospace exhibition, Bengaluru",
+    "artist": "Gpkp",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:9th_Bengaluru_Space_Expo_2026,_Bangalore_International_Exhibition_Centre_349.jpg",
+    "dims": "1000x750",
+    "jpg_kb": 178.2,
+    "webp_kb": 127.4
+  },
+  "assets/images/equipment/ak47.jpg": {
+    "commons_title": "File:AK-47 type II noBG.png",
+    "note": "AK-47 Type II",
+    "artist": "User:Nemo5576",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AK-47_type_II_noBG.png",
+    "dims": "1000x388",
+    "jpg_kb": 29.1,
+    "webp_kb": 16.1
+  },
+  "assets/images/equipment/slr-1a1.jpg": {
+    "commons_title": "File:SLRL1A1.jpg",
+    "note": "7.62 mm L1A1 SLR",
+    "artist": "Jan Hrdonka",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SLRL1A1.jpg",
+    "dims": "1000x326",
+    "jpg_kb": 76.2,
+    "webp_kb": 63.1
+  },
+  "assets/images/equipment/tavor-tar21.jpg": {
+    "commons_title": "File:IWI-Tavor-TAR-21w1.jpg",
+    "note": "IWI Tavor TAR-21",
+    "artist": "MathKnight",
+    "license": "CC BY 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:IWI-Tavor-TAR-21w1.jpg",
+    "dims": "1000x405",
+    "jpg_kb": 48.5,
+    "webp_kb": 30.9
+  },
+  "assets/images/equipment/tavor-x95.jpg": {
+    "commons_title": "File:MicroTavorX95MARS-white.jpg",
+    "note": "IWI Tavor X95",
+    "artist": "User:TheStriker / User:MathKnight",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MicroTavorX95MARS-white.jpg",
+    "dims": "1000x570",
+    "jpg_kb": 54.4,
+    "webp_kb": 30.1
+  },
+  "assets/images/equipment/carbine-9mm.jpg": {
+    "commons_title": "File:Submachine Gun, 9mm, L2A3, Sterling, British, S-N UF57A5347 (NHHC 2002-11-2).jpg",
+    "note": "9 mm Sterling L2A3 submachine gun",
+    "artist": "US Naval History and Heritage Command",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Submachine_Gun,_9mm,_L2A3,_Sterling,_British,_S-N_UF57A5347_(NHHC_2002-11-2).jpg",
+    "dims": "967x1000",
+    "jpg_kb": 108.5,
+    "webp_kb": 53.1
+  },
+  "assets/images/equipment/jvpc.jpg": {
+    "commons_title": "File:DRDOJVPC.png",
+    "note": "DRDO JVPC (Modern Sub Machine Carbine)",
+    "artist": "FoxtAl",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DRDOJVPC.png",
+    "dims": "1000x602",
+    "jpg_kb": 38.9,
+    "webp_kb": 16.8
+  },
+  "assets/images/equipment/asmi.jpg": {
+    "commons_title": "File:ASMI Configuration.jpg",
+    "note": "ASMI 9 mm Machine Pistol",
+    "artist": "Government of India",
+    "license": "GODL-India",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ASMI_Configuration.jpg",
+    "dims": "1000x666",
+    "jpg_kb": 36.1,
+    "webp_kb": 15.5
+  },
+  "assets/images/equipment/pistol-9mm.jpg": {
+    "commons_title": "File:FN Hi Power.jpg",
+    "note": "Browning Hi-Power pattern 9 mm pistol",
+    "artist": "U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FN_Hi_Power.jpg",
+    "dims": "1000x698",
+    "jpg_kb": 82.5,
+    "webp_kb": 57.5
+  },
+  "assets/images/equipment/negev-prahar.jpg": {
+    "commons_title": "File:SoI--IDF-Negev-NG7.jpg",
+    "note": "IWI Negev NG7 LMG",
+    "artist": "IDF Spokesperson's Unit photographer",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SoI--IDF-Negev-NG7.jpg",
+    "dims": "1000x662",
+    "jpg_kb": 203.1,
+    "webp_kb": 164.7
+  },
+  "assets/images/equipment/mmg-762.jpg": {
+    "commons_title": "File:FN MAG Machine Gun Left.jpg",
+    "note": "FN MAG 7.62 mm MMG pattern",
+    "artist": "FN Herstal",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FN_MAG_Machine_Gun_Left.jpg",
+    "dims": "1000x327",
+    "jpg_kb": 30.0,
+    "webp_kb": 17.7
+  },
+  "assets/images/equipment/nsv-127.jpg": {
+    "commons_title": "File:NSV machine gun-04.jpg",
+    "note": "NSV 12.7 mm Heavy Machine Gun",
+    "artist": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NSV_machine_gun-04.jpg",
+    "dims": "1000x649",
+    "jpg_kb": 225.1,
+    "webp_kb": 191.6
+  },
+  "assets/images/equipment/dragunov-svd.jpg": {
+    "commons_title": "File:SVD Dragunov.jpg",
+    "note": "Dragunov SVD Sniper Rifle",
+    "artist": "Hokos",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SVD_Dragunov.jpg",
+    "dims": "1000x402",
+    "jpg_kb": 37.8,
+    "webp_kb": 21.9
+  },
+  "assets/images/equipment/barrett-m95.jpg": {
+    "commons_title": "File:Barrett Model 95 Rifle @ PA 121st Anniversary Exhibit.jpg",
+    "note": "Barrett M95 .50 cal AMR",
+    "artist": "Rhk111",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Barrett_Model_95_Rifle_@_PA_121st_Anniversary_Exhibit.jpg",
+    "dims": "1000x500",
+    "jpg_kb": 158.8,
+    "webp_kb": 124.4
+  },
+  "assets/images/equipment/galil-sniper.jpg": {
+    "commons_title": "File:2013 GAF Galil sniper rifle (4).jpg",
+    "note": "IWI Galil Sniper Rifle",
+    "artist": "Cpl. Alejandro Pena",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2013_GAF_Galil_sniper_rifle_(4).jpg",
+    "dims": "1000x425",
+    "jpg_kb": 82.8,
+    "webp_kb": 53.4
+  },
+  "assets/images/equipment/sako-sniper.jpg": {
+    "commons_title": "File:02022 0603 Sako TRG-22.jpg",
+    "note": "Sako TRG Sniper Rifle",
+    "artist": "Silar",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:02022_0603_Sako_TRG-22.jpg",
+    "dims": "1000x663",
+    "jpg_kb": 162.7,
+    "webp_kb": 121.8
+  },
+  "assets/images/equipment/osv-96.jpg": {
+    "commons_title": "File:ОСВ-96 12,7-мм снайперская винтовка - МАКС-2009 01.jpg",
+    "note": "OSV-96 12.7 mm Anti-Materiel Rifle",
+    "artist": "Vitaly V. Kuzmin",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%A1%D0%92-96_12,7-%D0%BC%D0%BC_%D1%81%D0%BD%D0%B0%D0%B9%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%B8%D0%BD%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_-_%D0%9C%D0%90%D0%9A%D0%A1-2009_01.jpg",
+    "dims": "1000x666",
+    "jpg_kb": 105.9,
+    "webp_kb": 58.2
+  },
+  "assets/images/equipment/carl-gustaf-m2m3.jpg": {
+    "commons_title": "File:FFV Carl Gustaf, Muzzle flash.JPG",
+    "note": "Carl-Gustaf 84 mm recoilless rifle",
+    "artist": "Blackburn",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:FFV_Carl_Gustaf,_Muzzle_flash.JPG",
+    "dims": "1000x750",
+    "jpg_kb": 180.4,
+    "webp_kb": 145.0
+  },
+  "assets/images/equipment/carl-gustaf-m4.jpg": {
+    "commons_title": "File:Carl Gustav M4 (1) (brightened, no background) (leveled).png",
+    "note": "Carl-Gustaf M4 84 mm",
+    "artist": "User:Reise Reise",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Carl_Gustav_M4_(1)_(brightened,_no_background)_(leveled).png",
+    "dims": "1000x460",
+    "jpg_kb": 30.4,
+    "webp_kb": 15.1
+  },
+  "assets/images/equipment/saab-at4.jpg": {
+    "commons_title": "File:AT4 2.jpg",
+    "note": "Saab AT4 Anti-Armour Launcher",
+    "artist": "KASP",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AT4_2.jpg",
+    "dims": "1000x667",
+    "jpg_kb": 122.9,
+    "webp_kb": 81.1
+  }
+};
+
   function getById(id) {
     return EQUIPMENT.find((e) => e.id === id) || null;
   }
@@ -2779,6 +3736,14 @@ window.BDA_DATA = (function () {
     PEACEKEEPING,
     UPCOMING_PROJECTS,
     LATEST_NEWS,
+    HEROES_OF_BHARAT,
+    SERVICE_OVERVIEWS,
+    INDIGENOUS_DEFENCE,
+    GALLANTRY_AWARDS,
+    DEFENCE_DAYS,
+    JOIN_PATHWAYS,
+    MEMORIAL_MEDIA,
+    PHOTO_CREDITS,
     getById,
     getGalleryItems,
     getManufacturers,

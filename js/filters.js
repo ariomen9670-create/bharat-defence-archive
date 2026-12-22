@@ -71,7 +71,10 @@
       <div class="dossier-layout">
         <figure class="dossier-media" style="margin: 0;">
           ${ui.equipmentMediaHTML(item, true)}
-          <figcaption>${ui.escAttr(item.serviceLabel)} · ${ui.escAttr(subCaption)} · Ref: BDA-${item.id.toUpperCase()}</figcaption>
+          <figcaption>
+            ${ui.escAttr(item.serviceLabel)} · ${ui.escAttr(subCaption)} · Ref: BDA-${item.id.toUpperCase()}
+            ${item.photoCredit ? `<div class="media-credit">Photo: ${ui.escAttr(item.photoCredit.artist)} (${ui.escAttr(item.photoCredit.license)})${item.photoCredit.url ? ` · <a href="${ui.escAttr(item.photoCredit.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</div>` : ''}
+          </figcaption>
         </figure>
 
         <div>
