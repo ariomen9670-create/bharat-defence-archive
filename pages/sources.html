@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sources, References &amp; Photo Credits — Bharat Defence Archive</title>
+  <meta name="description" content="Complete bibliography of official institutional sources, historical references, public research agencies, and Wikimedia Commons / GODL-India image attribution credits." />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="canonical" href="https://ariomen9670-create.github.io/bharat-defence-archive/pages/sources.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/museum.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' fill='none'%3E%3Crect width='40' height='46' fill='%230B1F3A'/%3E%3Cline x1='20' y1='4' x2='20' y2='36' stroke='%23C5A55A' stroke-width='2'/%3E%3Cline x1='8' y1='18' x2='32' y2='18' stroke='%23C5A55A' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='7' stroke='%23F3F6FA' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='2.5' fill='%23F3F6FA'/%3E%3C/svg%3E" />
+</head>
+<body class="archive-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="museum-header"></header>
+
+  <main id="main-content" class="container">
+    <div id="breadcrumbs"></div>
+
+    <section class="page-hero">
+      <div>
+        <div class="eyebrow">TRANSPARENCY · CITATIONS · LICENSING</div>
+        <h1 style="font-family:var(--font-display);letter-spacing:0.04em;">Sources &amp; References</h1>
+        <p>
+          Every historical date, biography, scientific overview, and curated update in Bharat Defence Archive relies on publicly available official institutional publications, credible historical archives, and properly licensed photographs.
+        </p>
+      </div>
+      <aside class="hero-meta-box">
+        <div><span>Last Reviewed</span><strong>22 December 2026</strong></div>
+        <div><span>Media Policy</span><strong>Licensed Only · No AI Fakes</strong></div>
+        <div><span>Primary Sources</span><strong>PIB · MoD · DRDO · ISRO · UN</strong></div>
+        <div><span>Attribution</span><strong>GODL-India · CC BY-SA</strong></div>
+      </aside>
+    </section>
+
+    <div id="sources-directory"></div>
+
+    <section id="institutions" class="museum-section">
+      <div class="museum-head" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="museum-eyebrow">Referenced Organisations</div>
+          <h2 class="museum-title" style="font-size:clamp(22px,2.4vw,30px);">Key Indian Institutions</h2>
+        </div>
+      </div>
+      <div id="sources-institutions" class="institutions-grid"></div>
+    </section>
+
+    <section id="image-credits" class="museum-section" style="border-bottom:0;">
+      <div class="museum-head" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="museum-eyebrow">Visual Attribution</div>
+          <h2 class="museum-title" style="font-size:clamp(22px,2.4vw,30px);">Image Credits &amp; Licensing</h2>
+        </div>
+      </div>
+      <p style="font-size:14.5px;color:var(--text-soft);max-width:72ch;margin:0 0 1.2rem;">
+        Archival photographs stored in this repository come from Government Open Data License – India (GODL-India), Public Domain records, and Creative Commons Wikimedia Commons releases. The 10 hero gallery posters are preserved as editorial local assets. No AI-generated imagery of real people or events is used.
+      </p>
+      <div id="photo-credits-table"></div>
+    </section>
+  </main>
+
+  <footer id="museum-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/museum-data.js"></script>
+  <script src="../js/museum-ui.js"></script>
+  <script>
+    (function () {
+      const mData = window.BDA_MUSEUM;
+      const dData = window.BDA_DATA;
+      const ui = window.BDA_MUSEUM_UI;
+      ui.renderHeader('sources');
+      ui.renderFooter();
+      ui.renderBreadcrumbs([
+        { label: 'Home', href: 'index.html' },
+        { label: 'Sources & References' }
+      ]);
+
+      document.getElementById('sources-directory').innerHTML = mData.SOURCES_DIRECTORY.map((grp) => `
+        <section class="museum-section">
+          <div class="museum-head" style="margin-bottom:1.2rem;">
+            <div>
+              <div class="museum-eyebrow">Verified References</div>
+              <h2 class="museum-title" style="font-size:clamp(20px,2.3vw,26px);">${ui.esc(grp.group)}</h2>
+            </div>
+          </div>
+          <div class="institutions-grid">
+            ${grp.items.map((item) => `
+              <article class="institution-card">
+                <h3>${ui.esc(item.name)}</h3>
+                <p>${ui.esc(item.desc)}</p>
+                <a class="ui-link" href="${ui.esc(item.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">Visit Official Source ↗</a>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      document.getElementById('sources-institutions').innerHTML = mData.INSTITUTIONS.map((inst) => `
+        <article class="institution-card">
+          <span class="inst-meta">Est. ${ui.esc(inst.established)} · ${ui.esc(inst.hq)}</span>
+          <h3>${ui.esc(inst.name)}</h3>
+          <p>${ui.esc(inst.role)}</p>
+          <a class="ui-link" href="${ui.esc(inst.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">Official Website ↗</a>
+        </article>
+      `).join('');
+
+      const credits = (dData && dData.PHOTO_CREDITS) || {};
+      const entries = Object.entries(credits);
+      const wrap = document.getElementById('photo-credits-table');
+      if (entries.length) {
+        wrap.innerHTML = `
+          <div class="days-table-wrap">
+            <table class="days-table">
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Author / Credit</th>
+                  <th scope="col">Licence</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entries.map(([, c]) => `
+                  <tr>
+                    <td>${ui.esc(c.note)}</td>
+                    <td>${ui.esc(c.artist)}</td>
+                    <td><span class="source-type-pill">${ui.esc(c.license)}</span></td>
+                    <td><a class="equip-source-link" href="${ui.esc(c.source_url)}" target="_blank" rel="noopener noreferrer">Commons ↗</a></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>

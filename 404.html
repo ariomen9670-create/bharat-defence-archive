@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Bharat Defence Archive</title>
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/bharat-defence-archive/css/style.css" />
+  <link rel="stylesheet" href="/bharat-defence-archive/css/responsive.css" />
+  <link rel="stylesheet" href="/bharat-defence-archive/css/museum.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' fill='none'%3E%3Crect width='40' height='46' fill='%230B1F3A'/%3E%3Cline x1='20' y1='4' x2='20' y2='36' stroke='%23C5A55A' stroke-width='2'/%3E%3Cline x1='8' y1='18' x2='32' y2='18' stroke='%23C5A55A' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='7' stroke='%23F3F6FA' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='2.5' fill='%23F3F6FA'/%3E%3C/svg%3E" />
+  <script>
+    // Local dev fallback if served at root instead of /bharat-defence-archive/
+    if (!location.pathname.startsWith('/bharat-defence-archive/')) {
+      document.querySelectorAll('link[href^="/bharat-defence-archive/"]').forEach((l) => {
+        l.href = l.getAttribute('href').replace(/^\/bharat-defence-archive\//, '/');
+      });
+    }
+  </script>
+</head>
+<body class="archive-page">
+  <main class="error-404-wrap">
+    <div class="eyebrow">BHARAT DEFENCE ARCHIVE</div>
+    <p class="error-404-code">404</p>
+    <h1 style="font-family:var(--font-display);font-size:clamp(22px,3vw,34px);margin:0.75rem 0 0.75rem;">Exhibit Not Found</h1>
+    <p style="max-width:52ch;color:var(--text-soft);margin:0 0 1.8rem;">
+      The page you requested could not be located in the digital museum. It may have moved during our transition to an educational archive.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+      <a class="btn-primary" id="home-404-link" href="/bharat-defence-archive/index.html">Return to Home Museum →</a>
+      <a class="btn-ghost" id="sci-404-link" href="/bharat-defence-archive/pages/science.html">Defence Science</a>
+      <a class="btn-ghost" id="search-404-link" href="/bharat-defence-archive/pages/search.html">Global Search</a>
+    </div>
+  </main>
+  <script>
+    if (!location.pathname.startsWith('/bharat-defence-archive/')) {
+      document.getElementById('home-404-link').href = '/index.html';
+      document.getElementById('sci-404-link').href = '/pages/science.html';
+      document.getElementById('search-404-link').href = '/pages/search.html';
+    }
+  </script>
+</body>
+</html>

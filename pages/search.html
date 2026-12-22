@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Archive Search — Bharat Defence Archive</title>
+  <meta name="description" content="Search across educational articles, historical events, Heroes of Bharat, defence science topics, public institutions, and verified curated news." />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="canonical" href="https://ariomen9670-create.github.io/bharat-defence-archive/pages/search.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/museum.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' fill='none'%3E%3Crect width='40' height='46' fill='%230B1F3A'/%3E%3Cline x1='20' y1='4' x2='20' y2='36' stroke='%23C5A55A' stroke-width='2'/%3E%3Cline x1='8' y1='18' x2='32' y2='18' stroke='%23C5A55A' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='7' stroke='%23F3F6FA' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='2.5' fill='%23F3F6FA'/%3E%3C/svg%3E" />
+</head>
+<body class="archive-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="museum-header"></header>
+
+  <main id="main-content" class="container">
+    <div id="breadcrumbs"></div>
+
+    <section class="page-hero">
+      <div>
+        <div class="eyebrow">GLOBAL ARCHIVE INDEX</div>
+        <h1 style="font-family:var(--font-display);letter-spacing:0.04em;">Search the Digital Museum</h1>
+        <p>
+          Explore educational articles, historical milestones (1947–2026), personalities, defence science topics, public institutions, and verified curated news.
+        </p>
+      </div>
+      <aside class="hero-meta-box">
+        <div><span>Indexed Sections</span><strong>6 Educational Types</strong></div>
+        <div><span>Keyboard Shortcut</span><strong>Press / or Ctrl+K</strong></div>
+        <div><span>Bookmarks</span><strong>Saved Locally</strong></div>
+        <div><span>Scope</span><strong>Non-Operational Archive</strong></div>
+      </aside>
+    </section>
+
+    <section class="info-panel" style="margin-bottom:1.8rem;">
+      <label for="page-search-input" class="sr-only">Search Bharat Defence Archive</label>
+      <input id="page-search-input" class="search-input-lg" type="search" placeholder="Search e.g. ISRO, Vikram Batra, Operation Brahma, cybersecurity, 1971, iDEX..." autocomplete="off" />
+      <div id="page-search-chips" class="timeline-filters" role="group" aria-label="Filter search results by type"></div>
+    </section>
+
+    <div id="page-search-count" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-mute);margin-bottom:1rem;" aria-live="polite"></div>
+    <div id="page-search-results" class="search-result-list"></div>
+  </main>
+
+  <footer id="museum-footer"></footer>
+
+  <script src="../js/museum-data.js"></script>
+  <script src="../js/museum-ui.js"></script>
+  <script>
+    (function () {
+      const data = window.BDA_MUSEUM;
+      const ui = window.BDA_MUSEUM_UI;
+      ui.renderHeader('home');
+      ui.renderFooter();
+      ui.renderBreadcrumbs([
+        { label: 'Home', href: 'index.html' },
+        { label: 'Global Search' }
+      ]);
+
+      const types = ['All', 'Defence Science', 'History', 'Personality', 'Institution', 'Article', 'Curated News'];
+      const params = new URLSearchParams(window.location.search);
+      let activeType = types.includes(params.get('type')) ? params.get('type') : 'All';
+
+      const input = document.getElementById('page-search-input');
+      const chipsEl = document.getElementById('page-search-chips');
+      const countEl = document.getElementById('page-search-count');
+      const resultsEl = document.getElementById('page-search-results');
+
+      if (params.get('q')) input.value = params.get('q');
+
+      const allItems = data.buildSearchIndex();
+
+      function render() {
+        chipsEl.innerHTML = types.map((t) => `
+          <button type="button" class="museum-chip ${t === activeType ? 'active' : ''}" data-pt="${ui.esc(t)}" aria-pressed="${t === activeType}">${ui.esc(t)}</button>
+        `).join('');
+        chipsEl.querySelectorAll('[data-pt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeType = btn.dataset.pt;
+            render();
+          });
+        });
+
+        const q = (input.value || '').trim().toLowerCase();
+        const matches = allItems.filter((item) => {
+          if (activeType !== 'All' && item.type !== activeType) return false;
+          if (!q) return true;
+          return `${item.title} ${item.desc} ${item.type} ${item.keywords}`.toLowerCase().includes(q);
+        });
+
+        countEl.textContent = `Showing ${matches.length} of ${allItems.length} indexed educational records`;
+        if (!matches.length) {
+          resultsEl.innerHTML = '<div class="empty-state">No matching records found. Try broader keywords or reset the category filter.</div>';
+          return;
+        }
+        resultsEl.innerHTML = matches.map((item) => `
+          <div class="search-result-item">
+            <a href="${ui.resolveUrl(item.url)}" style="flex:1;min-width:0;">
+              <span class="search-result-type">${ui.esc(item.type)}</span>
+              <h4>${ui.esc(item.title)}</h4>
+              <p>${ui.esc(item.desc)}</p>
+            </a>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;align-items:flex-end;">
+              ${ui.bookmarkButtonHTML({ id: item.id, title: item.title, type: item.type, url: item.url })}
+              <a class="ui-link" href="${ui.resolveUrl(item.url)}" style="font-size:11px;">Open →</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      input.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

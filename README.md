@@ -1,20 +1,19 @@
-# BHARAT DEFENCE ARCHIVE — Indian Defence Information & Technology Portal
+# BHARAT DEFENCE ARCHIVE — Next-Generation Digital Defence Museum
 
-A responsive, modern Indian Defence research portal combining the **full-screen 100vh WebGL curved-gallery glass-rim homepage** (`index.html`, exact 10 featured posters untouched) with cleanly grouped, plain-English archive pages covering **39 platforms with 39 unique real photographs**, verified **2025–2026 defence news**, **Military History (1947–2026)**, and **Official X (Twitter) handles** for all three Indian Armed Forces.
+An independent, non-operational educational digital museum exploring India’s Armed Forces heritage, **Defence Science & Innovation**, **Heroes of Bharat**, **Interactive History Timeline (1947–2026)**, verified curated news, and official institutional references — built to run statically on **GitHub Pages**.
 
-## Highlights (v2 Upgrade)
+> **Disclaimer:** Bharat Defence Archive is independently created for public education and historical awareness. It is **not** affiliated with, endorsed by, or representing the Government of India, the Ministry of Defence, or the Indian Armed Forces.
 
-- **Homepage (`index.html`)** — Exact same 10 WebGL curved-gallery motion posters (`tejas`, `vikrant`, `arjun`, `su30mki`, `akash`, `arihant`, `rafale`, `t90`, `prachand`, `pinaka`) with larger readable fonts and quick-access top-right links (`Army`, `Air Force`, `Navy`, `News & X`).
-- **Comfortable Typography** — Normal website readable font sizes (`16px` body, `14.5px` card copy, `14px` navigation, `15px` spec tables) using **Inter** + **JetBrains Mono**.
-- **39 Platforms · 39 Unique Photos** — Every rifle/gun, tank, armoured vehicle, artillery piece, missile, air-defence system, drone, military truck, fighter jet, cargo plane, helicopter, radar plane, aircraft carrier, destroyer, frigate, corvette, and submarine has its **own distinct real photograph**.
-- **Cleanly Divided Category Sections** — Quick jump pills at the top of `army.html` (8 sections starting with Small Arms & Guns), `airforce.html` (5 sections), and `navy.html` (5 sections).
-- **Official X (Twitter) Handles & Current Chiefs (Dec 2026)** —
-  - Indian Army: [`@adgpi`](https://x.com/adgpi) (COAS: General Dhiraj Seth)
-  - Indian Air Force: [`@IAF_MCC`](https://x.com/IAF_MCC) (CAS: Air Chief Marshal Ashutosh Dixit)
-  - Indian Navy: [`@indiannavy`](https://x.com/indiannavy) (CNS: Admiral Krishna Swaminathan)
-  - Plus CDS / HQ IDS (`@HQ_IDS_India`), MoD (`@SpokespersonMoD`), DRDO (`@DRDO_India`), and Raksha Mantri Office (`@DefenceMinIndia`).
-- **Latest History (1947–2026)** — Includes Operation Sindoor (May 2025) and 2026 milestones, written in plain, factual English.
-- **Latest Verified News (2025–2026)** — Real official releases from PIB, Indian Navy, IAF, Army, and DRDO with direct source links.
+## Highlights
+
+- **Preserved WebGL Curved-Gallery Hero (`index.html`)** — Keeps the original 100vh Three.js r128 curved gallery, glass-rim refraction, RGB dispersion, spinning 3D cross, scrambling title, LIST/GRID morph, and scroll inertia intact, paired with an editorial museum hero and smooth-scrolling museum sections below.
+- **Defence Science & Innovation (`pages/science.html`)** — Replaces weapon catalogues with 8 non-operational educational domains: Aerospace Engineering, Radar & Communication Technology, Defence Research Institutions, Satellite Technology, AI Research, Robotics & Assistive Systems, Cybersecurity Awareness, and Indigenous Scientific Innovation.
+- **Service Educational Overviews (`pages/army.html`, `pages/airforce.html`, `pages/navy.html`)** — Historical background, publicly documented responsibilities, command structure, milestones, service traditions, humanitarian & disaster-relief (HADR) contributions, notable personalities, and science explainers.
+- **Heroes of Bharat (`pages/heroes.html`)** — 14 verified profiles across Military Leaders, Gallantry Award Recipients, Defence Scientists, National Contributors, and Peacekeeping & Humanitarian Contributors.
+- **Interactive History Timeline (`pages/history.html`)** — 25 milestones (1947–2026) filterable by decade and category with vertical/horizontal layout toggle, plus UN Peacekeeping, Gallantry Awards, Defence Days, and official joining portals.
+- **Curated News & Updates (`pages/news.html`)** — Clearly labelled curated static archive across 6 themes (`Defence Policy`, `Research & Innovation`, `National Security Developments`, `Veterans' Welfare`, `Humanitarian Missions`, `Official Announcements`) with official source links and verified X handles.
+- **Global Archive Search (`pages/search.html`) & Modal (`/` or `Ctrl+K`)** — Searches articles, historical events, personalities, science domains, institutions, and curated news.
+- **Museum Features** — Dark/Light theme toggle (`localStorage`), article bookmarking & drawer (`localStorage`), reading progress indicator, back-to-top button, breadcrumbs, related reading, custom `404.html`, and dedicated `pages/sources.html`.
 
 ## Run Locally
 

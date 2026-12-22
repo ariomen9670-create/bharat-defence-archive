@@ -14,7 +14,11 @@
   'use strict';
 
   if (typeof THREE === 'undefined' || !window.BDA_DATA) {
-    console.error('Three.js or BDA_DATA missing.');
+    console.warn('Three.js or BDA_DATA missing — displaying accessible fallback gallery.');
+    const fw = document.getElementById('webgl-fallback');
+    const c = document.getElementById('gl-canvas');
+    if (fw) fw.classList.add('active');
+    if (c) c.style.display = 'none';
     return;
   }
 
@@ -70,17 +74,17 @@
     if (!fallbackWrap || !fallbackGrid) return;
     fallbackGrid.innerHTML = items.map((item) => `
       <article class="equip-card">
-        <a href="pages/equipment.html?id=${encodeURIComponent(item.id)}" class="equip-thumb" aria-label="View ${item.name.replace(/"/g, '&quot;')} details">
+        <a href="pages/${encodeURIComponent(item.service)}.html" class="equip-thumb" aria-label="Explore ${item.serviceLabel.replace(/"/g, '&quot;')} educational overview">
           <img src="${item.image}" alt="${item.name.replace(/"/g, '&quot;')}" loading="lazy" />
-          <span class="equip-service-tag">${item.category}</span>
+          <span class="equip-service-tag">${item.serviceLabel}</span>
         </a>
         <div class="equip-body">
-          <div class="equip-meta"><span>${item.serviceLabel}</span><span>${item.yearIntroduced}</span></div>
+          <div class="equip-meta"><span>${item.origin}</span><span>${item.yearIntroduced}</span></div>
           <h3>${item.name}</h3>
           <p>${item.shortDesc}</p>
           <div class="equip-foot">
-            <span style="color: var(--mute);">${item.origin}</span>
-            <a class="ui-link" href="pages/equipment.html?id=${encodeURIComponent(item.id)}">Details →</a>
+            <span style="color: var(--mute);">${item.manufacturer}</span>
+            <a class="ui-link" href="pages/science.html">Science &amp; Tech →</a>
           </div>
         </div>
       </article>
@@ -682,11 +686,11 @@
     });
   }
 
-  // Wheel (either axis)
+  // Wheel (either axis) — yields cleanly when scrolled below the hero stage
   window.addEventListener(
     'wheel',
     (e) => {
-      if (overlayOpen || portalOpen || gridTarget > 0.5) return;
+      if (window.scrollY > 12 || overlayOpen || portalOpen || gridTarget > 0.5) return;
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       target += delta * 0.00042 * (isMobile ? 2.0 : 1.0);
     },
@@ -853,7 +857,7 @@
     overlayOpen = true;
     blip(440, 0.06, 0.04);
 
-    detailKicker.textContent = `SYSTEM ${String(itemIdx + 1).padStart(2, '0')} / ${COUNT} · ${item.serviceLabel.toUpperCase()}`;
+    detailKicker.textContent = `ARCHIVE EXHIBIT ${String(itemIdx + 1).padStart(2, '0')} / ${COUNT} · ${item.serviceLabel.toUpperCase()}`;
     detailTitle.textContent = item.code;
     detailDesc.textContent = item.shortDesc;
     detailImg.onerror = () => {
@@ -862,17 +866,17 @@
     };
     detailImg.src = toWebp(item.image);
     detailImg.alt = item.name;
-    detailDossierLink.href = `pages/equipment.html?id=${encodeURIComponent(item.id)}`;
+    detailDossierLink.href = 'pages/science.html';
     detailServiceLink.href = `pages/${item.service}.html`;
-    detailServiceLink.textContent = `VIEW ${item.serviceLabel.toUpperCase()}`;
-    detailNote.textContent = `Sources: ${item.sources.join(' · ')}. Specifications may vary by variant and configuration.`;
+    detailServiceLink.textContent = `${item.serviceLabel.toUpperCase()} OVERVIEW`;
+    detailNote.textContent = `Educational archive exhibit (non-operational overview). Independent public reference — not affiliated with the Government of India or Armed Forces.`;
 
-    // Populate quick specs
+    // Populate high-level educational context (non-operational)
     const specEntries = [
       ['Origin', item.origin],
-      ['Manufacturer', item.manufacturer],
-      ['Introduced', String(item.yearIntroduced)],
-      ['Status', item.status]
+      ['Institution', item.manufacturer],
+      ['Milestone Year', String(item.yearIntroduced)],
+      ['Service Branch', item.serviceLabel]
     ];
     detailSpecs.innerHTML = specEntries
       .map(

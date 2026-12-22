@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defence Science &amp; Innovation — Bharat Defence Archive</title>
+  <meta name="description" content="Explore educational, non-operational explainers on aerospace engineering, radar &amp; communications, research institutions, satellite technology, AI research, robotics, cybersecurity awareness, and indigenous innovation in India." />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="canonical" href="https://ariomen9670-create.github.io/bharat-defence-archive/pages/science.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bharat Defence Archive" />
+  <meta property="og:title" content="Defence Science &amp; Innovation — Bharat Defence Archive" />
+  <meta property="og:description" content="Educational explainers covering India’s aerospace engineering, radar science, satellites, AI, robotics, cybersecurity, and research institutions." />
+  <meta property="og:url" content="https://ariomen9670-create.github.io/bharat-defence-archive/pages/science.html" />
+  <meta property="og:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/indigenous/drdo-bhavan.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Defence Science &amp; Innovation — Bharat Defence Archive" />
+  <meta name="twitter:description" content="Non-operational educational hub for Indian defence science, engineering, and indigenous R&amp;D." />
+  <meta name="twitter:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/indigenous/drdo-bhavan.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/museum.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' fill='none'%3E%3Crect width='40' height='46' fill='%230B1F3A'/%3E%3Cline x1='20' y1='4' x2='20' y2='36' stroke='%23C5A55A' stroke-width='2'/%3E%3Cline x1='8' y1='18' x2='32' y2='18' stroke='%23C5A55A' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='7' stroke='%23F3F6FA' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='2.5' fill='%23F3F6FA'/%3E%3C/svg%3E" />
+</head>
+<body class="archive-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="museum-header"></header>
+
+  <main id="main-content" class="container">
+    <div id="breadcrumbs"></div>
+
+    <section class="page-hero">
+      <div>
+        <div class="eyebrow">EDUCATIONAL KNOWLEDGE HUB · NON-OPERATIONAL</div>
+        <h1 style="font-family:var(--font-display);letter-spacing:0.04em;">Defence Science &amp; Innovation</h1>
+        <p>
+          Replacing traditional weapon catalogues with an educational exploration of how engineering, physics, computing, and public research institutions strengthen national resilience, disaster response, aerospace safety, and scientific self-reliance.
+        </p>
+      </div>
+      <aside class="hero-meta-box">
+        <div><span>Research Domains</span><strong>8 Educational Topics</strong></div>
+        <div><span>Focus</span><strong>Science · Engineering · Safety</strong></div>
+        <div><span>Scope</span><strong>Strictly Non-Operational</strong></div>
+        <div><span>Primary Sources</span><strong>DRDO · ISRO · HAL · PIB</strong></div>
+      </aside>
+    </section>
+
+    <nav id="science-jump-nav" class="jump-nav" aria-label="Jump to science domain"></nav>
+
+    <div id="science-topics-list"></div>
+
+    <section class="museum-section" style="padding-bottom:1.5rem;">
+      <div class="museum-head" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="museum-eyebrow">National Ecosystem</div>
+          <h2 class="museum-title" style="font-size:clamp(22px,2.4vw,30px);">Key Research &amp; Innovation Institutions</h2>
+        </div>
+      </div>
+      <div id="science-institutions" class="institutions-grid"></div>
+    </section>
+
+    <div id="science-related"></div>
+  </main>
+
+  <footer id="museum-footer"></footer>
+
+  <script src="../js/museum-data.js"></script>
+  <script src="../js/museum-ui.js"></script>
+  <script>
+    (function () {
+      const data = window.BDA_MUSEUM;
+      const ui = window.BDA_MUSEUM_UI;
+      ui.renderHeader('science');
+      ui.renderFooter();
+      ui.renderBreadcrumbs([
+        { label: 'Home', href: 'index.html' },
+        { label: 'Defence Science & Innovation' }
+      ]);
+
+      const jumpEl = document.getElementById('science-jump-nav');
+      jumpEl.innerHTML = data.SCIENCE_TOPICS.map((t, i) => `
+        <a class="jump-pill" href="#topic-${t.id}">${String(i + 1).padStart(2, '0')} · ${ui.esc(t.title)}</a>
+      `).join('');
+
+      const listEl = document.getElementById('science-topics-list');
+      listEl.innerHTML = data.SCIENCE_TOPICS.map((t, i) => {
+        const relLinks = t.related.map((rid) => {
+          const rt = data.SCIENCE_TOPICS.find((x) => x.id === rid);
+          return rt ? `<a class="museum-chip" href="#topic-${rt.id}">${ui.esc(rt.title)}</a>` : '';
+        }).join('');
+        return `
+          <article id="topic-${t.id}" class="info-panel reveal-up" style="margin-bottom:1.8rem;">
+            <div class="timeline-flex">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.5rem;">
+                  <div class="eyebrow" style="margin:0;">${String(i + 1).padStart(2, '0')} · ${ui.esc(t.domain)}</div>
+                  ${ui.bookmarkButtonHTML({ id: `science:${t.id}`, title: t.title, type: 'Defence Science', url: `pages/science.html#topic-${t.id}` })}
+                </div>
+                <h2 style="font-family:var(--font-display);font-size:clamp(22px,2.4vw,28px);margin:0 0 0.65rem;color:var(--text-main);">${ui.esc(t.title)}</h2>
+                <p style="font-size:15.5px;color:var(--text-soft);margin:0 0 1rem;line-height:1.68;">${ui.esc(t.overview)}</p>
+                <h3 style="font-size:14px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-gold);margin:0 0 0.5rem;">Core Educational Concepts</h3>
+                <ul class="clean-list" style="margin-bottom:1rem;">
+                  ${t.concepts.map((c) => `<li>${ui.esc(c)}</li>`).join('')}
+                </ul>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
+                  ${t.institutions.map((inst) => `<span class="source-type-pill">${ui.esc(inst)}</span>`).join('')}
+                </div>
+                <div style="font-size:13px;color:var(--text-mute);margin-bottom:0.85rem;">
+                  Sources: ${t.sources.map((s) => `<a class="equip-source-link" href="${ui.esc(s.url)}" target="_blank" rel="noopener noreferrer">${ui.esc(s.label)} ↗</a>`).join(' · ')}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+                  <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-mute);text-transform:uppercase;">Related:</span>
+                  ${relLinks}
+                </div>
+              </div>
+              <figure class="timeline-media">
+                <picture>
+                  <source srcset="${ui.resolveUrl(ui.webpPath(t.image))}" type="image/webp" />
+                  <img src="${ui.resolveUrl(t.image)}" alt="${ui.esc(t.alt)}" loading="lazy" decoding="async" />
+                </picture>
+                <figcaption>${ui.esc(t.photoCredit)}</figcaption>
+              </figure>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('science-institutions').innerHTML = data.INSTITUTIONS.map((inst) => `
+        <article class="institution-card">
+          <span class="inst-meta">Est. ${ui.esc(inst.established)} · ${ui.esc(inst.hq)}</span>
+          <h3>${ui.esc(inst.name)}</h3>
+          <p>${ui.esc(inst.role)}</p>
+          <a class="ui-link" href="${ui.esc(inst.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">Official Website ↗</a>
+        </article>
+      `).join('');
+
+      ui.renderRelatedArticles('science-related', 'art-space-defence');
+      ui.initScrollReveal();
+    })();
+  </script>
+</body>
+</html>

@@ -3,77 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BHARAT DEFENCE ARCHIVE — Indian Defence Information &amp; Technology Portal</title>
-  <meta name="description" content="Explore India's Army, Air Force, Navy, guns, missiles, vehicles, history, latest news, and official X (Twitter) handles inside Bharat Defence Archive." />
+  <title>BHARAT DEFENCE ARCHIVE — Digital Museum &amp; Educational Portal</title>
+  <meta name="description" content="An independent digital museum exploring India’s Armed Forces history, defence science and innovation, Heroes of Bharat, verified curated news, and public institutions." />
   <meta name="theme-color" content="#0B1F3A" />
   <link rel="canonical" href="https://ariomen9670-create.github.io/bharat-defence-archive/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bharat Defence Archive" />
-  <meta property="og:title" content="BHARAT DEFENCE ARCHIVE — Indian Defence Information &amp; Technology Portal" />
-  <meta property="og:description" content="Explore India's Army, Air Force, Navy, guns, missiles, vehicles, heroes, history, latest news, and official X (Twitter) handles inside Bharat Defence Archive." />
+  <meta property="og:title" content="BHARAT DEFENCE ARCHIVE — Digital Museum &amp; Educational Portal" />
+  <meta property="og:description" content="Explore India’s Armed Forces history, defence science &amp; innovation, Heroes of Bharat, interactive timeline (1947–2026), and verified curated news." />
   <meta property="og:url" content="https://ariomen9670-create.github.io/bharat-defence-archive/" />
-  <meta property="og:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/tejas.jpg" />
+  <meta property="og:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/history/national-war-memorial.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BHARAT DEFENCE ARCHIVE — Indian Defence Information &amp; Technology Portal" />
-  <meta name="twitter:description" content="Explore India's Army, Air Force, Navy, guns, missiles, vehicles, heroes, history, latest news, and official X (Twitter) handles." />
-  <meta name="twitter:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/tejas.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bharat Defence Archive","url":"https://ariomen9670-create.github.io/bharat-defence-archive/","description":"Unofficial public educational guide to India's Armed Forces, heroes, equipment, military history, and verified official news."}</script>
+  <meta name="twitter:title" content="BHARAT DEFENCE ARCHIVE — Digital Museum &amp; Educational Portal" />
+  <meta name="twitter:description" content="Independent educational archive of India’s Armed Forces heritage, defence science, heroes, and verified news." />
+  <meta name="twitter:image" content="https://ariomen9670-create.github.io/bharat-defence-archive/assets/images/history/national-war-memorial.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bharat Defence Archive","url":"https://ariomen9670-create.github.io/bharat-defence-archive/","description":"Independent educational digital museum covering Indian Armed Forces history, defence science and innovation, personalities, and verified curated news."}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/museum.css" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' fill='none'%3E%3Crect width='40' height='46' fill='%230B1F3A'/%3E%3Cline x1='20' y1='4' x2='20' y2='36' stroke='%23C5A55A' stroke-width='2'/%3E%3Cline x1='8' y1='18' x2='32' y2='18' stroke='%23C5A55A' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='7' stroke='%23F3F6FA' stroke-width='2'/%3E%3Ccircle cx='20' cy='18' r='2.5' fill='%23F3F6FA'/%3E%3C/svg%3E" />
 </head>
-<body class="stage-page">
-  <a class="skip-link" href="#stage-main">Skip to main content</a>
-  <!-- Single fixed full-viewport WebGL Canvas (EXACT 10 featured posters untouched) -->
-  <canvas id="gl-canvas" aria-label="Interactive curved gallery of Indian defence platforms"></canvas>
+<body class="stage-page museum-home">
+  <a class="skip-link" href="#archive-explore">Skip to archive content</a>
 
-  <!-- Brand label top-left -->
-  <div class="stage-brand-tag">BHARAT DEFENCE ARCHIVE</div>
+  <!-- ======================================================================
+       HERO STAGE — Preserves EXACT 100vh WebGL curved-gallery motion untouched
+       ====================================================================== -->
+  <section id="hero-stage" aria-label="Interactive curved gallery hero">
+    <canvas id="gl-canvas" aria-label="Interactive curved gallery of Indian defence heritage exhibits"></canvas>
 
-  <!-- Top Navigation -->
-  <nav class="stage-nav" aria-label="Primary stage navigation">
-    <a class="nav-item nav-archive ui-link" href="pages/equipment.html">ALL WEAPONS</a>
-    <button id="btn-grid-toggle" class="nav-item nav-toggle ui-link" type="button">LIST/GRID</button>
+    <!-- Brand label top-left -->
+    <div class="stage-brand-tag">DIGITAL MUSEUM · EST. 2026</div>
 
-    <a class="nav-logo" href="index.html" aria-label="Bharat Defence Archive Home" aria-current="page">
-      <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line x1="20" y1="2" x2="20" y2="38" stroke="#C5A55A" stroke-width="1.6" />
-        <line x1="7" y1="18" x2="33" y2="18" stroke="#C5A55A" stroke-width="1.6" />
-        <circle cx="20" cy="18" r="7" stroke="#f3f6fa" stroke-width="1.6" />
-        <circle cx="20" cy="18" r="2.4" fill="#f3f6fa" />
-        <line x1="4" y1="14" x2="4" y2="22" stroke="#f3f6fa" stroke-width="1.6" />
-        <line x1="36" y1="14" x2="36" y2="22" stroke="#f3f6fa" stroke-width="1.6" />
-        <line x1="20" y1="36" x2="12" y2="44" stroke="#f3f6fa" stroke-width="1.6" />
-        <line x1="20" y1="36" x2="28" y2="44" stroke="#f3f6fa" stroke-width="1.6" />
-      </svg>
-      <span>BDA</span>
+    <!-- Top Navigation -->
+    <nav class="stage-nav" aria-label="Primary stage navigation">
+      <a class="nav-item nav-archive ui-link" href="pages/science.html">SCIENCE &amp; TECH</a>
+      <button id="btn-grid-toggle" class="nav-item nav-toggle ui-link" type="button">LIST/GRID</button>
+
+      <a class="nav-logo" href="index.html" aria-label="Bharat Defence Archive Home" aria-current="page">
+        <svg viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="20" y1="2" x2="20" y2="38" stroke="#C5A55A" stroke-width="1.6" />
+          <line x1="7" y1="18" x2="33" y2="18" stroke="#C5A55A" stroke-width="1.6" />
+          <circle cx="20" cy="18" r="7" stroke="#f3f6fa" stroke-width="1.6" />
+          <circle cx="20" cy="18" r="2.4" fill="#f3f6fa" />
+          <line x1="4" y1="14" x2="4" y2="22" stroke="#f3f6fa" stroke-width="1.6" />
+          <line x1="36" y1="14" x2="36" y2="22" stroke="#f3f6fa" stroke-width="1.6" />
+          <line x1="20" y1="36" x2="12" y2="44" stroke="#f3f6fa" stroke-width="1.6" />
+          <line x1="20" y1="36" x2="28" y2="44" stroke="#f3f6fa" stroke-width="1.6" />
+        </svg>
+        <span>BDA</span>
+      </a>
+
+      <button id="btn-portal" class="nav-item nav-portal ui-link" type="button" aria-controls="portal-drawer" aria-expanded="false">MENU</button>
+      <a class="nav-item nav-history ui-link" href="pages/history.html">TIMELINE</a>
+    </nav>
+
+    <!-- Quick branch shortcuts top-right -->
+    <div class="stage-quick-bar" aria-label="Quick section links">
+      <a class="stage-pill-link" href="pages/army.html">Army</a>
+      <a class="stage-pill-link" href="pages/airforce.html">Air Force</a>
+      <a class="stage-pill-link" href="pages/navy.html">Navy</a>
+      <a class="stage-pill-link" href="pages/heroes.html">Heroes</a>
+    </div>
+
+    <!-- Editorial Hero Headline & Subtitle (overlaid cleanly above gallery curve) -->
+    <div class="stage-hero-cta">
+      <h1 class="stage-hero-headline">BHARAT DEFENCE ARCHIVE</h1>
+      <p class="stage-hero-subtitle">Independent digital museum of India’s Armed Forces heritage, defence science, heroes &amp; verified records.</p>
+    </div>
+
+    <!-- Explore Archive CTA smoothly scrolls to museum sections -->
+    <a class="stage-explore-btn" href="#archive-explore">
+      Explore Archive
+      <span aria-hidden="true">↓</span>
     </a>
 
-    <button id="btn-portal" class="nav-item nav-portal ui-link" type="button" aria-controls="portal-drawer" aria-expanded="false">MENU</button>
-    <a class="nav-item nav-history ui-link" href="pages/history.html">HISTORY</a>
-  </nav>
+    <!-- Accessible keyboard/screen-reader index of featured gallery exhibits -->
+    <ul id="stage-sr-links" class="sr-only" aria-label="Featured archive exhibits"></ul>
 
-  <!-- Quick 1-click branch buttons top-right for easy usability -->
-  <div class="stage-quick-bar" aria-label="Quick section links">
-    <a class="stage-pill-link" href="pages/army.html">Army</a>
-    <a class="stage-pill-link" href="pages/airforce.html">Air Force</a>
-    <a class="stage-pill-link" href="pages/navy.html">Navy</a>
-    <a class="stage-pill-link" href="pages/heroes.html">Heroes</a>
-  </div>
-
-  <main id="stage-main">
-    <!-- Accessible keyboard/screen-reader index of featured gallery platforms -->
-    <ul id="stage-sr-links" class="sr-only" aria-label="Featured defence platforms"></ul>
-
-    <!-- Shown automatically if WebGL cannot initialize -->
+    <!-- Graceful Fallback if WebGL cannot initialize -->
     <div id="webgl-fallback" class="webgl-fallback" aria-live="polite">
       <div class="container">
         <div class="eyebrow">BHARAT DEFENCE ARCHIVE</div>
-        <h2>Featured Defence Platforms</h2>
-        <p style="color: var(--soft); margin-bottom: 1.5rem;">Interactive 3D view is unavailable on this browser. Browse all featured platforms directly below.</p>
+        <h2>Featured Heritage Exhibits</h2>
+        <p style="color: var(--soft); margin-bottom: 1.5rem;">Interactive 3D view is unavailable on this browser. Browse the educational archive sections directly below.</p>
         <div id="webgl-fallback-grid" class="equip-grid"></div>
       </div>
     </div>
@@ -86,44 +102,188 @@
       <canvas id="cross-canvas"></canvas>
     </div>
 
-    <!-- Giant Scrambling Monospace Title -->
-    <h1 id="stage-title">LCA TEJAS</h1>
-    <div id="stage-sub">INDIAN AIR FORCE · FIGHTER AIRCRAFT · SCROLL OR DRAG</div>
+    <!-- Giant Scrambling Monospace Title (visual exhibit label; H1 is hero headline) -->
+    <div id="stage-title" aria-live="polite">LCA TEJAS</div>
+    <div id="stage-sub">INDIAN AIR FORCE · DRAG, ARROW KEYS, OR WHEEL</div>
 
     <!-- 1px Progress Rule + Sliding Tick -->
     <div id="stage-rule" aria-hidden="true">
       <div id="stage-tick"></div>
     </div>
+
+    <!-- Stage Footer -->
+    <footer class="stage-footer">
+      <button id="btn-sfx" class="foot-sfx ui-link" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path class="wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path class="wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span>SFX</span>
+      </button>
+
+      <div class="foot-hub">INDEPENDENT · EDUCATIONAL</div>
+      <div class="foot-brand">BHARAT</div>
+      <div class="foot-copy">©2026</div>
+
+      <div class="palette-list" role="group" aria-label="Background colour tint">
+        <button class="palette-btn active" data-palette="NAVY" type="button">NAVY</button>
+        <button class="palette-btn" data-palette="CHAKRA" type="button">CHAKRA</button>
+        <button class="palette-btn" data-palette="OLIVE" type="button">OLIVE</button>
+        <button class="palette-btn" data-palette="SLATE" type="button">SLATE</button>
+        <button class="palette-btn" data-palette="DEEP" type="button">DEEP</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Sticky Unified Museum Navigation (engages cleanly as user explores below hero) -->
+  <header id="museum-header"></header>
+
+  <!-- ======================================================================
+       NEXT-GENERATION DIGITAL DEFENCE MUSEUM SECTIONS
+       ====================================================================== -->
+  <main id="archive-explore" class="museum-sections">
+
+    <!-- 1. Mission & Verified Archive Pillars -->
+    <section class="museum-section">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Digital Knowledge Museum</div>
+            <h2 class="museum-title">History, Science &amp; Service — Verified &amp; Educational</h2>
+            <p class="museum-lead">Bharat Defence Archive is an independent public-education portal documenting India’s Armed Forces institutions, humanitarian heritage, defence science, notable personalities, and verified official announcements.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+            <a class="btn-primary" href="pages/science.html">Defence Science →</a>
+            <a class="btn-ghost" href="pages/search.html">Search Archive</a>
+          </div>
+        </div>
+        <div class="pillar-strip reveal-up">
+          <div class="pillar-item">
+            <div class="pillar-num">1947–2026</div>
+            <div class="pillar-label">Interactive Timeline</div>
+            <p class="pillar-note">25 verified historical, institutional, science, and national milestones.</p>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-num">8 Domains</div>
+            <div class="pillar-label">Defence Science</div>
+            <p class="pillar-note">Aerospace, radar, satellites, AI, robotics, cybersecurity, and R&amp;D.</p>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-num">14 Profiles</div>
+            <div class="pillar-label">Heroes of Bharat</div>
+            <p class="pillar-note">Military leaders, PVC awardees, scientists, and UN peacekeepers.</p>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-num">Curated</div>
+            <div class="pillar-label">Verified News</div>
+            <p class="pillar-note">Official PIB, MoD, and Armed Forces releases with source links.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Indian Armed Forces Educational Overview -->
+    <section class="museum-section museum-section-alt">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Three Services · One Constitutional Mandate</div>
+            <h2 class="museum-title">Indian Armed Forces Overview</h2>
+            <p class="museum-lead">Explore institutional structure, publicly documented responsibilities, service traditions, humanitarian relief missions, and scientific heritage across all three branches.</p>
+          </div>
+        </div>
+        <div id="home-forces-grid" class="forces-showcase-grid reveal-up"></div>
+      </div>
+    </section>
+
+    <!-- 3. Defence Science & Innovation -->
+    <section class="museum-section">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Educational Knowledge Hub</div>
+            <h2 class="museum-title">Defence Science &amp; Innovation</h2>
+            <p class="museum-lead">High-level, non-operational explainers exploring how science, engineering, space technology, and digital resilience advance national safety and disaster readiness.</p>
+          </div>
+          <a class="ui-link" href="pages/science.html">View All 8 Domains →</a>
+        </div>
+        <div id="home-science-grid" class="science-grid reveal-up"></div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Timeline Preview -->
+    <section class="museum-section museum-section-alt">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Chronological Heritage · 1947–2026</div>
+            <h2 class="museum-title">Interactive History Timeline Preview</h2>
+            <p class="museum-lead">Filter key milestones by category and scroll horizontally across decades of institutional, scientific, and humanitarian history.</p>
+          </div>
+          <a class="ui-link" href="pages/history.html">Open Full Timeline →</a>
+        </div>
+        <div class="timeline-filters reveal-up" id="home-tl-filters" role="group" aria-label="Filter timeline preview"></div>
+        <div id="home-tl-strip" class="timeline-horizontal reveal-up"></div>
+      </div>
+    </section>
+
+    <!-- 5. Heroes of Bharat Spotlight -->
+    <section class="museum-section">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Leadership · Valour · Science · Peacekeeping</div>
+            <h2 class="museum-title">Heroes of Bharat</h2>
+            <p class="museum-lead">Honouring verified military leaders, Param Vir Chakra recipients, pioneering scientists, national contributors, and UN peacekeepers.</p>
+          </div>
+          <a class="ui-link" href="pages/heroes.html">Explore All 14 Profiles →</a>
+        </div>
+        <div id="home-heroes-grid" class="heroes-spotlight-grid reveal-up"></div>
+      </div>
+    </section>
+
+    <!-- 6. Latest Verified Curated News -->
+    <section class="museum-section museum-section-alt">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Curated Official Announcements</div>
+            <h2 class="museum-title">Latest Verified Defence News</h2>
+            <p class="museum-lead">Static curated summaries of official PIB and Armed Forces releases — never fabricated, always dated and linked to primary sources.</p>
+          </div>
+          <a class="ui-link" href="pages/news.html">View All Categories →</a>
+        </div>
+        <div class="curated-banner reveal-up">
+          <span><strong>Curated Archive Notice:</strong> Entries below are manually verified static records (not a live news feed). Last reviewed: 22 December 2026.</span>
+          <a class="ui-link" href="pages/sources.html" style="font-size:11.5px;">Editorial Policy →</a>
+        </div>
+        <div id="home-news-grid" class="museum-news-grid reveal-up"></div>
+      </div>
+    </section>
+
+    <!-- 7. Key Institutions & Official Channels -->
+    <section class="museum-section">
+      <div class="museum-wrap">
+        <div class="museum-head reveal-up">
+          <div>
+            <div class="museum-eyebrow">Public Research &amp; Remembrance</div>
+            <h2 class="museum-title">Institutions &amp; Verified References</h2>
+            <p class="museum-lead">Primary Indian scientific organisations, public shipyards, and remembrance landmarks referenced throughout this archive.</p>
+          </div>
+          <a class="ui-link" href="pages/sources.html">Full Sources &amp; Credits →</a>
+        </div>
+        <div id="home-institutions-grid" class="institutions-grid reveal-up"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Stage Footer -->
-  <footer class="stage-footer">
-    <button id="btn-sfx" class="foot-sfx ui-link" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path class="wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path class="wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <span>SFX</span>
-    </button>
+  <footer id="museum-footer"></footer>
 
-    <div class="foot-hub">UNOFFICIAL · INFORMATIONAL</div>
-    <div class="foot-brand">BHARAT</div>
-    <div class="foot-copy">©2026</div>
-
-    <div class="palette-list" role="group" aria-label="Background colour tint">
-      <button class="palette-btn active" data-palette="NAVY" type="button">NAVY</button>
-      <button class="palette-btn" data-palette="CHAKRA" type="button">CHAKRA</button>
-      <button class="palette-btn" data-palette="OLIVE" type="button">OLIVE</button>
-      <button class="palette-btn" data-palette="SLATE" type="button">SLATE</button>
-      <button class="palette-btn" data-palette="DEEP" type="button">DEEP</button>
-    </div>
-  </footer>
-
-  <!-- Centered Toast -->
+  <!-- Centered Toast for WebGL Stage -->
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Detail Overlay (clip-path inset + 5×7 dark block reveal) -->
+  <!-- Detail Overlay (clip-path inset + 5×7 dark block reveal — UNTOUCHED motion) -->
   <section id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
     <button id="detail-close" class="detail-close ui-link" type="button">CLOSE [ESC]</button>
     <div class="detail-media">
@@ -131,16 +291,16 @@
       <div id="detail-blocks" class="block-grid" aria-hidden="true"></div>
     </div>
     <div class="detail-info">
-      <div id="detail-kicker" class="detail-kicker">SYSTEM 01</div>
+      <div id="detail-kicker" class="detail-kicker">ARCHIVE EXHIBIT 01</div>
       <h2 id="detail-title" class="detail-title">—</h2>
       <p id="detail-desc" class="detail-desc">—</p>
       <div id="detail-specs" class="detail-specs"></div>
       <div class="detail-actions">
-        <a id="detail-dossier-link" class="btn-primary" href="pages/equipment.html">OPEN FULL DETAILS →</a>
-        <a id="detail-service-link" class="btn-ghost" href="pages/army.html">EXPLORE BRANCH</a>
+        <a id="detail-dossier-link" class="btn-primary" href="pages/science.html">DEFENCE SCIENCE →</a>
+        <a id="detail-service-link" class="btn-ghost" href="pages/army.html">BRANCH OVERVIEW</a>
       </div>
       <p id="detail-note" class="detail-note">
-        Public reference summary. Specifications may vary by variant and setup.
+        Educational archive exhibit (non-operational overview). Independent public reference — not affiliated with the Government of India or Armed Forces.
       </p>
     </div>
   </section>
@@ -149,48 +309,52 @@
   <section id="portal-drawer" role="dialog" aria-modal="true" aria-label="Bharat Defence Archive menu" aria-hidden="true">
     <div class="portal-header">
       <div>
-        <div class="eyebrow" style="margin-bottom: 4px;">UNOFFICIAL INDIAN DEFENCE INFORMATION &amp; TECHNOLOGY PORTAL</div>
-        <div style="font-size: 20px; font-weight: 600; letter-spacing: 0.05em;">BHARAT DEFENCE ARCHIVE</div>
+        <div class="eyebrow" style="margin-bottom: 4px;">INDEPENDENT EDUCATIONAL DIGITAL MUSEUM</div>
+        <div style="font-family:var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: 0.08em;">BHARAT DEFENCE ARCHIVE</div>
       </div>
       <button id="portal-close" class="ui-link" type="button">CLOSE [ESC]</button>
     </div>
 
     <div class="portal-grid">
       <a class="portal-link" href="index.html">
-        <div><span class="idx">01</span><span class="label">Home Gallery</span></div>
-        <span class="meta">10 Featured Cards</span>
+        <div><span class="idx">01</span><span class="label">Home Museum</span></div>
+        <span class="meta">Interactive 3D Stage &amp; Highlights</span>
       </a>
       <a class="portal-link" href="pages/army.html">
         <div><span class="idx">02</span><span class="label">Indian Army</span></div>
-        <span class="meta">Guns · Tanks · Missiles · Trucks</span>
+        <span class="meta">History · Traditions · HADR</span>
       </a>
       <a class="portal-link" href="pages/airforce.html">
         <div><span class="idx">03</span><span class="label">Indian Air Force</span></div>
-        <span class="meta">Jets · Cargo · Choppers · Radar</span>
+        <span class="meta">Heritage · Airlift · Space</span>
       </a>
       <a class="portal-link" href="pages/navy.html">
         <div><span class="idx">04</span><span class="label">Indian Navy</span></div>
-        <span class="meta">Carriers · Ships · Submarines</span>
+        <span class="meta">Maritime · Hydrography · HADR</span>
       </a>
-      <a class="portal-link" href="pages/equipment.html">
-        <div><span class="idx">05</span><span class="label">All Weapons &amp; Search</span></div>
-        <span class="meta">66 Items with Filters</span>
+      <a class="portal-link" href="pages/science.html">
+        <div><span class="idx">05</span><span class="label">Defence Science &amp; Innovation</span></div>
+        <span class="meta">8 Educational Tech Domains</span>
       </a>
       <a class="portal-link" href="pages/heroes.html">
         <div><span class="idx">06</span><span class="label">Heroes of Bharat</span></div>
-        <span class="meta">Leaders · PVC · Defence Science</span>
+        <span class="meta">14 Verified Profiles</span>
       </a>
       <a class="portal-link" href="pages/history.html">
-        <div><span class="idx">07</span><span class="label">History, Awards &amp; Joining</span></div>
-        <span class="meta">1947–2026 · Indigenous · Days</span>
+        <div><span class="idx">07</span><span class="label">Interactive Timeline</span></div>
+        <span class="meta">1947–2026 · Awards · Days</span>
       </a>
       <a class="portal-link" href="pages/news.html">
-        <div><span class="idx">08</span><span class="label">Latest News &amp; X Feeds</span></div>
-        <span class="meta">2025–2026 Verified</span>
+        <div><span class="idx">08</span><span class="label">Curated News &amp; X Feeds</span></div>
+        <span class="meta">6 Verified Categories</span>
+      </a>
+      <a class="portal-link" href="pages/sources.html">
+        <div><span class="idx">09</span><span class="label">Sources &amp; References</span></div>
+        <span class="meta">Citations &amp; Photo Credits</span>
       </a>
       <a class="portal-link" href="pages/about.html">
-        <div><span class="idx">09</span><span class="label">About &amp; Sources</span></div>
-        <span class="meta">References &amp; Photo Credits</span>
+        <div><span class="idx">10</span><span class="label">About &amp; Disclaimer</span></div>
+        <span class="meta">Mission · Policy · Search</span>
       </a>
     </div>
 
@@ -203,15 +367,158 @@
         <a class="btn-ghost" href="https://x.com/DRDO_India" target="_blank" rel="noopener noreferrer">DRDO: @DRDO_India ↗</a>
       </div>
       <div class="portal-footer" style="margin-top: 0.75rem;">
-        <span>Unofficial, informational website · Not affiliated with MoD or the Indian Armed Forces</span>
-        <span>Public sources: MoD · PIB · DRDO · Wikimedia Commons</span>
+        <span>Independent educational website · Not affiliated with the Government of India or Armed Forces</span>
+        <span>Public sources: PIB · MoD · DRDO · ISRO · UN</span>
       </div>
     </div>
   </section>
 
-  <!-- Three.js r128 -->
+  <!-- Three.js r128 (existing gallery motion dependency) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/museum-data.js"></script>
+  <script src="js/museum-ui.js"></script>
   <script src="js/gallery.js"></script>
+  <script>
+    (function () {
+      const data = window.BDA_MUSEUM;
+      const ui = window.BDA_MUSEUM_UI;
+      if (!data || !ui) return;
+
+      ui.renderHeader('home');
+      ui.renderFooter();
+
+      // Armed Forces Overview Cards
+      const forcesEl = document.getElementById('home-forces-grid');
+      if (forcesEl) {
+        forcesEl.innerHTML = ['army', 'airforce', 'navy'].map((key) => {
+          const s = data.SERVICE_EDUCATION[key];
+          return `
+            <article class="force-showcase-card">
+              <div class="force-showcase-media">
+                <picture>
+                  <source srcset="${ui.webpPath(s.heroImage)}" type="image/webp" />
+                  <img src="${s.heroImage}" alt="${ui.esc(s.heroAlt)}" loading="lazy" decoding="async" />
+                </picture>
+                <span class="force-showcase-tag">${ui.esc(s.day.split('—')[0].trim())}</span>
+              </div>
+              <div class="force-showcase-body">
+                <h3>${ui.esc(s.serviceName)}</h3>
+                <div class="force-motto">${ui.esc(s.motto)}</div>
+                <p>${ui.esc(s.background.slice(0, 175))}…</p>
+                <div class="force-meta-row">
+                  <span>${s.commands.length} Commands</span>
+                  <a class="ui-link" href="pages/${key}.html" style="font-size:11.5px;">Explore Overview →</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Defence Science & Innovation Preview (all 8 pillars)
+      const sciEl = document.getElementById('home-science-grid');
+      if (sciEl) {
+        sciEl.innerHTML = data.SCIENCE_TOPICS.map((t) => `
+          <article class="science-card">
+            <div class="science-icon">${ui.ICONS[t.icon] || ui.ICONS.inst}</div>
+            <div class="science-domain">${ui.esc(t.domain)}</div>
+            <h3>${ui.esc(t.title)}</h3>
+            <p>${ui.esc(t.summary)}</p>
+            <div class="science-card-foot">
+              <a class="ui-link" href="pages/science.html#topic-${t.id}" style="font-size:11px;">Learn More →</a>
+              ${ui.bookmarkButtonHTML({ id: `science:${t.id}`, title: t.title, type: 'Defence Science', url: `pages/science.html#topic-${t.id}` })}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Interactive Timeline Preview
+      const tlCats = ['All', 'Historical', 'Institutional', 'Defence Science', 'Gallantry & Awards', 'National Events'];
+      let activeTlCat = 'All';
+      const tlFilterEl = document.getElementById('home-tl-filters');
+      const tlStripEl = document.getElementById('home-tl-strip');
+
+      function renderTlPreview() {
+        if (!tlFilterEl || !tlStripEl) return;
+        tlFilterEl.innerHTML = tlCats.map((c) => `
+          <button type="button" class="museum-chip ${c === activeTlCat ? 'active' : ''}" data-htl="${ui.esc(c)}" aria-pressed="${c === activeTlCat}">${ui.esc(c)}</button>
+        `).join('');
+        tlFilterEl.querySelectorAll('[data-htl]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTlCat = btn.dataset.htl;
+            renderTlPreview();
+          });
+        });
+        const list = activeTlCat === 'All'
+          ? data.TIMELINE_EVENTS.slice(0, 10)
+          : data.TIMELINE_EVENTS.filter((e) => e.category === activeTlCat);
+        tlStripEl.innerHTML = list.map((e) => `
+          <article class="timeline-h-card">
+            <span class="tl-cat">${ui.esc(e.category)}</span>
+            <div class="tl-year">${ui.esc(e.date)}</div>
+            <h3>${ui.esc(e.title)}</h3>
+            <p>${ui.esc(e.desc)}</p>
+            <a class="ui-link" href="pages/history.html#${e.id}" style="font-size:11px;">View in Timeline →</a>
+          </article>
+        `).join('');
+      }
+      renderTlPreview();
+
+      // Heroes of Bharat Spotlight (4 featured across groups)
+      const heroesEl = document.getElementById('home-heroes-grid');
+      if (heroesEl) {
+        const featuredIds = ['sam-manekshaw', 'arjan-singh', 'apj-abdul-kalam', 'vikram-batra'];
+        const featured = featuredIds.map((id) => data.HEROES_EXTENDED.find((h) => h.id === id)).filter(Boolean);
+        heroesEl.innerHTML = featured.map((h) => `
+          <article class="hero-mini-card">
+            <div class="hero-mini-photo">${ui.heroVisualHTML(h, true)}</div>
+            <div class="hero-mini-body">
+              <span class="hero-group-pill">${ui.esc(h.group)}</span>
+              <h3>${ui.esc(h.name)}</h3>
+              <p>${ui.esc(h.shortBio)}</p>
+              <a class="ui-link" href="pages/heroes.html#hero-${h.id}" style="font-size:11px;margin-top:0.35rem;">Profile &amp; Source →</a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Curated News Preview (6 latest verified)
+      const newsEl = document.getElementById('home-news-grid');
+      if (newsEl) {
+        newsEl.innerHTML = data.CURATED_NEWS.slice(0, 6).map((n) => `
+          <article class="museum-news-card">
+            <div class="museum-news-body">
+              <div class="museum-news-meta">
+                <span class="news-cat-badge">${ui.esc(n.category)}</span>
+                <span class="news-date-txt">${ui.esc(n.date)}</span>
+              </div>
+              <h3>${ui.esc(n.title)}</h3>
+              <p>${ui.esc(n.summary)}</p>
+              <div class="museum-news-foot">
+                <span>${ui.esc(n.source)}</span>
+                <a class="ui-link" href="${ui.esc(n.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">Source ↗</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Institutions Grid
+      const instEl = document.getElementById('home-institutions-grid');
+      if (instEl) {
+        instEl.innerHTML = data.INSTITUTIONS.map((inst) => `
+          <article class="institution-card">
+            <span class="inst-meta">Est. ${ui.esc(inst.established)} · ${ui.esc(inst.hq)}</span>
+            <h3>${ui.esc(inst.name)}</h3>
+            <p>${ui.esc(inst.role)}</p>
+            <a class="ui-link" href="${ui.esc(inst.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">Official Website ↗</a>
+          </article>
+        `).join('');
+      }
+
+      ui.initScrollReveal();
+    })();
+  </script>
 </body>
 </html>
