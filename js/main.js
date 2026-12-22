@@ -32,6 +32,23 @@ window.BDA_UI = (function () {
     return inPages ? `../${relPath}` : relPath;
   }
 
+  function webpPath(relPath) {
+    return relPath.replace(/^assets\/images\//, 'assets/images-webp/').replace(/\.jpe?g$/i, '.webp');
+  }
+
+  const CONTAIN_IDS = new Set([
+    'tejas', 'su30mki', 'rafale', 'vikrant', 'arihant',
+    'arjun', 't90', 'prachand', 'akash', 'pinaka',
+    'agni5', 'visakhapatnam', 'ak203', 'sig716'
+  ]);
+
+  function needsContain(relPath, id) {
+    if (id && CONTAIN_IDS.has(id)) return true;
+    // Root poster assets (assets/images/*.jpg) and portrait equipment assets
+    if (/^assets\/images\/[^/]+\.jpe?g$/i.test(relPath)) return true;
+    return /\/(agni5|visakhapatnam|ak203|sig716)\.jpe?g$/i.test(relPath);
+  }
+
   function slug(text) {
     return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
@@ -41,17 +58,17 @@ window.BDA_UI = (function () {
   }
 
   function equipmentCardHTML(item) {
-    // Use object-fit: contain on wide side-view rifles so barrel & stock never get cropped
-    const isWideGun = item.id === 'ak203' || item.id === 'sig716';
-    const imgStyle = isWideGun
-      ? 'object-fit: contain; padding: 14px; background: #14131d;'
-      : 'object-fit: cover; object-position: center 40%;';
+    // Use object-fit: contain on portrait posters and wide rifles so nothing gets cropped
+    const imgClass = needsContain(item.image, item.id) ? 'thumb-contain' : '';
     const safeName = escAttr(item.name);
 
     return `
       <article class="equip-card" data-id="${item.id}">
         <a href="equipment.html?id=${encodeURIComponent(item.id)}" class="equip-thumb" aria-label="View ${safeName} details">
-          <img src="${assetPath(item.image)}" alt="${safeName}" loading="lazy" style="${imgStyle}" />
+          <picture>
+            <source srcset="${assetPath(webpPath(item.image))}" type="image/webp" />
+            <img src="${assetPath(item.image)}" alt="${safeName}" class="${imgClass}" loading="lazy" decoding="async" />
+          </picture>
           <span class="equip-service-tag">${item.category}</span>
         </a>
         <div class="equip-body">
@@ -142,6 +159,8 @@ window.BDA_UI = (function () {
   return {
     initNav,
     assetPath,
+    webpPath,
+    needsContain,
     equipmentCardHTML,
     renderSocialBanner,
     renderGroupedServicePage

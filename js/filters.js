@@ -32,10 +32,7 @@
   }
 
   function renderDossier(item, container) {
-    const isWideGun = item.id === 'ak203' || item.id === 'sig716';
-    const imgStyle = isWideGun
-      ? 'object-fit: contain; padding: 20px; background: #14131d;'
-      : 'object-fit: cover; object-position: center 40%;';
+    const imgClass = ui.needsContain(item.image, item.id) ? 'thumb-contain' : '';
 
     const specRows = Object.entries(item.specs || {})
       .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
@@ -57,7 +54,10 @@
 
       <div class="dossier-layout">
         <figure class="dossier-media" style="margin: 0;">
-          <img src="${ui.assetPath(item.image)}" alt="${item.name.replace(/"/g, '&quot;')}" style="${imgStyle}" />
+          <picture>
+            <source srcset="${ui.assetPath(ui.webpPath(item.image))}" type="image/webp" />
+            <img src="${ui.assetPath(item.image)}" alt="${item.name.replace(/"/g, '&quot;')}" class="${imgClass}" decoding="async" />
+          </picture>
           <figcaption>${item.serviceLabel} · ${item.category} · Ref: BDA-${item.id.toUpperCase()}</figcaption>
         </figure>
 

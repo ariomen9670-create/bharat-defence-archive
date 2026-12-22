@@ -174,7 +174,10 @@
         gridEl.innerHTML = list.map(n => `
           <article class="news-card">
             <div class="news-thumb">
-              <img src="${ui.assetPath(n.image)}" alt="${n.title}" loading="lazy" />
+              <picture>
+                <source srcset="${ui.assetPath(ui.webpPath(n.image))}" type="image/webp" />
+                <img src="${ui.assetPath(n.image)}" alt="${n.title}" class="${ui.needsContain(n.image) ? 'thumb-contain' : ''}" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="news-body">
               <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:center;">

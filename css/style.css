@@ -14,6 +14,7 @@
   --base: #0f0e14;
   --surface: rgba(22, 21, 30, 0.92);
   --surface-elev: rgba(30, 29, 40, 0.96);
+  --surface-media: #0d0c13;
   --olive: #7e8d6e;
   --gold: #d4bd8c;
   --accent-blue: #7ab8f5;
@@ -1288,12 +1289,35 @@ body.grid-mode #card-labels {
   border-bottom: 1px solid var(--line);
 }
 
+.equip-thumb picture,
+.news-thumb picture,
+.dossier-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .equip-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
   transition: transform 0.5s var(--ease-out-expo);
+}
+
+.equip-thumb img.thumb-contain,
+.news-thumb img.thumb-contain {
+  object-fit: contain;
+  object-position: center center;
+  padding: 6px;
+  background: var(--surface-media);
+}
+
+.dossier-media img.thumb-contain {
+  object-fit: contain;
+  object-position: center center;
+  padding: 12px;
+  background: var(--surface-media);
 }
 
 .equip-card:hover .equip-thumb img {

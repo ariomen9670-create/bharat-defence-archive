@@ -506,28 +506,42 @@
   const loadedFlags = new Array(COUNT).fill(0);
   const texAspects = new Array(COUNT).fill(2 / 3);
 
+  function toWebp(relPath) {
+    return relPath.replace(/^assets\/images\//, 'assets/images-webp/').replace(/\.jpe?g$/i, '.webp');
+  }
+
+  function applyLoadedTexture(idx, tex) {
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = false;
+    textures[idx] = tex;
+    loadedFlags[idx] = 1;
+    if (tex.image && tex.image.width && tex.image.height) {
+      texAspects[idx] = tex.image.width / tex.image.height;
+    }
+    cards.forEach((c) => {
+      if (c.itemIdx === idx) {
+        c.mat.uniforms.uTex.value = tex;
+        c.mat.uniforms.uLoaded.value = 1;
+        c.mat.uniforms.uTexAspect.value = texAspects[idx];
+      }
+    });
+  }
+
   items.forEach((item, idx) => {
+    const webpUrl = toWebp(item.image);
     loader.load(
-      item.image,
-      (tex) => {
-        tex.minFilter = THREE.LinearFilter;
-        tex.magFilter = THREE.LinearFilter;
-        tex.generateMipmaps = false;
-        textures[idx] = tex;
-        loadedFlags[idx] = 1;
-        if (tex.image && tex.image.width && tex.image.height) {
-          texAspects[idx] = tex.image.width / tex.image.height;
-        }
-        cards.forEach((c) => {
-          if (c.itemIdx === idx) {
-            c.mat.uniforms.uTex.value = tex;
-            c.mat.uniforms.uLoaded.value = 1;
-            c.mat.uniforms.uTexAspect.value = texAspects[idx];
-          }
-        });
-      },
+      webpUrl,
+      (tex) => applyLoadedTexture(idx, tex),
       undefined,
-      (err) => console.warn('Texture load failed:', item.image, err)
+      () => {
+        loader.load(
+          item.image,
+          (tex) => applyLoadedTexture(idx, tex),
+          undefined,
+          (err) => console.warn('Texture load failed:', item.image, err)
+        );
+      }
     );
   });
 
@@ -837,7 +851,11 @@
     detailKicker.textContent = `SYSTEM ${String(itemIdx + 1).padStart(2, '0')} / ${COUNT} · ${item.serviceLabel.toUpperCase()}`;
     detailTitle.textContent = item.code;
     detailDesc.textContent = item.shortDesc;
-    detailImg.src = item.image;
+    detailImg.onerror = () => {
+      detailImg.onerror = null;
+      detailImg.src = item.image;
+    };
+    detailImg.src = toWebp(item.image);
     detailImg.alt = item.name;
     detailDossierLink.href = `pages/equipment.html?id=${encodeURIComponent(item.id)}`;
     detailServiceLink.href = `pages/${item.service}.html`;
