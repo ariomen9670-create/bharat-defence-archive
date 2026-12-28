@@ -1,14 +1,15 @@
 # BHARAT DEFENCE ARCHIVE — Digital Defence Museum & Complete Equipment Archive
 
-[![Visit Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-2ea44f?style=flat-square&logo=github)](https://ariomen9670-create.github.io/bharat-defence-archive/)
+An independent educational digital museum uniting India's Armed Forces heritage, **Defence Science & Innovation**, **Heroes of Bharat**, **Interactive History Timeline (1947–2026)**, verified curated news, and the complete **66-platform equipment catalogue** organised into clean nested sub-categories — built to run statically on **GitHub Pages**.
+
+### [🌐 Visit Live Site](https://ariomen9670-create.github.io/bharat-defence-archive/)
+
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-VISIT%20SITE-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ariomen9670-create.github.io/bharat-defence-archive/)
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-000000?style=flat-square&logo=three.js&logoColor=white)
-
-An independent educational digital museum uniting India's Armed Forces heritage, **Defence Science & Innovation**, **Heroes of Bharat**, **Interactive History Timeline (1947–2026)**, verified curated news, and the complete **66-platform equipment catalogue** organised into clean nested sub-categories — built to run statically on **GitHub Pages**.
-
-**Visit Site:** [https://ariomen9670-create.github.io/bharat-defence-archive/](https://ariomen9670-create.github.io/bharat-defence-archive/)
 
 > **Disclaimer:** Bharat Defence Archive is independently created for public education and historical awareness. Official SVG emblems of the Indian Army, Indian Air Force, Indian Navy, and ISRO appear solely for educational archive identification. This site is **not** affiliated with, endorsed by, or representing the Government of India, the Ministry of Defence, or the Indian Armed Forces.
 
